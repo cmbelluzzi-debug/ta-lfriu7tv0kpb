@@ -1,0 +1,1 @@
+Angolon Teacher Assessment (static bundle). Not the Angolon website. Contains no scoring keys, credentials or student records; teacher picture guidance is encrypted. Records stay in the browser of the device used.

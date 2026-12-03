@@ -1,0 +1,4812 @@
+{
+ "release": "angolon-teacher-assessment-v13-final",
+ "source_commit": "88eee9d60ca923e47da16975735f32816d749fd0",
+ "staged_at": "2026-12-03T16:45:33.422331Z",
+ "entry": "test/assessment/teacher/",
+ "files": 960,
+ "total_bytes": 40563601,
+ "not_included": "rest of the site, private scoring keys (none exist in this tool), credentials, logs, fixtures, student data",
+ "unresolved_references": [],
+ "manifest": [
+  {
+   "path": "config/site.config.js",
+   "bytes": 8283,
+   "sha256": "03b2b85d0887c3c798a38c19b6c0f832b4204e375762bdcfad8b1321dc0ee362"
+  },
+  {
+   "path": "data/site-index.js",
+   "bytes": 41359,
+   "sha256": "13cd7d2017f158ab2c52746023bf61a80de39175f8cb85466a9a13b2ac1cff27"
+  },
+  {
+   "path": "i18n/i18n.bundle.js",
+   "bytes": 145632,
+   "sha256": "4a880b0daa580265471f7767e001d0fd3b19243e830514df04239ee1269f32eb"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_a_01/intro.mp3",
+   "bytes": 86252,
+   "sha256": "6f488466a5cd5a34d22e0c6eb3dda9787dd7db69ff9e92bbafbd6b3ba3b8ee79"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_a_01/s1.mp3",
+   "bytes": 129644,
+   "sha256": "e501967f9cbcb071ee03b27b758efff4b7be99e547a3de4d1f5cbeb821b7da11"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_a_01/s2.mp3",
+   "bytes": 70700,
+   "sha256": "d368f12beffb3e25414a53928a0651566991de02cb5e173e13d621001320cf47"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_a_01/s3.mp3",
+   "bytes": 72428,
+   "sha256": "0294684fa1e7036e0b5bd86e9562e5cb3726fc5af58d4f12b7ec4c411b0c9863"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_a_01/s4.mp3",
+   "bytes": 159980,
+   "sha256": "11257d40e020478329329f80fac731573b08ed46d193a0fc34dd102181a18928"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_a_01/s5.mp3",
+   "bytes": 84332,
+   "sha256": "2e14b6a98e14a47d738cfbd403bd39739b9bede79b6b483d5eb526054636456e"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_a_02/intro.mp3",
+   "bytes": 103148,
+   "sha256": "68ef7b417013e2509a77a8ce5954dfa52aca5ba60ba72f7fda3f6f84b34c5328"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_a_02/s1.mp3",
+   "bytes": 91052,
+   "sha256": "ad760b89a2201a1219b1f8281454b23ab3b5eef44b1ed9173f1d960a05f3f1ec"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_a_02/s2.mp3",
+   "bytes": 33836,
+   "sha256": "0173b011731f6ad0727cd07a912eafb2222612326b6606d9197aabfb8c668614"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_a_02/s3.mp3",
+   "bytes": 109484,
+   "sha256": "8f4378dc6fccd63e00acbbfb94fae31da0661ff23bc7aa29ac2a925cdc2e6154"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_a_02/s4.mp3",
+   "bytes": 125804,
+   "sha256": "189bb41eccca355bed4e6ddbc1692f663c6dc2bab70098e11201ba5c4575cd9d"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_01/intro.mp3",
+   "bytes": 111020,
+   "sha256": "d3591e8bdc59a1e014e128e23b7447b202617aa00a18089d43666ca37e6d823f"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_01/s1.mp3",
+   "bytes": 95852,
+   "sha256": "0592d8bde3e90e368aa66bde756ba235d6710e7c50474283d3e701fa9d4c3392"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_01/s2.mp3",
+   "bytes": 56876,
+   "sha256": "96c17949b290a9ea30eb397926bb3b0c4f20aee6f42b249fc18099bcca1ff93c"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_01/s3.mp3",
+   "bytes": 182060,
+   "sha256": "8dd6ef7955f55f7eb8de171c622ea9afc9ca7dbbe573b7b6d25e63655d876de5"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_01/s4.mp3",
+   "bytes": 111596,
+   "sha256": "e220a2a8e6edad73039dc211fd1e69e7106938f2aa1b8095824398032e20ecba"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_01/s5.mp3",
+   "bytes": 86444,
+   "sha256": "55ac69392335c2e82bff774fb8fafaeabe9703547001c194e46386b8c4aec7d0"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_01/s6.mp3",
+   "bytes": 75884,
+   "sha256": "c9dbee4a51f03fd367321c24e0c4bcf19aa45ef96913d895158c53240e15dbe8"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl1/intro.mp3",
+   "bytes": 115052,
+   "sha256": "6bf08a406fbe1054931cfe39306f3ad10d04b1816c6781b8715815e7574e5231"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl1/s1.mp3",
+   "bytes": 170156,
+   "sha256": "169fb4abbc9c2edc6816a1127fdf22e8bc3b2708a484c51f26b90ff316fa6c15"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl1/s2.mp3",
+   "bytes": 32876,
+   "sha256": "301910a751c76190544d7f52ba744f246303c8dc78993e041a259136de427260"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl1/s3.mp3",
+   "bytes": 403052,
+   "sha256": "fd1f1f27d2db2cc2e7790fccc51eb099f47c32e04dcde03c764735a40bb3278d"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl1/s4.mp3",
+   "bytes": 68396,
+   "sha256": "95264e2eb09a5d46e3f6b3e3f4255d4a7ef69bb67a0ffe5ce8db943a22e80e6e"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl1/s5.mp3",
+   "bytes": 66476,
+   "sha256": "10fcc31c798c4f4d6e357a8ef4efa3f8cc65fe0621091cc02ba02c2c43191026"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl2/intro.mp3",
+   "bytes": 83756,
+   "sha256": "a073a93b3c76e6b27404363dbf7527e95a343354f3b465ceb161a26deecad2ff"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl2/s1.mp3",
+   "bytes": 111212,
+   "sha256": "387a232c0f603fdf657801e1bbb380903d2e7f6773b4ad2b4e0f62ab03381455"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl2/s2.mp3",
+   "bytes": 34604,
+   "sha256": "97f62b85e5b2075343e571fdf66c424923b25838f7168871bf10f998c0b26da7"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl2/s3.mp3",
+   "bytes": 149804,
+   "sha256": "d76fbb842b887810eae6006610c3d20ea89cb4d3ee16e6f6f365be80efbd0309"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl2/s4.mp3",
+   "bytes": 68588,
+   "sha256": "004afebe59f9cc05b6c3a9d66aec9d3113b0f2cc2cca5bdc0932e201270c3696"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl3/intro.mp3",
+   "bytes": 108140,
+   "sha256": "20f37240b146fb2432f511af32e8bd7c82001bff82f539e911169924e6240f3e"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl3/s1.mp3",
+   "bytes": 111020,
+   "sha256": "117f0adb8d8626d0c8701d5532938bff3c10062e816474b05569c8f9229f10ee"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl3/s2.mp3",
+   "bytes": 31532,
+   "sha256": "27b04fd44926a15501891b526bf1e9ee580b23322492017d8e266f00c11de155"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl3/s3.mp3",
+   "bytes": 198188,
+   "sha256": "0fd25d92882b2a512b5114a4bff4d0cbd3048308768ae66cb43cc2fbe67f4fb8"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl3/s4.mp3",
+   "bytes": 300140,
+   "sha256": "8cf49889f6896e17c35074e07cb050b3c6ba9cbedde172b685a3b995bc43f765"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl3/s5.mp3",
+   "bytes": 38252,
+   "sha256": "8def18d025b05b009261736608e0ea5afb06169bcd784639b8a3cb8055854982"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl3/s6.mp3",
+   "bytes": 92396,
+   "sha256": "70bdd6cf6b9f2562aafbf691059af2ef9f1a81f7d4eb8c1755ad591291c15501"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl4/intro.mp3",
+   "bytes": 121964,
+   "sha256": "dc1d8a9a7db4569fb5303c5477d2b37470371b208dd4ea326c5cfcd837803603"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl4/s1.mp3",
+   "bytes": 103532,
+   "sha256": "20387aead395d18b77c0da1a61e425c4272683e66826207211a4e63c1c00d9f1"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl4/s2.mp3",
+   "bytes": 95468,
+   "sha256": "3230e59a294b59b728be4733d51b8eb9a1ed14eb678cd6565c9beaf8e2e1ebf6"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl4/s3.mp3",
+   "bytes": 142124,
+   "sha256": "9880545da09154cf5660cd3636f88551d00dcabfe396db810d0bd8fc05574e39"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl4/s4.mp3",
+   "bytes": 295916,
+   "sha256": "7f22fc44e56042e2a5aa3e34eabfa92986f1f848b27987d02cdd2801db57e54a"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl4/s5.mp3",
+   "bytes": 88556,
+   "sha256": "7a3ed2b16281776b1b1b268d2e5c2be119973f4345df595718c87eb6e22ffa60"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl5/intro.mp3",
+   "bytes": 104876,
+   "sha256": "c4236c71b8cef66ff845d13d4b52f53a8339640135b2383b4c0d5b52fc6f545f"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl5/s1.mp3",
+   "bytes": 164588,
+   "sha256": "0587adaf5e3d126ae01ddb924afbb34b068846f6f477d2a93c343304db7ac50c"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl5/s2.mp3",
+   "bytes": 46700,
+   "sha256": "7f37c1e11e34a652516b36ce350a81b4b1e88d7212134a52d1d9cfeb01614b93"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl5/s3.mp3",
+   "bytes": 173612,
+   "sha256": "31f7d264f4cd1fa70f14bac4a3a9f2bf4a195cd834a9cb9ec40be7bcc52cc22b"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl5/s4.mp3",
+   "bytes": 154604,
+   "sha256": "0be85bf1d76f9d8749cebde12bfbf127d085cfbceffd34f24249c1fe1503e2e6"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl5/s5.mp3",
+   "bytes": 79916,
+   "sha256": "09d40f210270035e62ad8754495924bc5b260340bca69959cbe9d8535f134b2a"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl6/intro.mp3",
+   "bytes": 99116,
+   "sha256": "a53a57681c62afa3702cae2fae319af8161f24dab0a4f7335090087f439addf5"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl6/s1.mp3",
+   "bytes": 126188,
+   "sha256": "b3b8f49b522055964ded72c9aeb4a7aa7cb15c1860b7c2e910dc5edfcba4f14f"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl6/s2.mp3",
+   "bytes": 36332,
+   "sha256": "c4b30b5890aad5644d55e9efa06a6ed0798963b229fb574f1a0523bcfb2ea7db"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl6/s3.mp3",
+   "bytes": 388268,
+   "sha256": "6efce911304ed5c577e57dad746f36622179486506316e5fe24395a10fe4816f"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl6/s4.mp3",
+   "bytes": 122156,
+   "sha256": "6700d0ae2b386396495ff20944eddc7912321c619d514d19751c5b77ea8a4a44"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_b_bl6/s5.mp3",
+   "bytes": 82028,
+   "sha256": "b43c78f698d7678dc9ec05987e46882ac1517e0427283aa694d73304baf9a02b"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_01/intro.mp3",
+   "bytes": 103340,
+   "sha256": "c630e3918fee52b76f8e1bed014698266460e9f57d2bfc7657819130ccc721f6"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_01/s1.mp3",
+   "bytes": 97388,
+   "sha256": "3df4776cd1c18a413ce2232a613299c2ee52bb77d415bfb12b2b1f22bcb32dc5"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_01/s2.mp3",
+   "bytes": 68396,
+   "sha256": "d392b5291f4ddf18d739e9bdae933496f0a7c637c9ff0f10cd1107c50539c3bb"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_01/s3.mp3",
+   "bytes": 117356,
+   "sha256": "a338d3c47d2bb4d51a423b8ffa00daed098863539ca4781042d5b16a0d8f9fe6"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_01/s4.mp3",
+   "bytes": 279980,
+   "sha256": "a748ca0484ac5c69340aec667276b768c584c71722b4ea79e67232e8b8b66985"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_01/s5.mp3",
+   "bytes": 87980,
+   "sha256": "3a5ccf48060346535172bf000d7cc43914432efe578d28c616230305f2400a0e"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_01/s6.mp3",
+   "bytes": 70892,
+   "sha256": "96214d1790e752ba21a34254f1604e8718bc47b285637932f5da2f39e3a539bc"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_02/intro.mp3",
+   "bytes": 91820,
+   "sha256": "27e2209a883b990b1ae80e720f1499418c7aeadf267ffaa377c455e82ab3b4d9"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_02/s1.mp3",
+   "bytes": 99884,
+   "sha256": "90d47e09fe44f6ea9f0ea277996a3a00efd23a7f9c323d6152f48a3cd0fa862f"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_02/s2.mp3",
+   "bytes": 65900,
+   "sha256": "1a78ba38cdead0cf9e563fd7ed258fcbbfae2217e6d7cb679cafd738ae9d7d18"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_02/s3.mp3",
+   "bytes": 109868,
+   "sha256": "a2a90db24f2c62247a7305d2c2e0163db1428a76e5613d23e9c92eea762bec63"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_02/s4.mp3",
+   "bytes": 159596,
+   "sha256": "612adc6ae75445f860ae9e0fab243a33626d320c03f2f98690fa1733aab44b7b"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_02/s5.mp3",
+   "bytes": 70508,
+   "sha256": "435decde1a76aac351e79a964c1e2d7a8fa131f16643d2e35355c1cbe9c1adc6"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_02/s6.mp3",
+   "bytes": 75884,
+   "sha256": "a27b050c37123b5e3985e1ea1f3ff8a978e5fe553374ee8392fddf4e8037c405"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_03/intro.mp3",
+   "bytes": 91052,
+   "sha256": "17f2c5274fc6080fc499b87ffb96ed75213924e0e6a3edaf76367d438017f628"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_03/s1.mp3",
+   "bytes": 83180,
+   "sha256": "6978f79cf35b9cc2db622c3cff86ec76be6d75aa80f3fb794fc0a192be6caf27"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_03/s2.mp3",
+   "bytes": 72428,
+   "sha256": "e58138641cf9d862cb69db959e401dcf21ecc44e28060b4dba1d66a8679213c9"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_03/s3.mp3",
+   "bytes": 181484,
+   "sha256": "daccdef10af78a12f824873943be6419a76137842461e92893903bcbc0060414"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_03/s4.mp3",
+   "bytes": 60716,
+   "sha256": "ca9a3a692b37197ba1cc63f76f024df9dbf30fff54bc05464abcb39d097a3a2e"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_c_03/s5.mp3",
+   "bytes": 56108,
+   "sha256": "9c110b718d8115261b6dada533b6988873365b4d5e286d775926b93707fe0d28"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_d_01/intro.mp3",
+   "bytes": 127148,
+   "sha256": "6a7ca6488d6564dacfcaadf0be769144d4f4294e58f4e1f93a1c4b4b5e782baf"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_d_01/s1.mp3",
+   "bytes": 147884,
+   "sha256": "66c8b177919859a9b0970fd56523bd3ff9d702797d0c095ffb09ddb0a5fd281e"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_d_01/s2.mp3",
+   "bytes": 74924,
+   "sha256": "2a0bd54acea060e3fdd0760d94c391307a687e29e6c799c39ba6b5fa4191eb53"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_d_01/s3.mp3",
+   "bytes": 157676,
+   "sha256": "66c0d06305d9ffa081c3b0ee0319e5a1976cf79c83cef9bc4c813bfe36fb6def"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_d_01/s4.mp3",
+   "bytes": 196844,
+   "sha256": "9e9deca81d5055fbe10a3af080415b30e61e80c4a93eac61851e4d039c6a47ba"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_d_01/s5.mp3",
+   "bytes": 84716,
+   "sha256": "3c45e1f49e5aa3223a459c01b63c7ec381bef08410b0669203a49781546ad9b7"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_d_01/s6.mp3",
+   "bytes": 85100,
+   "sha256": "b951d50c6164f2e20e5fd5452f56cea48db4318c1ed8a5558820124adbafdbee"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_d_02/intro.mp3",
+   "bytes": 105452,
+   "sha256": "9e73318317af55ccfa264bfe45ba39b1b522d1ef46b884e06a81ecdd399b1d82"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_d_02/s1.mp3",
+   "bytes": 119084,
+   "sha256": "695c7037f340fff7e06f1595660416a1b3be33a0521bf30dcd2800687453d0b6"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_d_02/s2.mp3",
+   "bytes": 44012,
+   "sha256": "f4a08e3dcd2cee7122effd9e70fa7bfdb09b51583dd3a18a7eeac183d69092ac"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_d_02/s3.mp3",
+   "bytes": 187436,
+   "sha256": "15f0f2f2d8f64e2fcccaec50ed1852bfee9cd0eb9330394c07d30290edaee6d8"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_d_02/s4.mp3",
+   "bytes": 71468,
+   "sha256": "0df5770c39588210afc8b727321de9c4a110afbe7de8c3ead35e0c9e283ff9b8"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_e_01/intro.mp3",
+   "bytes": 118700,
+   "sha256": "c42b980bf040597d10bd6d903b3f8d383106618ea1b584c5460a41815067ba69"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_e_01/s1.mp3",
+   "bytes": 148076,
+   "sha256": "a059e6b82bb7bc40160409f7fb62939d0da479589d75799198e361f0490bb1ea"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_e_01/s2.mp3",
+   "bytes": 67628,
+   "sha256": "27254e4afec789a42784edcdbdeb079705445f6bdfee652088792723ee396166"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_e_01/s3.mp3",
+   "bytes": 91244,
+   "sha256": "9993df8ea21c27f5e9300dc11ec4ea0cf69e7317d2a6d0c43c297a75c8de9450"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_e_01/s4.mp3",
+   "bytes": 168428,
+   "sha256": "7a5f05284a1889ba3763cb505df8a61d057ae5e51e12c7dee1e9ac94cb8ec00d"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_e_01/s5.mp3",
+   "bytes": 66860,
+   "sha256": "d9f1a6da2f463f37f2dda51ac88df0d4c54537c14722e13cf71acf63a4c033da"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_e_01/s6.mp3",
+   "bytes": 51308,
+   "sha256": "0cf0b9543aa1f14c031a920971f122ec9c269e5de891a6371979025b6ee10f63"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_e_02/intro.mp3",
+   "bytes": 89708,
+   "sha256": "9136949eb405b7bb88440b1c366993fd4029d50d5648800963dab90f0dd3625a"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_e_02/s1.mp3",
+   "bytes": 157484,
+   "sha256": "64435c9d1c74c856dedbaf3c9d426b6b8f6cbed567bcd97b6716f3a0314a3682"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_e_02/s2.mp3",
+   "bytes": 77228,
+   "sha256": "98337af47e74800c781b93355cf6143511f90ccccec24f41e75ecc2bfeaf3708"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_e_02/s3.mp3",
+   "bytes": 143276,
+   "sha256": "28c832e35397bde8dc41ad34b46d76494e74c0de629c6673ea2eb3200a4ece96"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_e_02/s4.mp3",
+   "bytes": 84332,
+   "sha256": "4668a3196d383c9cd46d73398ba805a7fc27e14aa3e2e645358cdb8dad3efaa2"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_e_02/s5.mp3",
+   "bytes": 56108,
+   "sha256": "55c3bf8c91717312d46a5ea4c85d98662ee18148b427094c59e7e1d2fa29f180"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_f_01/intro.mp3",
+   "bytes": 95852,
+   "sha256": "7c585e9d54154a3593c4db6e0a115ad6753cf557a58a4ca51b8c4cc32778fc6f"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_f_01/s1.mp3",
+   "bytes": 123308,
+   "sha256": "c813e00dc44f9122a491b6ea88490c85045d72a33091c9aea6ba7a63b1415eb9"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_f_01/s2.mp3",
+   "bytes": 60908,
+   "sha256": "2066d86a2a5265164eb43bcca254344e35e7925a7c6794d97d2d2d82f4de1480"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_f_01/s3.mp3",
+   "bytes": 175340,
+   "sha256": "6bff10a957fb7470d214a9e2f5a9d347a78acf86ead4858eae8baf95ef054757"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_f_01/s4.mp3",
+   "bytes": 66476,
+   "sha256": "bf51173c6a603fcc4acea434d8eb246c39bebc60e35bd32b1da9ffd104d1dccb"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_g_01/intro.mp3",
+   "bytes": 93164,
+   "sha256": "d680bc7366f043d73f7e5aff007fe3505c1deb94056418417cf5cdaec7dcbec0"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_g_01/s1.mp3",
+   "bytes": 110828,
+   "sha256": "e093a10185eebe8bf6bfd3b1fabcbdca4377ed7c88315783d6ecf888f6420f64"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_g_01/s2.mp3",
+   "bytes": 60908,
+   "sha256": "1c9a1b2d3cd6b86a65973fee5c87a7ef08f3d08da1cfda98f2c141fe48dc7adc"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_g_01/s3.mp3",
+   "bytes": 81260,
+   "sha256": "e020ae50745e28468e219a5f896f515b4aead9c7c32a6e17cf1ab83766f7027d"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_g_01/s4.mp3",
+   "bytes": 154604,
+   "sha256": "be94be09c965ab6a86d66054de6e169416c0afbfa6f6a5365fa10676c2c434fd"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_g_01/s5.mp3",
+   "bytes": 65324,
+   "sha256": "9ca507a188d60afd7d79fd88ddcb675695136e7e256998caf7184ad9bf0511c4"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_x_01/intro.mp3",
+   "bytes": 99116,
+   "sha256": "7fbf420669683470da13072100c414367948e0852d8168a331f374d1c10dbd6b"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_x_01/s1.mp3",
+   "bytes": 114092,
+   "sha256": "5271c63687d77fde429f89a6e6f95440888479621a2c955a60c71839c71a02c7"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_x_01/s2.mp3",
+   "bytes": 175532,
+   "sha256": "c6ff266a6843be27af16c4fb4995a01983e03af4d8e5c7da755722beec2790b4"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_x_01/s3.mp3",
+   "bytes": 203372,
+   "sha256": "8063abbabbbdae1f58815a3e7de301d950e663c1fb5c319b8972e141b48ea321"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_x_01/s4.mp3",
+   "bytes": 136172,
+   "sha256": "419d1352675edb53d28f6807b9a9f2d45a75606fac1643f3bf11837e11984098"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_x_01/s5.mp3",
+   "bytes": 104876,
+   "sha256": "ddaef409bb04b309b0d48d0865f7a98228f88bbc02822be298fd42ce4d47c92f"
+  },
+  {
+   "path": "learn/textbook/audio/lessons/ap_x_01/s6.mp3",
+   "bytes": 54188,
+   "sha256": "10f3d07adaf9eafae1e5d804fc173a30902129bcc3e600a3b3adde955ef0b185"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/accurate.mp3",
+   "bytes": 9452,
+   "sha256": "d4f716e65f78ff30e4d4c2f164bb65f520e66867d0ef309fab91b70b95b4aee3"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/achieve.mp3",
+   "bytes": 8876,
+   "sha256": "58a4a0f96d763b95a6f03e645b9667592578c35d1c079dbed4dbda5879da00bd"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/adhesion.mp3",
+   "bytes": 9644,
+   "sha256": "75d6fe7b1155b37ca3e7360eb9c7412b78d04e671934dcd0130a05a83b6e439c"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/agree.mp3",
+   "bytes": 8492,
+   "sha256": "ca7fc85ff11f9aa13a2655ddbeb57d0779033648db4e35aa4a8c2910b0a9f877"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/allen_key.mp3",
+   "bytes": 10796,
+   "sha256": "fda23cdab63934c01546a586276d2898ad9678e27dec789a6d9dfe98fa01d44f"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/angle.mp3",
+   "bytes": 7916,
+   "sha256": "c38d305228889649bf8d3d897b95a72dc5ef4f953c2fc20aaf01ee74dd35b6a4"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/appearance.mp3",
+   "bytes": 9452,
+   "sha256": "30bfb71dcc0bf8a578c676339d9a950725617b8372b490cb47a9e5f85189d199"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/artificial_intelligence.mp3",
+   "bytes": 17516,
+   "sha256": "8c0fbd60f6ce66b5df4f6d9ce3ffb3be4556cbcb2971493a3a5cf064d61c396f"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/authorised.mp3",
+   "bytes": 10412,
+   "sha256": "671cc2579ab665bacca939848c2b75a33b04f72aa769cc896d1a2972cfe9a13c"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/average.mp3",
+   "bytes": 9068,
+   "sha256": "fd3a597beb9e1d0c3d859085d378b6752ff73c000d9afa4a1c31725fefb6eff2"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/badge.mp3",
+   "bytes": 8300,
+   "sha256": "c06badd5b1f3038ff0ad1197b5d2e970a1df3526598665b5a4217e0fc75961f7"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/balance.mp3",
+   "bytes": 8300,
+   "sha256": "a1cca23fb8d44177ee05ee834da5296ad91bbbcef16b0194ca5ccd65bb02f52e"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/base.mp3",
+   "bytes": 7532,
+   "sha256": "e97fef59fce7e4839a6afdf668cee9e42d563efbcc28906ef45d5234e4a2d45a"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/bolt.mp3",
+   "bytes": 7916,
+   "sha256": "c1f2daea5cb4ff41961bd7fc4eafd9d0f0ca2995139d3bf53a7369800b397931"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/brave.mp3",
+   "bytes": 7724,
+   "sha256": "1c91228a36bbda12667aa646e6e316354c936039bb7227b54fa10fd43f8c4310"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/budget.mp3",
+   "bytes": 8300,
+   "sha256": "5e2bca4c0928c0f1cbaa5500c63df8581022d62975ffec56221b6e5f761a9208"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/build_plate.mp3",
+   "bytes": 11180,
+   "sha256": "15b87dfed7aa28b668b05747910f2588ade539c59239047be103ec1cc6a365f8"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/cad.mp3",
+   "bytes": 7340,
+   "sha256": "b73d372686b574554d6f64257aacee16477c18f489808f0be344b0b43ff06ed4"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/caliper.mp3",
+   "bytes": 8492,
+   "sha256": "d76d2ef3c55a29487ade82154182a4908afdb8ff9526c8bf2009731bbf386ada"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/camera.mp3",
+   "bytes": 8300,
+   "sha256": "7195dee3dcb65f0fb220ea480eb751087959e0235f7cb0273fb3d1e7a20f8e88"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/celebrate.mp3",
+   "bytes": 9836,
+   "sha256": "0b7266d6d488dbad298391e238ca28659efe5cd5cc6349a07b9b7f41b93563f5"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/chain.mp3",
+   "bytes": 7532,
+   "sha256": "fe95d9c0696357a5b159fcae036daca233ec36dc398534a5a9831ce897d3199a"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/chainring.mp3",
+   "bytes": 8684,
+   "sha256": "c621de26c60b9abdffdfbe3c689b709deabaaded2d1bb745355a40d7621bbc83"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/challenge.mp3",
+   "bytes": 8492,
+   "sha256": "ecde83701be6bb8f1dc40e8d42cacab6a0f44014c73d448fd5028f07f9caa1e7"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/character.mp3",
+   "bytes": 8684,
+   "sha256": "3f67aeede78e57f6420c12f2c9c4eee666534525b15af4075b90b37f9260bb1d"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/check.mp3",
+   "bytes": 7148,
+   "sha256": "ad6cec48ba41d9d7bf6aa02bfa82326bd77ea4882ac0ad9570379fe9f09e487d"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/clockwise.mp3",
+   "bytes": 9452,
+   "sha256": "625f0b4bd4759250741129b18a4f2c515ba07b6ec06269506192f394d2373b3f"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/clog.mp3",
+   "bytes": 7916,
+   "sha256": "9c33dde611dfb34a10e3ec77b27a327bfed4081c9b585fcf28bfeff3440c4acf"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/cog.mp3",
+   "bytes": 7532,
+   "sha256": "00d6deb7bf3c0fcb01ab47ff479160a016ea2c525dc39e15dc102af3eefdcd91"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/consumption.mp3",
+   "bytes": 10604,
+   "sha256": "730117407d6ce6411d7eb68c03fd03e187c64b8994c536ac890f271b5f71162b"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/cooling_fan.mp3",
+   "bytes": 10988,
+   "sha256": "6412e43363bc3196c601655ab6ff2921f3204d8d7cc96f085e14ac922cd443f2"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/cooperate.mp3",
+   "bytes": 10412,
+   "sha256": "850f3e36eaf968f72734709fbe738b8c1e9fd4ce8576e5f87825abd2117b4103"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/cost.mp3",
+   "bytes": 7916,
+   "sha256": "8c1b14c3f9a7c482ce33d522d86b0702ce0c10bc531d807755945a3be7f61338"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/credit.mp3",
+   "bytes": 8300,
+   "sha256": "a259d08d0f71d6d191267105fe184a8f6a6aff469d7ca864239f14966c980317"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/curious.mp3",
+   "bytes": 8876,
+   "sha256": "c040e0c322831a2c4525854e1d2aeab4737e63888c5883427c577d98cf3f3b82"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/customer.mp3",
+   "bytes": 8492,
+   "sha256": "970778278e4f01bf06441c61995ac941552f727b8c34899acf5663520f9dd827"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/decoration.mp3",
+   "bytes": 11180,
+   "sha256": "4cb7b92abd2af1360e0cbe4c4eaad393e09d77fed650de9125a357154d9889dc"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/defect.mp3",
+   "bytes": 8876,
+   "sha256": "486264ecaeea0a383903d2fc8a340c76bf7f9b73343a81ad1991f43a404e15d5"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/depth.mp3",
+   "bytes": 7148,
+   "sha256": "237b5fbf968d3657ba2293d42192317e16fd29dd11c8b0bc3f0c3fe1607c154b"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/derailleur.mp3",
+   "bytes": 10220,
+   "sha256": "ce7ba5df3c399a9c9b29dd5720f3daa811f94ed943158157f1f6d021d2967294"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/dialogue.mp3",
+   "bytes": 9452,
+   "sha256": "1612aa6a6251c8c7743e98f7203e31277a169b9422177a0615219643b28f7cb3"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/diameter.mp3",
+   "bytes": 9836,
+   "sha256": "b2db94e634dd18759c91a4af99c3989c5f9c7b970c767278cf9ea4ae384f73bb"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/disagree.mp3",
+   "bytes": 11180,
+   "sha256": "5dddeb8574afe9ff450b816e769213f9e8b00b91c1a2507917f24052d3645241"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/distance.mp3",
+   "bytes": 9260,
+   "sha256": "65953cc1df62a4b97af65af44be64cd65587fe754acd2fbeec243c03ad62f1c2"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/draft.mp3",
+   "bytes": 7916,
+   "sha256": "b88157aa910f3bd2a7b9e460bf633c1c7cd86021161758c4825444f7b66393e6"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/effort.mp3",
+   "bytes": 8300,
+   "sha256": "ce8be45f1251e0926efd9c2788807a02912aec1435964ccc2217626404cf02f9"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/emergency.mp3",
+   "bytes": 11372,
+   "sha256": "5472482430ba87f6594b02dbc681b9064a5d67c843988d5a73dbdbe0cef998f1"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/enclosure.mp3",
+   "bytes": 10412,
+   "sha256": "ca750df12a9052aa706801b66607a2e953ce6252c5e89903ff8a47ebc82822b5"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/estimate.mp3",
+   "bytes": 9260,
+   "sha256": "5fb790c2236dad7cd672e87278504c643fd7f709d0a99d5d8a3887c792951175"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/explain.mp3",
+   "bytes": 8876,
+   "sha256": "a531c43051defbdcf81967421bbe460662b41f9da8e2b60b359c127a310fb51c"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/export.mp3",
+   "bytes": 9260,
+   "sha256": "62cf7783dad0e288e3007ef0406c1095a8b8001383efa4c725533901bb8d8bcc"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/extruder.mp3",
+   "bytes": 9644,
+   "sha256": "5343538df1094139379c85d0a76dba12b077bd20f6aa4fa34f6ca935a48b2203"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/filament.mp3",
+   "bytes": 8876,
+   "sha256": "0e1f8d8e2c3c6867159e99e63c0b4c0a88adaa31a0c1bd248369050f69d01c22"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/file_format.mp3",
+   "bytes": 11948,
+   "sha256": "70e323ae4fe68213bc467c4df7b7f6a26fb3a60dc22bc70d8e4de8a3321c0314"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/finally.mp3",
+   "bytes": 8300,
+   "sha256": "af8a98be737037afb13eb7794db1cde9814c99aee6a031dc072530f351965e10"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/first.mp3",
+   "bytes": 8108,
+   "sha256": "16d7ded9c91a0059f0dc77de4e9237106717e1d68070bb99517911512f3876d6"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/flexible.mp3",
+   "bytes": 8876,
+   "sha256": "19883334b4bde109769b5b0c80c95b12902941d66a7e195ee8027057ecd2c3e4"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/force.mp3",
+   "bytes": 7724,
+   "sha256": "9b4feb809c8d518ad5b4a34803741dc442722f2d3203b6010b7e92c73a043e7f"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/frame.mp3",
+   "bytes": 8300,
+   "sha256": "ab9af71040c9812b3b580d34298a2d0e4641520076eb63f9c00413ef4f1e5e6c"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/fulcrum.mp3",
+   "bytes": 8300,
+   "sha256": "30830b626e949724b82cc050981a10efea5153b5a94d557845d8e9008f1ed74b"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/fumes.mp3",
+   "bytes": 8684,
+   "sha256": "ea0117d0204c0830d8ff1054f3a3575e76d8fc9c70e517933617b341a070680a"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/function.mp3",
+   "bytes": 8492,
+   "sha256": "f2f10baf291f526f23fe0257d90152161fc1f2d6e49f6861bafd6ad79a84f8bf"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/gear.mp3",
+   "bytes": 7148,
+   "sha256": "4905484680882c72bd07fe249c72f857a4f12cc3af25643bb663024cd209e5db"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/gift.mp3",
+   "bytes": 7532,
+   "sha256": "9635a9efe65be402ae77873733d78550a7b46b5e77f69aca24b159201a5f71cc"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/goal.mp3",
+   "bytes": 7340,
+   "sha256": "69a8de3c54e587b7afbad6dc3123edcf96378c6b8f12d8414cf0aac92466d074"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/grateful.mp3",
+   "bytes": 8684,
+   "sha256": "61322fdb3a69c28a02a99c60f00e900987a3ce556db0a7148143d01b6be13263"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/handle.mp3",
+   "bytes": 7916,
+   "sha256": "24acb52713a3ed17167cbf311ec8ca78e2ffe4b4b415eb4e68f63c29f21a99fe"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/handmade.mp3",
+   "bytes": 9644,
+   "sha256": "73ad5d4b9cdca4ed8e29894fe7219b020d7361f1fdd3343a37065336882cacc7"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/hazard.mp3",
+   "bytes": 8300,
+   "sha256": "fbd63d15b27b8e889a7d913b6aae9dd8c5a607452e45eb457ec8240a8f78c344"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/heated_bed.mp3",
+   "bytes": 10604,
+   "sha256": "1775f59f33193d32d5728a4e34cd2aa1de570ee1a9b22ae2a93a476434fc6293"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/hero.mp3",
+   "bytes": 7916,
+   "sha256": "1dc7df0a2d750e3e577cd0b82ffb3a7a1ae06a0703fef52a96df008d4a469508"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/hinge.mp3",
+   "bytes": 8108,
+   "sha256": "beea4cee312c135971289e6a8d971987ab198e9ba00bd46280c003c6880d3971"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/hot_end.mp3",
+   "bytes": 9644,
+   "sha256": "552f866638790cdf7e5a304b21db5ab668bb12d42ad856b500d3df7ab16f64c9"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/infill.mp3",
+   "bytes": 8300,
+   "sha256": "eea29105509d90b707305ef120a3fd32f6d5a3d70fe4774a4470ffb14abf0f61"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/inspect.mp3",
+   "bytes": 9452,
+   "sha256": "376cdadb8157cad78f09a7901b42401ce045f97bcabc4bfae45b2f1d6b9b9b59"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/instruction.mp3",
+   "bytes": 9644,
+   "sha256": "3c2020df4413964a4504f22f53c27d1f12f3d58192aca0c860dc018906b6a079"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/is_used_for.mp3",
+   "bytes": 11564,
+   "sha256": "5b2e81f85f199fa1a0917ab117cd2e38d929a3b63159af07dae4a9a39f7769ff"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/layer.mp3",
+   "bytes": 7916,
+   "sha256": "52ae787f7dec9a2c09ef43c35d4f320365dabb4c0e667dbd7c6a15d6ad099597"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/layer_height.mp3",
+   "bytes": 11180,
+   "sha256": "81d9dd19dcb9efc4d1ac2895aa4aac847d7db8fbe5ad7b18eb00badc28ef9dc9"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/leaf.mp3",
+   "bytes": 7148,
+   "sha256": "33111fdf5932d6924c7fd5b96c714be1313137ab746419257437181fd0843e04"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/level.mp3",
+   "bytes": 7724,
+   "sha256": "56ccfbcd5188535d239d18d972c9872cee90278296fca0ad18ff30baa436501e"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/lever.mp3",
+   "bytes": 7916,
+   "sha256": "e1fb9f6b8282ee12a1347b4aa53a016bfe7190504a02f738adee18aa60e2c4ed"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/load.mp3",
+   "bytes": 7916,
+   "sha256": "c1b3f4d5263c98239bf20d5d4a0f6fff3a695879ec4852762b62fa85e98954ce"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/loosen.mp3",
+   "bytes": 8492,
+   "sha256": "3c5a7fcaa9e0375235af621ef6d1333daa02919ed76cbf35f9906fcbdc53c2d4"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/lubricate.mp3",
+   "bytes": 10412,
+   "sha256": "13580dde273ff603acfb69ade515647609180283499666a1a0b812f09c3f3d65"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/maintenance.mp3",
+   "bytes": 10220,
+   "sha256": "3f7e44a761f104cc75bfa1a98ff97eb5859f53187a5dffdee3aa329072b3639a"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/material.mp3",
+   "bytes": 10028,
+   "sha256": "74f8ba16bccfd13a4881eee78b8b72edf2d680313fb09facf9b44b68908850d0"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/measure.mp3",
+   "bytes": 8300,
+   "sha256": "712bca12f61f08cab8ea5a1a95fd22f2a1d09de65bbc0040102bf8878e5b682b"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/mechanism.mp3",
+   "bytes": 10028,
+   "sha256": "0678ea61e26f830a31d63370efde7ff03d1c1475d84d3dad43d2c4db2d8bd732"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/mesh.mp3",
+   "bytes": 7340,
+   "sha256": "8f7e120a1c6961323e9a12fca7c35a3de2edc6b02170703923ca04f4956630f4"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/millimetre.mp3",
+   "bytes": 10412,
+   "sha256": "eae4666f081925733909d25a7faf1ebb7694e03431b8458b68155f065cfc4903"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/mistake.mp3",
+   "bytes": 9260,
+   "sha256": "ff80439f5674a0061a07c3c0f11e26bf4fe186809130db6de7983914848755da"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/model.mp3",
+   "bytes": 7724,
+   "sha256": "88789e32afa3e07152b44f4149f29e753918c61dd9759a583aafc7290324c6fd"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/moisture.mp3",
+   "bytes": 8876,
+   "sha256": "253018cca71111a3c008c9f049a44f3f0ecf40babd9bb331b63bb61ce3e571ae"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/nozzle.mp3",
+   "bytes": 8300,
+   "sha256": "5cbf8612f8b603fed4e8a2a4aec43a2a4b2bf673b815d477514fe7d866ba3c9b"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/nut.mp3",
+   "bytes": 7340,
+   "sha256": "8273683c09ee896ad6a393c86e31b75b5f6792fe52788274bbcd6c8a7b72b888"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/orientation.mp3",
+   "bytes": 12716,
+   "sha256": "2ebcb0df505a9afedb159238054ef0d6d1306b9dfe0903c7fd7e4f7c757f9f7f"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/ornament.mp3",
+   "bytes": 9068,
+   "sha256": "69c482a5c40206fdae835a5e0e7322872d1a66b3728e5bebd62c06c20ba0e68f"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/overhang.mp3",
+   "bytes": 10028,
+   "sha256": "cb68beb83119698840c3dd6059fec96e42f55f157d71c37523dbae2a4d20369a"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/parametric.mp3",
+   "bytes": 10412,
+   "sha256": "01b240b8b385d614543c688db3e37c9a584e0b6a231cb7876a287884ffd019cc"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/pathway.mp3",
+   "bytes": 8492,
+   "sha256": "197f4562a3e1285ef712c6a052dc48243bbd186566fd6c4b00b100176471fd28"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/pedal.mp3",
+   "bytes": 7340,
+   "sha256": "2cdcb4c464b4e4fe6fe28863c4095b5e541cb29e68e83c44d7214880bcf6e1ee"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/personalised.mp3",
+   "bytes": 12332,
+   "sha256": "21cceffef8bd6e0e7a71d6257cd54abef3fb9aa9152b35a477ceb37c35f8b361"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/petg.mp3",
+   "bytes": 14060,
+   "sha256": "16a096a1b493fde8875df9df36e0f1c3c462fca7f9aae9e823dd904d690db97e"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/pin.mp3",
+   "bytes": 6764,
+   "sha256": "abac3ecaa2485ae26349fc1ce5314312db6a9e4cd28d06d44724056e1c31a35c"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/pla.mp3",
+   "bytes": 12332,
+   "sha256": "1c94ecaa09c67f5f11f816e372453cc11d8752499aa8ecbcbf2072d0e91dc1a0"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/plan.mp3",
+   "bytes": 7148,
+   "sha256": "03b80eca1b3ba3b7dd174f4a5fb6789664d7f74a463befafa020755de126d46a"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/plate.mp3",
+   "bytes": 7340,
+   "sha256": "4ebe9ef426749619af3eea9edef558f4ca2d0f1ec2a31416efed255d7ab4751f"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/plot.mp3",
+   "bytes": 7148,
+   "sha256": "4ec710f9adb12f7e362a255f7be7dd3cecc2658b05861c530f93a45560262c5a"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/predict.mp3",
+   "bytes": 8684,
+   "sha256": "102853a65d2f094e6020fc1eea1c7c6c4fae8d601c0dc3d7ead61a955e091ddd"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/preview.mp3",
+   "bytes": 8300,
+   "sha256": "bc35bce191bd4671d4b18ec42b3a8cb5c76eece02c5422ec0b1ae0182d5364eb"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/price.mp3",
+   "bytes": 8300,
+   "sha256": "0a641ef14589b96cc97ce29dd4bac271b9d50ac0ade983135c4f07e4ac76f90b"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/private.mp3",
+   "bytes": 8492,
+   "sha256": "c9a683924005d5623d046569b5ebdc92a287f2bebc8737e4e07dfbe7d13797c0"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/profit.mp3",
+   "bytes": 8492,
+   "sha256": "bd757d496490cdd496903a1d4bdd7d78539eaeb1aef7fc7c427c49bf61a07538"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/progress.mp3",
+   "bytes": 9068,
+   "sha256": "cd0968708b1201544d3dce23c6b33d99c56a37f9a193f93f0b177c6a9ed37ae0"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/project.mp3",
+   "bytes": 9260,
+   "sha256": "b34bbd56686d90742e43e46b36035437cd995fc6135994f54958b7737bb1a528"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/prompt.mp3",
+   "bytes": 8108,
+   "sha256": "c0a6d20c98189b5dd8097cd17aa3086f1967187f736fe93405e8a851dd80f98c"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/purge.mp3",
+   "bytes": 8300,
+   "sha256": "3890b9db003aba1670de48de9dbfb643869401d0c70068b2daf59678266d365b"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/ratio.mp3",
+   "bytes": 8876,
+   "sha256": "9b0d825b95741b73c438940f942f98bfaf36bf68fdcc2f30e8de5226d8543d47"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/reliable.mp3",
+   "bytes": 9260,
+   "sha256": "383ebed5d0eb461285d828f949dd7b8589e8a520d743580581d1a6a05e18a598"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/responsible.mp3",
+   "bytes": 10412,
+   "sha256": "645350063cdd6caa6fa9cb0fa2c37de92ded5af66cc5e81ae80c9a10f597c170"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/ribbon.mp3",
+   "bytes": 8108,
+   "sha256": "1c2d76e300d7c269c8bbd240d9b08c1fb6d2c51d0f78119d19b8e2e42712b444"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/rig.mp3",
+   "bytes": 7340,
+   "sha256": "5ac1c6162290bbe50324f4b8fd637a7beb7d24c56481dc365be5dcb930f73770"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/role.mp3",
+   "bytes": 7532,
+   "sha256": "0e3203f4a4552052609d284d455bb9db1d6512adf4994007eae7e82a2002d3e4"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/rotate.mp3",
+   "bytes": 9644,
+   "sha256": "0e7d02157199f08e1c0c47f0f1bc17018b31de1282d4f3c77409c37af46424a3"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/ruler.mp3",
+   "bytes": 8492,
+   "sha256": "8445046cca8049b88a33362b9e3daf46f856ac9248c4b83f298ac7647c0f0e6f"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/scale.mp3",
+   "bytes": 7724,
+   "sha256": "6b796d1debd47a47e2ef10ccb2a8d3c28eac1c159930b0a4412991265ae329b7"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/schedule.mp3",
+   "bytes": 8492,
+   "sha256": "14e7fc9b97574b29a7e3e44705edbf392d4d70a282ec1139fbe0bd7eff65b9e0"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/scraper.mp3",
+   "bytes": 9260,
+   "sha256": "c0a9b04bdf657cb42df7aca1837ba0e05655beaee798d189a9bc85defea3e6dd"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/screw.mp3",
+   "bytes": 6956,
+   "sha256": "029e2cb943084f35ad361f04fa4a132e1ebfc3b97cb7fd3115c3c0527694d826"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/screwdriver.mp3",
+   "bytes": 10028,
+   "sha256": "bfb00cd92fb950e784834bb461ec742a27667c207e2aed4df62ec633f5639f31"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/setting.mp3",
+   "bytes": 8108,
+   "sha256": "db63df9e6687e71136640d867ab9b1559f476e5d42129a85ef6f100cfb04deca"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/sketch.mp3",
+   "bytes": 8108,
+   "sha256": "d475cae452a446d32426d765cfb31bbcb85871b3e73cbb9fc4721bb3cb06554e"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/skill.mp3",
+   "bytes": 6956,
+   "sha256": "ecd9df9c552992a75b343e4ecd6da193ffa1f9ffaff65108469b374a3042c62b"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/slice.mp3",
+   "bytes": 7724,
+   "sha256": "006c88514ff34e221193891baa239bec8daa0fd4c709320d76a226ef324bcf45"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/slicer.mp3",
+   "bytes": 8300,
+   "sha256": "37ecb74def77a628e7ee17d0b5d0426a68f2da63af4b3cd2b527a188918c3a61"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/snowflake.mp3",
+   "bytes": 9836,
+   "sha256": "b82ab69ae3e53ff5576ff68d425dce4bc61b58ea7f5b2864a67e50b329bb866d"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/source.mp3",
+   "bytes": 7724,
+   "sha256": "1e3c6f9206d109eab80d4a19fcbe7e54397270b527b8cf0d1fc20db889dcce11"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/spanner.mp3",
+   "bytes": 7916,
+   "sha256": "3d5ec43acde76059e30fe2199e04c8a108217452ae974d326767a8563ce06428"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/spool.mp3",
+   "bytes": 7916,
+   "sha256": "f26e40aa87458e6863b1af83720b7cc0a0d517e7ffefd3c50f90674c4bd1b50d"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/squeak.mp3",
+   "bytes": 7724,
+   "sha256": "e9b0c3f7b094b1b62f19605a55a0f3cf99e01d8900d8ae65c49ca75f5506a979"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/strength.mp3",
+   "bytes": 8108,
+   "sha256": "3afa3e43413fc2738bea9a223880de03d7ef1d4553fb2bb320d62ced14ff35ee"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/stringing.mp3",
+   "bytes": 8684,
+   "sha256": "9706bc6c4fb47ccc143cb7718cb2ccbb56ade81d1b00fd82c4079acac5aabe0c"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/supervise.mp3",
+   "bytes": 9644,
+   "sha256": "57fb17e61eb96939ee5bd81708f53d561b07c972b69d310bf4cd9fa6774aaa5e"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/support.mp3",
+   "bytes": 8684,
+   "sha256": "46ad160d96477a9ef728a90c3509ffc69a4cf5c58b5d1f1d02b2af64d3337b7c"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/team.mp3",
+   "bytes": 7724,
+   "sha256": "a4c322332b1873cf8099c3c64bc465055d8c9dc2cee4e81312c3e602137acb1f"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/teeth.mp3",
+   "bytes": 7724,
+   "sha256": "c98eb3e7f27c918697bbfde144eb9ec86094823d241ca2ab220396849ee429eb"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/texture.mp3",
+   "bytes": 8300,
+   "sha256": "23458cf8aba7203325b5bc4dddb9684ee47300375e690bbfaf324a20cca323f7"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/then.mp3",
+   "bytes": 7148,
+   "sha256": "29fa238af476a8442fbc31aa459224f972a50084c49cd6d34af29ab32dfc6526"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/thread.mp3",
+   "bytes": 7340,
+   "sha256": "3777a2c2643c14a98e8314c4a96895b09e5b756a5501b3e6584c687406f7d7b8"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/tighten.mp3",
+   "bytes": 8684,
+   "sha256": "fd1c8767a893725f67911d4a5a856877607eec42dc8aa90595b4e8c0af262068"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/tolerance.mp3",
+   "bytes": 8876,
+   "sha256": "275a4f2f80e363f71cc26ad9a1dd25c56f525698f31e1d2b7e0ca6820ad69f06"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/tool_head.mp3",
+   "bytes": 10220,
+   "sha256": "750a1401316dd32d43e673f38b8d8fb95e94b315f8794c6531e41488a7d7dc38"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/trade_off.mp3",
+   "bytes": 9260,
+   "sha256": "7a3bc020bf57bd6d1593f2dd1b0ee2ac930011d5859dd87007aa925ab2e6b373"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/troubleshoot.mp3",
+   "bytes": 10412,
+   "sha256": "ca75f4f4e27926f2609e57a8041912fa19ae7c4148e06e47f90831b24eac536e"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/under_extrusion.mp3",
+   "bytes": 13100,
+   "sha256": "ee6d7cbb50a613393b25e556e80a2756b3b1f8cf2e5e128675c25b72a3a98b75"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/value.mp3",
+   "bytes": 8300,
+   "sha256": "eaaba68fb05db6147c20469b16443788105642dfa1ebb52dbc1d98fe2b611c66"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/ventilation.mp3",
+   "bytes": 11372,
+   "sha256": "32f8afe06aa926825e93f6049afa487d18239e20f6848886e8fb2d58714d364a"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/villain.mp3",
+   "bytes": 7724,
+   "sha256": "97b63bc9dfe78735cb954cec6a9b77f7abafc142f6117ca0381a5b73664fde14"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/wall.mp3",
+   "bytes": 7532,
+   "sha256": "e9571a96c080018058438d0ea10e283a441c169f6123af40635e1375bd562a1e"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/warping.mp3",
+   "bytes": 8684,
+   "sha256": "e98f5e35cd1b06c84591975dd9fb32eef3002cc67884666df30976ef81179656"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/watertight.mp3",
+   "bytes": 9836,
+   "sha256": "4377ab963c63834c5ac1a40dfcfdb32b530fe34c6114d5249049d36e65355d39"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/width.mp3",
+   "bytes": 7148,
+   "sha256": "f6c82f89ac53a98e9a7b89b9ddc13de1c0c8189e3367753135f6670339f1bf18"
+  },
+  {
+   "path": "learn/textbook/audio/vocab/wrap.mp3",
+   "bytes": 7340,
+   "sha256": "1a2a69dcfbfc4de037620a985d92388908e9892cd645707cd1d9d46c233cb4d0"
+  },
+  {
+   "path": "learn/textbook/expansion/v80-data.js",
+   "bytes": 295842,
+   "sha256": "3acb31cd59c69b3294429369bc06d0f0b7412f18473b4c766cb1b3eb0a0f70a4"
+  },
+  {
+   "path": "shared/audio/gen/emma/00da2197.mp3",
+   "bytes": 140588,
+   "sha256": "325bae17ac63c19cbbb19a4b27d723ab3ec3fae9e8cec7ca041158a76913676c"
+  },
+  {
+   "path": "shared/audio/gen/emma/010c7718.mp3",
+   "bytes": 141356,
+   "sha256": "3528bb3da0e20a555308266ff80e60e99e2f73eef5fb38b00301dc187379b9d0"
+  },
+  {
+   "path": "shared/audio/gen/emma/01dfbd17.mp3",
+   "bytes": 7148,
+   "sha256": "3fc836dd78e69ac5f22594b04be76d8b54752df1f1e4c872f7d45ebbdc22c5e1"
+  },
+  {
+   "path": "shared/audio/gen/emma/02d86413.mp3",
+   "bytes": 14060,
+   "sha256": "c2beeb99f584ace6e9ec95f5c2de7a5f5d7b9e5c57a9d4c4df0369742df2dd64"
+  },
+  {
+   "path": "shared/audio/gen/emma/0308628a.mp3",
+   "bytes": 7532,
+   "sha256": "9142fbed712e582cd520430e782ea543381a4304f2db01c64f8be6482ce9dd7b"
+  },
+  {
+   "path": "shared/audio/gen/emma/031814fb.mp3",
+   "bytes": 6764,
+   "sha256": "9ba0b64fb093eedb8f1ae49959bcc566a46cf12a59443b47e18a99085ce4bf37"
+  },
+  {
+   "path": "shared/audio/gen/emma/032edcbf.mp3",
+   "bytes": 13292,
+   "sha256": "000aad91a97c6f210e8fef30c8c66d1cf3d3f78f0229ed975bff13e74c45557e"
+  },
+  {
+   "path": "shared/audio/gen/emma/038eabeb.mp3",
+   "bytes": 130412,
+   "sha256": "8982242ac922b5be775ce03111b6b5554ba389d71bca2bba7ab670c9e9686ab8"
+  },
+  {
+   "path": "shared/audio/gen/emma/043a7664.mp3",
+   "bytes": 124460,
+   "sha256": "374acdf616a8d15f5f6159b20aed3aec81e1ca4185ceff21b309b3686e1a9af8"
+  },
+  {
+   "path": "shared/audio/gen/emma/043ef410.mp3",
+   "bytes": 11948,
+   "sha256": "56fc361739e79fb35cd0b01a674f3cbde9363704429ce4e9bee8139a4ad2992e"
+  },
+  {
+   "path": "shared/audio/gen/emma/04933e67.mp3",
+   "bytes": 54764,
+   "sha256": "d33d4ebcd1593e90fa60e462928f78b55221b1c1e4317f5921767220c56f9fe1"
+  },
+  {
+   "path": "shared/audio/gen/emma/054bb783.mp3",
+   "bytes": 8492,
+   "sha256": "dc808ee579a69139df2564c2247ff552c912e9bb0ddff4cd4352a3b143275d9e"
+  },
+  {
+   "path": "shared/audio/gen/emma/05a3bb8d.mp3",
+   "bytes": 10220,
+   "sha256": "ce652a2ca9c103a5afb8b8a85b0128b1512de20a4bf4b7710257ad34cbfefe53"
+  },
+  {
+   "path": "shared/audio/gen/emma/05ac2249.mp3",
+   "bytes": 7724,
+   "sha256": "d9ce2a3652846667f4d49fda140c439ac2243df5080cba5c707d643bb5392901"
+  },
+  {
+   "path": "shared/audio/gen/emma/05c20df0.mp3",
+   "bytes": 28268,
+   "sha256": "8a00a3386997bcc4e8b965b641c2cc99742b9688a1ad04c9caca0f68fc46df8e"
+  },
+  {
+   "path": "shared/audio/gen/emma/0641721e.mp3",
+   "bytes": 6764,
+   "sha256": "baa7dca500bfc47772aadcc236398ffb70302d37990ad8dd0bc86e193fd406f3"
+  },
+  {
+   "path": "shared/audio/gen/emma/0668956b.mp3",
+   "bytes": 15020,
+   "sha256": "d44bd502442a36e2056bf993b5acc255bcd038fdef56c912677b4d7c3901cb7d"
+  },
+  {
+   "path": "shared/audio/gen/emma/06aa00a6.mp3",
+   "bytes": 145772,
+   "sha256": "78901bc05daf9aac6bd67052cf742220b3b2cce3356b25243583a1e863367ce2"
+  },
+  {
+   "path": "shared/audio/gen/emma/072bf071.mp3",
+   "bytes": 11564,
+   "sha256": "9644e3d20bc1bbe96cd5d7d9303a2a12cdb952fd3434ed625cc4fdb5d853a995"
+  },
+  {
+   "path": "shared/audio/gen/emma/07337f44.mp3",
+   "bytes": 15788,
+   "sha256": "edaf52a75aff565ecc4d362d297d1cc2809bd46887d917647d73e1724de0e877"
+  },
+  {
+   "path": "shared/audio/gen/emma/0779c69d.mp3",
+   "bytes": 14060,
+   "sha256": "ae25a3d93faec566c23ad0c29e2ab43a15bb884965fd944b7e5bfa41e6497eab"
+  },
+  {
+   "path": "shared/audio/gen/emma/07c8efe9.mp3",
+   "bytes": 10028,
+   "sha256": "97a14c4d3d4a694a511994132d17a08b8699ba417c1f5b9961e3e8235fe75151"
+  },
+  {
+   "path": "shared/audio/gen/emma/081803aa.mp3",
+   "bytes": 6380,
+   "sha256": "a02bbe0cdcf505f600b49e27a561d4a15006df80114274c790382d53afe8c00f"
+  },
+  {
+   "path": "shared/audio/gen/emma/0867f232.mp3",
+   "bytes": 7724,
+   "sha256": "768ac2480dae4cff75d035c04d07df7dbb0ecba53b26a4d2a7fe209d790eb00b"
+  },
+  {
+   "path": "shared/audio/gen/emma/08a651d7.mp3",
+   "bytes": 7532,
+   "sha256": "f64aee5d16f54b238ee670d2b75481186660a45b0576031cf5856f6023274bae"
+  },
+  {
+   "path": "shared/audio/gen/emma/08b74239.mp3",
+   "bytes": 6572,
+   "sha256": "e88efddb9397ce925d1ef594fd7829d838a0a9f12d14e5880ad090e7eeb97f2d"
+  },
+  {
+   "path": "shared/audio/gen/emma/0a0b18ad.mp3",
+   "bytes": 135596,
+   "sha256": "0629c6fd955f92e6d167fdde0ed275814d01f333da76d927d51fc2cbfbf4dbc1"
+  },
+  {
+   "path": "shared/audio/gen/emma/0a15d962.mp3",
+   "bytes": 109484,
+   "sha256": "83d24dc4c4109b20a3969db170cb0b393f01fbb4530439079a69255d9c993e00"
+  },
+  {
+   "path": "shared/audio/gen/emma/0a336998.mp3",
+   "bytes": 11372,
+   "sha256": "1f97592a28ad65824717d91e30c07dfe768921eae6b1d49e158d0011f3b22b3c"
+  },
+  {
+   "path": "shared/audio/gen/emma/0abc4386.mp3",
+   "bytes": 7532,
+   "sha256": "8dba067e6ff10eb97f8e7b1555b0e3e2567b982d71bf1fd5f0f8d88f0aba50e8"
+  },
+  {
+   "path": "shared/audio/gen/emma/0ae733e9.mp3",
+   "bytes": 6572,
+   "sha256": "965b4a7b38bbb0f5bfe2b35fa72021f458169b10f618ca5e513c4dd283f7382e"
+  },
+  {
+   "path": "shared/audio/gen/emma/0b02f056.mp3",
+   "bytes": 10220,
+   "sha256": "32434bbb8520fb26bf68ea6b5d283e586409adc26048ad6d0d72ad60d4c4b858"
+  },
+  {
+   "path": "shared/audio/gen/emma/0ba0b96a.mp3",
+   "bytes": 12524,
+   "sha256": "98a4b69b4470a43cb60a21c99acbd272b4764fc1b487234a53f8170692460163"
+  },
+  {
+   "path": "shared/audio/gen/emma/0be940bc.mp3",
+   "bytes": 6380,
+   "sha256": "2ab0e21c0d011147c193f4cdfcb745365f4136202d81669eea3b5a622a026df2"
+  },
+  {
+   "path": "shared/audio/gen/emma/0c1aa66d.mp3",
+   "bytes": 147116,
+   "sha256": "cdd56c08c6f003781ed3d58c31b4a584b357aa84e559fd5c71be004878f952e7"
+  },
+  {
+   "path": "shared/audio/gen/emma/0c8f2406.mp3",
+   "bytes": 19436,
+   "sha256": "9fbf70b67a6c2bab3fccfa0a06cafabe0b1b4c54e7c200753edf5ee873932d7e"
+  },
+  {
+   "path": "shared/audio/gen/emma/0e1d1de1.mp3",
+   "bytes": 6956,
+   "sha256": "a9656bbc2225910fe93a405508a10fe4519c486624619c9659213c5443d465ff"
+  },
+  {
+   "path": "shared/audio/gen/emma/0e63c538.mp3",
+   "bytes": 5612,
+   "sha256": "d41c4cc15cefac056637e139216c562dfa813080804500f7af6176d797f25467"
+  },
+  {
+   "path": "shared/audio/gen/emma/0eddd4fd.mp3",
+   "bytes": 6188,
+   "sha256": "c4428edee2cd9d63a82076511a955edf2c854678e68fb0271c24cc0aa8b7cbbe"
+  },
+  {
+   "path": "shared/audio/gen/emma/0f620895.mp3",
+   "bytes": 14060,
+   "sha256": "fa9372f6cbb13c77a37cb73ccdccc9721126cbc169fb09f2b1f7f9974cc8a94d"
+  },
+  {
+   "path": "shared/audio/gen/emma/0f705741.mp3",
+   "bytes": 11180,
+   "sha256": "b66bab8714fde79bba43b172686e385de212a044e0dbf3ae264eea104c4c03b0"
+  },
+  {
+   "path": "shared/audio/gen/emma/10267c12.mp3",
+   "bytes": 11756,
+   "sha256": "a1c82c66077d1f009ee2887c0d914935fec155d168b80ee2111615e252f6ce3e"
+  },
+  {
+   "path": "shared/audio/gen/emma/102b0958.mp3",
+   "bytes": 15212,
+   "sha256": "17f03cfed45462343bfb02826e084279bbb1bc8fa339d396f7553ebe9ee715d2"
+  },
+  {
+   "path": "shared/audio/gen/emma/10709bd5.mp3",
+   "bytes": 8492,
+   "sha256": "860d0f1f0a41fbfef00ffa90b5eeebb4c37bb30ab0ddb4fb957c9eab2a852a6a"
+  },
+  {
+   "path": "shared/audio/gen/emma/11165837.mp3",
+   "bytes": 11372,
+   "sha256": "98215183fed6988d738c95252effaf1d65000a290c5fd385d06631b1173082fd"
+  },
+  {
+   "path": "shared/audio/gen/emma/119b62d1.mp3",
+   "bytes": 12716,
+   "sha256": "5bd5206607fc6f61ad84cf8359792937be10f72312cf27a484bb58a4ba03bda9"
+  },
+  {
+   "path": "shared/audio/gen/emma/1252ab48.mp3",
+   "bytes": 5612,
+   "sha256": "03bab19bd9c279fc2fef5cd89fd895d9fe4db7a6cb3464db48c23d0e7e95c56d"
+  },
+  {
+   "path": "shared/audio/gen/emma/12bacaa3.mp3",
+   "bytes": 13868,
+   "sha256": "d74e243cd4e2d8502dcd64deaa188e89361b296fde8015dfc047626ad9d54c31"
+  },
+  {
+   "path": "shared/audio/gen/emma/136efbfe.mp3",
+   "bytes": 5036,
+   "sha256": "0f31305e459020032c7b194704a98dea5d3c09cba36d28a147dddc3681169bd2"
+  },
+  {
+   "path": "shared/audio/gen/emma/13852b57.mp3",
+   "bytes": 115244,
+   "sha256": "162a503825fe9c95d599a8982b134930ad334ade56c01af926b574e6781eec47"
+  },
+  {
+   "path": "shared/audio/gen/emma/1389043a.mp3",
+   "bytes": 14252,
+   "sha256": "0a681f67412f7cb8481036dbd9460a8ea63d058d996d5ebdc6af5eb22251aaee"
+  },
+  {
+   "path": "shared/audio/gen/emma/13b63a45.mp3",
+   "bytes": 7532,
+   "sha256": "9aeafee37c4b846143e019002d8b13abaa1d2d92b359d5d41bc4d5d1d2a9c778"
+  },
+  {
+   "path": "shared/audio/gen/emma/13be32f9.mp3",
+   "bytes": 5612,
+   "sha256": "427cbee0e802162be4ddd2ca0045343b473a3736a7f44ede37b6403e385cb2c0"
+  },
+  {
+   "path": "shared/audio/gen/emma/13c3ed25.mp3",
+   "bytes": 7340,
+   "sha256": "a99c978a1e254e7251fbef052031bf18b972f7b1287f7e2533e1dbde89ea6d61"
+  },
+  {
+   "path": "shared/audio/gen/emma/14510dec.mp3",
+   "bytes": 18668,
+   "sha256": "fa9c443095348fad891daad9744d8557aa813c2f9df3fd631587b643a0be73ac"
+  },
+  {
+   "path": "shared/audio/gen/emma/14680807.mp3",
+   "bytes": 148844,
+   "sha256": "321c0513ec82aebee844f81ba7d2d5e0c3b87d7ff163ad3ce076d623d7415e0c"
+  },
+  {
+   "path": "shared/audio/gen/emma/1474f9bc.mp3",
+   "bytes": 10412,
+   "sha256": "946887a5a0c095e537ea49cd976690f8d831a5a0d9d0630b708208e12366e55a"
+  },
+  {
+   "path": "shared/audio/gen/emma/153d428e.mp3",
+   "bytes": 151340,
+   "sha256": "7d6a9281f31789a453509be7ace2d2e3fabe4f2a6655da7edd2d94014f91a6da"
+  },
+  {
+   "path": "shared/audio/gen/emma/154f27a2.mp3",
+   "bytes": 7532,
+   "sha256": "7e101436b0ff0f8d84f360cf79e356ade0af6f2abb02e2d46a5ebc3352b8c034"
+  },
+  {
+   "path": "shared/audio/gen/emma/167dd4c2.mp3",
+   "bytes": 88172,
+   "sha256": "5b29703b5c6f2ce0f6129d069194ae64c9685da29e94df4b318e96b0b0fc2da9"
+  },
+  {
+   "path": "shared/audio/gen/emma/16e5efee.mp3",
+   "bytes": 15020,
+   "sha256": "7f4d4758b85c958b578aa9ce174b0851bde606bf2a0596aaef8a16fa67393ced"
+  },
+  {
+   "path": "shared/audio/gen/emma/171dc300.mp3",
+   "bytes": 7724,
+   "sha256": "ac0e4d990f7650bf71882a0efb7d0a17c0e7b27135c31259eb9ee6f0b29d13ac"
+  },
+  {
+   "path": "shared/audio/gen/emma/173ec6b8.mp3",
+   "bytes": 6956,
+   "sha256": "b41c409fc3d5beae255ff1dda6e8a8170ca430ee60cb8939d826a2ef111d40d6"
+  },
+  {
+   "path": "shared/audio/gen/emma/1765dd35.mp3",
+   "bytes": 21548,
+   "sha256": "ae9b28d382cde65fb63bd552a90b5351cbb71f1475dbeb4f0e45cdc3fa6c1d74"
+  },
+  {
+   "path": "shared/audio/gen/emma/1772cb2f.mp3",
+   "bytes": 102572,
+   "sha256": "2a6cbe8bfad3dbab6104ae1dd3d49674e9529aae95f69a4ead249b640d5ba17d"
+  },
+  {
+   "path": "shared/audio/gen/emma/178566f3.mp3",
+   "bytes": 11756,
+   "sha256": "eac756ffd3fce61a0f58a19bcbe76f031976a76250357206f41d251116fa372d"
+  },
+  {
+   "path": "shared/audio/gen/emma/17c41cf9.mp3",
+   "bytes": 5228,
+   "sha256": "5373fcaf70e7052896f0c9ebd47d02d6773f1f870585405eeadeb6059a37d395"
+  },
+  {
+   "path": "shared/audio/gen/emma/17f497b6.mp3",
+   "bytes": 7148,
+   "sha256": "1847fbb746352a5457acb2c8def7f58cdf411fff0790ccf410b4dcf9e1a91157"
+  },
+  {
+   "path": "shared/audio/gen/emma/1920ed84.mp3",
+   "bytes": 8108,
+   "sha256": "0af036fa2e40154bc55a8feef4ad1e8aca9af3f480e17cf2764be43d0963cee6"
+  },
+  {
+   "path": "shared/audio/gen/emma/193e6978.mp3",
+   "bytes": 6572,
+   "sha256": "502a08feaabeb55e0334f981d71f9444c8c275ae3223fe1637cfbf34d315c056"
+  },
+  {
+   "path": "shared/audio/gen/emma/197247bd.mp3",
+   "bytes": 7724,
+   "sha256": "a308aa1d190336962364e83039ee8bc919a050e27f5e8197d7151ee75bcf6d65"
+  },
+  {
+   "path": "shared/audio/gen/emma/19dd2434.mp3",
+   "bytes": 8492,
+   "sha256": "13768075ba1fd72e9dbe44866f05003fb3c7f7102624776d661cf91da3928de1"
+  },
+  {
+   "path": "shared/audio/gen/emma/1ae33b34.mp3",
+   "bytes": 8684,
+   "sha256": "05dd8df591a47bb422a5b3f1617511deb7c0a6037e2d051719ba489e24b8be87"
+  },
+  {
+   "path": "shared/audio/gen/emma/1b0443ed.mp3",
+   "bytes": 17132,
+   "sha256": "a749aeded213b132d5f3e55af981dc214609a5888b68c09162d1fc9d0e66cefa"
+  },
+  {
+   "path": "shared/audio/gen/emma/1b20c09e.mp3",
+   "bytes": 10988,
+   "sha256": "ae6e0fd51dd17d1992ef31d0f4a52068bb7dfbd574e5dac760881634c67f3bae"
+  },
+  {
+   "path": "shared/audio/gen/emma/1bbb424f.mp3",
+   "bytes": 197036,
+   "sha256": "a6c2031faa8f3ca8cd65603471b309d222d49ba95d1ee8126e4713163c93b685"
+  },
+  {
+   "path": "shared/audio/gen/emma/1be22fb7.mp3",
+   "bytes": 6764,
+   "sha256": "51d7d71176d0392cd20af7c3431de299c54e538e25ca638c6dc02e2df69b5b63"
+  },
+  {
+   "path": "shared/audio/gen/emma/1c00185a.mp3",
+   "bytes": 74540,
+   "sha256": "61d3282ea5eccc3c9b4252e5e645c69dd125551a90400dba46336fff174747f3"
+  },
+  {
+   "path": "shared/audio/gen/emma/1c1710e3.mp3",
+   "bytes": 5228,
+   "sha256": "7bbd598b91da56c129a3eddc57f6d149433d33ceb9703dee2f598d0b50b3b15d"
+  },
+  {
+   "path": "shared/audio/gen/emma/1c18fbe2.mp3",
+   "bytes": 9644,
+   "sha256": "da799b79c7c619d7ec5cddd31ce38b2371bcd51e4751382950576bc203f9a4fb"
+  },
+  {
+   "path": "shared/audio/gen/emma/1c747ad9.mp3",
+   "bytes": 14444,
+   "sha256": "4dc06c220736453ed63727ece18ab33362e6c975fab46264789325eb179f7d19"
+  },
+  {
+   "path": "shared/audio/gen/emma/1c9acc55.mp3",
+   "bytes": 17324,
+   "sha256": "515db87be57ad99efc1bd2f2dce2e1f7e5a2f439917f939c35bd8ae1baa3f63c"
+  },
+  {
+   "path": "shared/audio/gen/emma/1cf0246a.mp3",
+   "bytes": 51500,
+   "sha256": "012c2ce88391afbe00e0ca315f1dc29f7b66c14c7a5e769baab8e7259c8f9a75"
+  },
+  {
+   "path": "shared/audio/gen/emma/1d6fe069.mp3",
+   "bytes": 6572,
+   "sha256": "ef433ec7b63c9f9afa37f2d0ccb094ba2b43b1cf7b9eaf9ae39ff160a5afac44"
+  },
+  {
+   "path": "shared/audio/gen/emma/1e525efa.mp3",
+   "bytes": 5804,
+   "sha256": "99ecde93da91919c4c166e76a97fe4189fd2634824c4f711a0f1e9a1efdd3a81"
+  },
+  {
+   "path": "shared/audio/gen/emma/1f8b577d.mp3",
+   "bytes": 12140,
+   "sha256": "a8583a6d66f546aafc4f0132345317e9b408ddd834e3ab74d3bcd4d378566d77"
+  },
+  {
+   "path": "shared/audio/gen/emma/2029095a.mp3",
+   "bytes": 10796,
+   "sha256": "ab8de4033d69912fab56228b0365d9c0d03ad2aac0473d01e61cc1ebee35ee1c"
+  },
+  {
+   "path": "shared/audio/gen/emma/20daee9a.mp3",
+   "bytes": 5228,
+   "sha256": "0a9b3c0b2d41e1733e381fe7f389a4b1dc4e17a7e6a68cb7ddeead292cb15bee"
+  },
+  {
+   "path": "shared/audio/gen/emma/20f5da66.mp3",
+   "bytes": 6380,
+   "sha256": "f47653bfee1cf9421fbd6ec13e8c48698fc0426886895205a0e20f09d291f34f"
+  },
+  {
+   "path": "shared/audio/gen/emma/21183e3f.mp3",
+   "bytes": 137324,
+   "sha256": "10d9617c57111348f6aab960c870f486d81b3b717fc45acd9b79f989f86c073b"
+  },
+  {
+   "path": "shared/audio/gen/emma/21f6afc3.mp3",
+   "bytes": 14252,
+   "sha256": "7024afadadba21d54b8930a4acc023bdc75cd3b0fc5ab31e3096494946353f65"
+  },
+  {
+   "path": "shared/audio/gen/emma/23425cdd.mp3",
+   "bytes": 31532,
+   "sha256": "e239fa67025ae9ff5c20092e8bb1287cbeb1e8a2fad54db90a601ce0962fc152"
+  },
+  {
+   "path": "shared/audio/gen/emma/23fa5bdf.mp3",
+   "bytes": 117356,
+   "sha256": "c8226178756328c9c3bac0b1ba67b4d1374a0983a19fa12c4e19edc301ff7274"
+  },
+  {
+   "path": "shared/audio/gen/emma/242048dc.mp3",
+   "bytes": 21164,
+   "sha256": "a2fe7ba38bbe2412c3811639786fbffa70916d091511b99e05a7df343fa56770"
+  },
+  {
+   "path": "shared/audio/gen/emma/2468a1e1.mp3",
+   "bytes": 127532,
+   "sha256": "a9733b6909f42971c9b1e0b434869a07faeef81a2ccd235d3dece6b2985ba0e8"
+  },
+  {
+   "path": "shared/audio/gen/emma/24b1b98e.mp3",
+   "bytes": 19436,
+   "sha256": "90b0b6c7b4096c28127fe26c56e38c034d3395faa20488fcbd3a20c80e9d398e"
+  },
+  {
+   "path": "shared/audio/gen/emma/25b22b7a.mp3",
+   "bytes": 24044,
+   "sha256": "046c143f62d7f334069f40a4ada1691d94f5a634634693635ae1f0438311f376"
+  },
+  {
+   "path": "shared/audio/gen/emma/2661289b.mp3",
+   "bytes": 16172,
+   "sha256": "f7cbddc700cecf7b9b35b84348d02fb5c31657ec586a8de66ae26beef9ec334a"
+  },
+  {
+   "path": "shared/audio/gen/emma/2691afd5.mp3",
+   "bytes": 5228,
+   "sha256": "34acd99acf0c5426eaebf4f3fe20251ae8ccb731395b3db232a30b0892df2ab7"
+  },
+  {
+   "path": "shared/audio/gen/emma/26a431a4.mp3",
+   "bytes": 153260,
+   "sha256": "a29356356a86e23ad91a32ab2e438fabdd74f2b4429de2923b2038447ccf6ce5"
+  },
+  {
+   "path": "shared/audio/gen/emma/271199f9.mp3",
+   "bytes": 13292,
+   "sha256": "2620d4fac17619533b2808d26901a8a3270f5484243a21d7c865b2691d5db532"
+  },
+  {
+   "path": "shared/audio/gen/emma/28395c8e.mp3",
+   "bytes": 5228,
+   "sha256": "8ea37e588897db07907cb501b76274930e3736bda0ec1bea44f4e592d388d560"
+  },
+  {
+   "path": "shared/audio/gen/emma/28f9d26b.mp3",
+   "bytes": 5420,
+   "sha256": "0c0a1d002b6e41b48159fc230be34a141d4ced75814ae4caa80841c0902211d6"
+  },
+  {
+   "path": "shared/audio/gen/emma/296ca3cb.mp3",
+   "bytes": 109868,
+   "sha256": "a5df3cdedfcce3e40d375ce0562901061fae5f32c3d6d246501fb75bd6846099"
+  },
+  {
+   "path": "shared/audio/gen/emma/2a3f0d12.mp3",
+   "bytes": 6764,
+   "sha256": "5d34b3bf5f9a66397b9371b6ad5c826f849eb664a2326ee1f1731982a0872083"
+  },
+  {
+   "path": "shared/audio/gen/emma/2a816ec6.mp3",
+   "bytes": 5228,
+   "sha256": "c59dd52e85d99168c17a0f81ecbc741e816a69a0dfa944ad8c2fa451ae39d33e"
+  },
+  {
+   "path": "shared/audio/gen/emma/2ab36003.mp3",
+   "bytes": 14060,
+   "sha256": "8a7327860ea7fe0feb7c877ebc9827312f12f84b1f53d74e4a76acb8e879184e"
+  },
+  {
+   "path": "shared/audio/gen/emma/2bc2fcd1.mp3",
+   "bytes": 12908,
+   "sha256": "d054ec6354413abded8d748a6eba228fc0e8b7172f5970b503ba69be189bda17"
+  },
+  {
+   "path": "shared/audio/gen/emma/2bf3e860.mp3",
+   "bytes": 11948,
+   "sha256": "9a8361cd5a0606d355eb9426b1343d81fa3e5927e21e6455f50aef018c0b6569"
+  },
+  {
+   "path": "shared/audio/gen/emma/2c70ef5d.mp3",
+   "bytes": 8300,
+   "sha256": "273d71fb9b0d35d9a12cbf66d7ad09ec7d38341003b2e01ea9a622cb8612dbab"
+  },
+  {
+   "path": "shared/audio/gen/emma/2cb03d73.mp3",
+   "bytes": 133484,
+   "sha256": "e3376529a71eaaf10e2544950ac25eb3a58925b3e6fa171467a965acb7cff9d5"
+  },
+  {
+   "path": "shared/audio/gen/emma/2cb6d1ae.mp3",
+   "bytes": 14828,
+   "sha256": "921099a63cb32260a7be96e9c574310ac29fe6457c53001fcd8eb3b270c1b7c2"
+  },
+  {
+   "path": "shared/audio/gen/emma/2cd74ae8.mp3",
+   "bytes": 13484,
+   "sha256": "3d6b6c22373a9aeda217e68a6a41588927a97446a6e2128c899b061f9323d1a6"
+  },
+  {
+   "path": "shared/audio/gen/emma/2cf62829.mp3",
+   "bytes": 5804,
+   "sha256": "9f93f7bd63a1e6d2b7ed5727281e16d0abeacf609ea93ac76a3f74aa4a30f482"
+  },
+  {
+   "path": "shared/audio/gen/emma/2d67c2ba.mp3",
+   "bytes": 179756,
+   "sha256": "9edfc7a148e7c815983fb4727f2d3baf8d909f71f1c0db596ca3384d01b3940a"
+  },
+  {
+   "path": "shared/audio/gen/emma/2d6bbae8.mp3",
+   "bytes": 6956,
+   "sha256": "e8e3d698320a0e67b20c1cc5541b639060d8babf0962e7762ccadb12993cb955"
+  },
+  {
+   "path": "shared/audio/gen/emma/2dd40760.mp3",
+   "bytes": 10220,
+   "sha256": "cc1626ff2b5a3cb8e46ed14606ef7a9ce89437dc72e3a0f3be7c2f9122127a05"
+  },
+  {
+   "path": "shared/audio/gen/emma/2e5ff36c.mp3",
+   "bytes": 6572,
+   "sha256": "046c52cdf83f3d7643ee10bd8ee81390be36972541980ed5db3dd6f89c20eeb8"
+  },
+  {
+   "path": "shared/audio/gen/emma/2e6e7094.mp3",
+   "bytes": 13100,
+   "sha256": "a1b5ad26b8304622a6bbdc8df810885178ee13d2b1c0446e5224b415693158a6"
+  },
+  {
+   "path": "shared/audio/gen/emma/2ea2ac39.mp3",
+   "bytes": 64748,
+   "sha256": "d26bb24eedbe1189440875e66b1491142f219de0b2ba3501adaebdfdcc0a0691"
+  },
+  {
+   "path": "shared/audio/gen/emma/2f35611f.mp3",
+   "bytes": 6956,
+   "sha256": "972ddf6d562e6f6af3f418d8070722af08fb461734aaf5cc22e4ab1a60e6bcd8"
+  },
+  {
+   "path": "shared/audio/gen/emma/2f42548f.mp3",
+   "bytes": 103340,
+   "sha256": "e65f0273e2f73ee0fa289564896cf60d698dceb27946fbc4f97b381018dafc80"
+  },
+  {
+   "path": "shared/audio/gen/emma/2f4e0b80.mp3",
+   "bytes": 9068,
+   "sha256": "e58b19ee6a63cfa09932f421fe670a0178c8c49ba1fcda3bc47e565dabd675f5"
+  },
+  {
+   "path": "shared/audio/gen/emma/30a89d82.mp3",
+   "bytes": 5804,
+   "sha256": "0a93d56de93482dcbe72c9a09e7761963c41d1f4507dc53cd151712887e0f510"
+  },
+  {
+   "path": "shared/audio/gen/emma/30bf3e3e.mp3",
+   "bytes": 5612,
+   "sha256": "db06bff5e840d2ebcbc9c789c62d1c7ee4e222ff1d6491312ce86220bd7a7deb"
+  },
+  {
+   "path": "shared/audio/gen/emma/31414ce3.mp3",
+   "bytes": 7148,
+   "sha256": "ea048bbe07601cdd71bab74f508fd63ccca97855ea556207c5221190a95dd6d0"
+  },
+  {
+   "path": "shared/audio/gen/emma/318cbeb2.mp3",
+   "bytes": 6764,
+   "sha256": "b464f9b48b55aa38f9ede02d53093e2ebb8be793c1fa031733c43cba7d023c3f"
+  },
+  {
+   "path": "shared/audio/gen/emma/31ee223e.mp3",
+   "bytes": 9260,
+   "sha256": "1b6feaf30a95d5b9e11fb89968a7f2163b4daf10d689147c613764c9bcc371eb"
+  },
+  {
+   "path": "shared/audio/gen/emma/3214d29b.mp3",
+   "bytes": 14828,
+   "sha256": "e9bd021ab6552eb8bf344823aaf04f0dcdc9e1e4123abcc68add412bfdf659c0"
+  },
+  {
+   "path": "shared/audio/gen/emma/321c045b.mp3",
+   "bytes": 7148,
+   "sha256": "7509b669f77d62ac0a206d782a414083e7aee5e72d032a594b26cc68c0b9d3ae"
+  },
+  {
+   "path": "shared/audio/gen/emma/3254b4c8.mp3",
+   "bytes": 8876,
+   "sha256": "703ac6ae0a471c7f7cd81695517f86f39b7736cf24c84b323271762edcc81cee"
+  },
+  {
+   "path": "shared/audio/gen/emma/326c47e5.mp3",
+   "bytes": 15212,
+   "sha256": "2e8e8f2760a8893e9e8681eb55b1b43e0a138a980d938b37d81befdf6b68b6a3"
+  },
+  {
+   "path": "shared/audio/gen/emma/33907137.mp3",
+   "bytes": 10412,
+   "sha256": "24455edb7ae3e4d1fd15d06331389e4af0868469c483db308a8069b46850e13e"
+  },
+  {
+   "path": "shared/audio/gen/emma/33ee4b1a.mp3",
+   "bytes": 9452,
+   "sha256": "76cbad4f93acdab4da7db49080a0caf590c53036f9b1753780ea837827070842"
+  },
+  {
+   "path": "shared/audio/gen/emma/34068fd7.mp3",
+   "bytes": 4844,
+   "sha256": "1586a0d5e3e2afbcc5a8d945fd3f40ba8f8a88584332ebf5e58512c8c305eef3"
+  },
+  {
+   "path": "shared/audio/gen/emma/340724cd.mp3",
+   "bytes": 6380,
+   "sha256": "f37ce7e9fc99dc213f23c919b9d0ce641c4ba99e232a55a873333ccb68295b97"
+  },
+  {
+   "path": "shared/audio/gen/emma/344df40c.mp3",
+   "bytes": 134252,
+   "sha256": "009bfebc5a86a6dc742dd7cfc865a9c64c65831ec7e21c83417188a67e0eeab0"
+  },
+  {
+   "path": "shared/audio/gen/emma/3450c9de.mp3",
+   "bytes": 8300,
+   "sha256": "1a52fafc6dad63763a0e2f809e0465015bcde610105e66920992dfcca7b07fff"
+  },
+  {
+   "path": "shared/audio/gen/emma/352d3b45.mp3",
+   "bytes": 15980,
+   "sha256": "c3394a81a48ddf63b88096e983744518e90e4136be7da900590461031ef9966e"
+  },
+  {
+   "path": "shared/audio/gen/emma/359ac1ce.mp3",
+   "bytes": 5228,
+   "sha256": "26c6fd4d34e38d4b3086ab5434ad312c3f0a4320d0e8faa3892f608d806b08f2"
+  },
+  {
+   "path": "shared/audio/gen/emma/35f6bd89.mp3",
+   "bytes": 15980,
+   "sha256": "94f8eb95ab53af9c35d6e7e1955fbcd840c7c4167e32ce057eb13a5905d00c2e"
+  },
+  {
+   "path": "shared/audio/gen/emma/361cb537.mp3",
+   "bytes": 12524,
+   "sha256": "75c65103538cec0cd012eead78c4a9cfce8238687994d8663a556244e35af317"
+  },
+  {
+   "path": "shared/audio/gen/emma/3687d6b5.mp3",
+   "bytes": 15980,
+   "sha256": "d43f0ff9bfca8f1b4e4e505342576c92a658cb225614eddb86aeafb0d9175a0f"
+  },
+  {
+   "path": "shared/audio/gen/emma/369ac361.mp3",
+   "bytes": 5420,
+   "sha256": "ae290706d6ca6fb7bd959c61a5979d3786e73ef5e54c43b266b7a35c877cffd7"
+  },
+  {
+   "path": "shared/audio/gen/emma/370b416c.mp3",
+   "bytes": 12140,
+   "sha256": "1afff84697e4c091d1d175c624c45eb41584f8d247514dcdb6b52135b709f39c"
+  },
+  {
+   "path": "shared/audio/gen/emma/37c5c3bd.mp3",
+   "bytes": 123500,
+   "sha256": "0cceb1316811141f58a5b636e4539943980e2e7a1c7526e52af5457c474459cd"
+  },
+  {
+   "path": "shared/audio/gen/emma/39865723.mp3",
+   "bytes": 9836,
+   "sha256": "36ddeaf1e41ba361acc3ded6b8dc66ef9f2ff65cb3099afefc3924065d4b9dbc"
+  },
+  {
+   "path": "shared/audio/gen/emma/3a454d96.mp3",
+   "bytes": 18092,
+   "sha256": "d7fba179b2dff1c1785813d90dcefc0f7d5a0a36c1c35bc38ea3cca2e5689a86"
+  },
+  {
+   "path": "shared/audio/gen/emma/3a7514a2.mp3",
+   "bytes": 35948,
+   "sha256": "e5100d59291a6d6953a64c2de694fa852ffd940bb859a67c46a1c7c69cdd96a4"
+  },
+  {
+   "path": "shared/audio/gen/emma/3aae7aac.mp3",
+   "bytes": 24620,
+   "sha256": "e321b269654936e598b5633357c05e35eebd050da1a3522ac1e2604f993e9c6c"
+  },
+  {
+   "path": "shared/audio/gen/emma/3afb367d.mp3",
+   "bytes": 17132,
+   "sha256": "72d8b3f251c2cecb5eb9cbeea49e783cef97cdebd378bf5289207bc4f9ba4aff"
+  },
+  {
+   "path": "shared/audio/gen/emma/3b8e5949.mp3",
+   "bytes": 10412,
+   "sha256": "e96f503043eedac589fbb2ffdc8303f86e17a9202868c110f4436863ef836fb6"
+  },
+  {
+   "path": "shared/audio/gen/emma/3c072bd1.mp3",
+   "bytes": 6572,
+   "sha256": "96cbe08d6f5004540c8aaed4b706c6ae03e4085878934a5e878e214f074baa06"
+  },
+  {
+   "path": "shared/audio/gen/emma/3c3ea52f.mp3",
+   "bytes": 5420,
+   "sha256": "4606610800e75f5d69e01cf4d91a593200b8f3f0d69aaabf8841f39f4344bb06"
+  },
+  {
+   "path": "shared/audio/gen/emma/3c525b9c.mp3",
+   "bytes": 46124,
+   "sha256": "f32d21eba9f489dbadb4ae71efa64d30f658990fa888f7d886119f29c8f77da5"
+  },
+  {
+   "path": "shared/audio/gen/emma/3c938fd3.mp3",
+   "bytes": 19052,
+   "sha256": "a345a8fd0c8b4be25d6cbe28c8b1228f1deb45eadb3fc049a530c5bb4b47c63d"
+  },
+  {
+   "path": "shared/audio/gen/emma/3cc24c29.mp3",
+   "bytes": 15788,
+   "sha256": "3c2a89066e913a190ad5cbc33af92d5f415bde8eb71c50e13a6b78fd5f7d04f8"
+  },
+  {
+   "path": "shared/audio/gen/emma/3d0515b1.mp3",
+   "bytes": 9452,
+   "sha256": "013bdf68fecb5c30b3b83af9f46eec3e1ffbe8e284724b82bfbe33b5a0e30342"
+  },
+  {
+   "path": "shared/audio/gen/emma/3e0b81cd.mp3",
+   "bytes": 5420,
+   "sha256": "9e978197e84e6e06a383a90edbfc4fb9fe463693d703830106b1320a2bcffaa4"
+  },
+  {
+   "path": "shared/audio/gen/emma/3e0bd66b.mp3",
+   "bytes": 17324,
+   "sha256": "3615b0bdff5bfb8ded1299fee9f71d95f66c8d9a981d42afcb8a51150254e370"
+  },
+  {
+   "path": "shared/audio/gen/emma/3e572def.mp3",
+   "bytes": 33260,
+   "sha256": "891eab7951a031c5c950d30c7096b6d76e576441377c1776bdd2b8f8f07f11f6"
+  },
+  {
+   "path": "shared/audio/gen/emma/3eb86c0c.mp3",
+   "bytes": 36524,
+   "sha256": "a7c1b85a62d4406e6f95c6311f15758e67ecdb2c0592526ce7f1670347b31813"
+  },
+  {
+   "path": "shared/audio/gen/emma/3edf90cf.mp3",
+   "bytes": 5996,
+   "sha256": "f9b1840d038a94968c6f49cfc2d20c959d192695981389e138a13f5a3a701e47"
+  },
+  {
+   "path": "shared/audio/gen/emma/4042eed1.mp3",
+   "bytes": 175724,
+   "sha256": "98fe3b2c50a757f076d0994d3e508fc02499b54bb763eecc23478bcbedbb4267"
+  },
+  {
+   "path": "shared/audio/gen/emma/40518014.mp3",
+   "bytes": 147308,
+   "sha256": "642fada15d3444f9c572db27e9e895d98cd87e50114863af4c4ea1d464185421"
+  },
+  {
+   "path": "shared/audio/gen/emma/406ab2f9.mp3",
+   "bytes": 5996,
+   "sha256": "24d36b22eac99a664dd06dd572cad38ec2e3aac793048563efe6484b19f4e941"
+  },
+  {
+   "path": "shared/audio/gen/emma/40849c94.mp3",
+   "bytes": 6572,
+   "sha256": "51a3bd3c35b64b36a663fd67b98bf9dd68f9ea3d2317736a6adcc208477cc7d2"
+  },
+  {
+   "path": "shared/audio/gen/emma/40e158c5.mp3",
+   "bytes": 17324,
+   "sha256": "88aab09afe825db68d4df88da1112056224923ac918cca300cdcba0f56fa86e0"
+  },
+  {
+   "path": "shared/audio/gen/emma/411a9ca6.mp3",
+   "bytes": 5228,
+   "sha256": "ee16fba0eed43bfa1d5cd2015876a73e2fa6f8fef57c100b289eb766c056f5f7"
+  },
+  {
+   "path": "shared/audio/gen/emma/4181190f.mp3",
+   "bytes": 56300,
+   "sha256": "b105854c06ca8f053927b85be2390061162884b1d1433ba93c712634c75e398a"
+  },
+  {
+   "path": "shared/audio/gen/emma/418fc353.mp3",
+   "bytes": 6572,
+   "sha256": "5750b6a625bdca9d7c0a911f6781b9846103e9e7d71ac3de415befc1d98e6f33"
+  },
+  {
+   "path": "shared/audio/gen/emma/41dbc470.mp3",
+   "bytes": 16172,
+   "sha256": "96abe46fcd04b64961d80835723546c6b1caa3531e0899aede2e2ecea0d33c93"
+  },
+  {
+   "path": "shared/audio/gen/emma/42aac215.mp3",
+   "bytes": 6572,
+   "sha256": "f452d94d63883d64836d80b5a7e90af63a557c1339e6633bd4f345ba08a0223e"
+  },
+  {
+   "path": "shared/audio/gen/emma/433924c9.mp3",
+   "bytes": 11564,
+   "sha256": "0982594e7fee2004071d7d17bfb6bcc48e4cb05062a7519c6a88111330addaae"
+  },
+  {
+   "path": "shared/audio/gen/emma/43dcf9b1.mp3",
+   "bytes": 13676,
+   "sha256": "45cd8781bc41c071bea5c91bac244d7d95a7b2caa53be57182a9f6072a02aa4b"
+  },
+  {
+   "path": "shared/audio/gen/emma/444a55de.mp3",
+   "bytes": 84332,
+   "sha256": "a91bf5d08a94df22b15892bba19843e94ba06eedb8ae3f5bc861a5f7466327cd"
+  },
+  {
+   "path": "shared/audio/gen/emma/44ba9034.mp3",
+   "bytes": 108140,
+   "sha256": "712f30d09a9ab86393353ea514ba9a563f5bd5ff1bc8bec18b1f2abb2e23f5f2"
+  },
+  {
+   "path": "shared/audio/gen/emma/45fb71ec.mp3",
+   "bytes": 6764,
+   "sha256": "d3f575d48f8f6d8cf7d91f9458fb91a3bde0dcefabb021ffdf989e42a51d9501"
+  },
+  {
+   "path": "shared/audio/gen/emma/46c8ca3e.mp3",
+   "bytes": 8684,
+   "sha256": "a15b67e094e534e58d0804785641522b05703b8b79b8a432eb476b1c7c9e953f"
+  },
+  {
+   "path": "shared/audio/gen/emma/46da75a8.mp3",
+   "bytes": 55916,
+   "sha256": "ff046d55ca2dbe866b231246074e966c583b25ad4a57c41bfca2044e0073511d"
+  },
+  {
+   "path": "shared/audio/gen/emma/46f47804.mp3",
+   "bytes": 5228,
+   "sha256": "55fceddf4d7c7dd656308d90badf76b6d95c25b57c900be44225dcbb732f9093"
+  },
+  {
+   "path": "shared/audio/gen/emma/474c42e4.mp3",
+   "bytes": 5036,
+   "sha256": "177f90b03bb81c4aba349c6f1140fb56cafc83e486361edcb319e0108edc0303"
+  },
+  {
+   "path": "shared/audio/gen/emma/47628a4e.mp3",
+   "bytes": 6188,
+   "sha256": "a78bc09f1e0a29d227480f931d3f370d9be80dec3063f8c6f3dddec2aacc7484"
+  },
+  {
+   "path": "shared/audio/gen/emma/4810a7cc.mp3",
+   "bytes": 8684,
+   "sha256": "fe360e57a9150ddc129451498983ebe7a1cc543a7be4367ab87bce37991024e0"
+  },
+  {
+   "path": "shared/audio/gen/emma/4838c3fb.mp3",
+   "bytes": 49004,
+   "sha256": "911eb6282774a05279c3acba79921b6ad9dd07bef0775e8cda73584f2857b89e"
+  },
+  {
+   "path": "shared/audio/gen/emma/48cf3f2f.mp3",
+   "bytes": 8108,
+   "sha256": "c223a507dc68dfe9edcbaaab2bd62435ae62a8cece1564f834f1b1d4611af2b5"
+  },
+  {
+   "path": "shared/audio/gen/emma/49277c93.mp3",
+   "bytes": 5804,
+   "sha256": "04c20f5f4a255b8409f7f5abbdf792e24bd38b49fc4401472a2a2ba018290ef3"
+  },
+  {
+   "path": "shared/audio/gen/emma/492954bb.mp3",
+   "bytes": 6764,
+   "sha256": "a8834c395294651f10030f91843beee9ed9b66ed459dd6289aaaff197f3174d2"
+  },
+  {
+   "path": "shared/audio/gen/emma/4981eb6d.mp3",
+   "bytes": 20780,
+   "sha256": "11b1e54376fc0ef266c37190e362fec59b20c83ee9949f5cbe604945e466f40e"
+  },
+  {
+   "path": "shared/audio/gen/emma/49c6c879.mp3",
+   "bytes": 6764,
+   "sha256": "07ca6efc209c8a834cb370a89e1abc26ad41a88359bb1ce24dbdd234c4c08b1e"
+  },
+  {
+   "path": "shared/audio/gen/emma/4a10c7c1.mp3",
+   "bytes": 9452,
+   "sha256": "60380dd1a3ba469d68046e4b95b6f0a62756d14b86d2cb5aa69e62aa1ef26b77"
+  },
+  {
+   "path": "shared/audio/gen/emma/4a626269.mp3",
+   "bytes": 8300,
+   "sha256": "a410c7139ea424a687d608c329c8e0c742a92d5d8da39df8b1b6457c259920c7"
+  },
+  {
+   "path": "shared/audio/gen/emma/4a7d82ed.mp3",
+   "bytes": 17516,
+   "sha256": "56b490092715a5465c2e72bfbced020d5b935e634a471eaf938aa1c44f154274"
+  },
+  {
+   "path": "shared/audio/gen/emma/4afac135.mp3",
+   "bytes": 6380,
+   "sha256": "df52c6938a11cbe2f69ed461b410a33426264460b40edf04585e58268d3c6612"
+  },
+  {
+   "path": "shared/audio/gen/emma/4b608264.mp3",
+   "bytes": 152876,
+   "sha256": "bd64a62ff79e3e4f02d3a2c4b3e812a775bc6c1e033ee515870af284533e8888"
+  },
+  {
+   "path": "shared/audio/gen/emma/4b96893f.mp3",
+   "bytes": 15980,
+   "sha256": "d7dbe03bd6c382861b636205567f52a4201fb359998c8532cf01fb66d405c2ae"
+  },
+  {
+   "path": "shared/audio/gen/emma/4bc05ed5.mp3",
+   "bytes": 17132,
+   "sha256": "fd3b604a1066a74ca27f618858f9a088057ac4acc507ec38aeeddff351bf80a8"
+  },
+  {
+   "path": "shared/audio/gen/emma/4c527e41.mp3",
+   "bytes": 9836,
+   "sha256": "b9179ff93b36dc0ecd3813bef228909028c17dce7387a69cd2f4d4ce9615f4f0"
+  },
+  {
+   "path": "shared/audio/gen/emma/4d2e58d2.mp3",
+   "bytes": 18860,
+   "sha256": "6fdd9963fd2b4d38657b120e007eda44fecaccd55b982fb0a7694e46e64d51a2"
+  },
+  {
+   "path": "shared/audio/gen/emma/4e021cf4.mp3",
+   "bytes": 15980,
+   "sha256": "e0e57287fc5871206f96cced3f930f12ed794b2ca5aafb6d82ab6e9a963519eb"
+  },
+  {
+   "path": "shared/audio/gen/emma/4e53c0f4.mp3",
+   "bytes": 17900,
+   "sha256": "82561d3b4d716fefe765ac00c1dc1def47ffcc156c374437b3ee1b4c83e910d9"
+  },
+  {
+   "path": "shared/audio/gen/emma/4ece929e.mp3",
+   "bytes": 79724,
+   "sha256": "14ec3a506679c6a737eed783933807154652898db0102c7b7cb243904feb4602"
+  },
+  {
+   "path": "shared/audio/gen/emma/4ed734ed.mp3",
+   "bytes": 22508,
+   "sha256": "5407d85ebfeeb7a80978cc7bf9337dffa0c592d42d40ae70d665f7f5abd5b52d"
+  },
+  {
+   "path": "shared/audio/gen/emma/4faf55c0.mp3",
+   "bytes": 103724,
+   "sha256": "3ccd9ca8ed82dae942947670b509db78f33688b6f95f60e3c14222eff6cb0e33"
+  },
+  {
+   "path": "shared/audio/gen/emma/4fd8108a.mp3",
+   "bytes": 5036,
+   "sha256": "b339fd87e81ab4d795a44ee4e91864c1310e06e41bfa2391df9493aa1580af59"
+  },
+  {
+   "path": "shared/audio/gen/emma/50533e6d.mp3",
+   "bytes": 13868,
+   "sha256": "1189a0cf8c29f4880e5bc0e25528ee78067ceab0a8fe5516b992fe18ee4e50f6"
+  },
+  {
+   "path": "shared/audio/gen/emma/506af593.mp3",
+   "bytes": 5228,
+   "sha256": "aecba54450093d0b797513461e37c364c12aecf0be7bf244e6b232eae37561c3"
+  },
+  {
+   "path": "shared/audio/gen/emma/50b8ae7d.mp3",
+   "bytes": 15980,
+   "sha256": "3de24cf4d22c775b5a887f510a76098b845bfcc92af9f6befc179cfa82bac3ca"
+  },
+  {
+   "path": "shared/audio/gen/emma/5120324b.mp3",
+   "bytes": 22124,
+   "sha256": "7d55773a7f051a10d52cc69adc6668b8625026324d8e5fb6b92c3bad940a754c"
+  },
+  {
+   "path": "shared/audio/gen/emma/517902f4.mp3",
+   "bytes": 9068,
+   "sha256": "ae376ca36ae50b3e3f7f7788cdb1746d94ff5db673e25a2ac7789eae3ae5592e"
+  },
+  {
+   "path": "shared/audio/gen/emma/51fadabe.mp3",
+   "bytes": 121964,
+   "sha256": "70325abe1d185fe5a41e2a8af501bd6db7fe34842196bdc19d1b4c56becea797"
+  },
+  {
+   "path": "shared/audio/gen/emma/51fb398c.mp3",
+   "bytes": 6188,
+   "sha256": "4c78f46beb59e6fe0b456961e02b2828d7a3f214ccd3b4303fc70330acbfd7d6"
+  },
+  {
+   "path": "shared/audio/gen/emma/522c83d7.mp3",
+   "bytes": 12332,
+   "sha256": "d5c67121bc641ded09b64ddbcb5c59afb9835f282e27a3451b990a3ac87e932b"
+  },
+  {
+   "path": "shared/audio/gen/emma/52df6b32.mp3",
+   "bytes": 8108,
+   "sha256": "395fd4549d0a8d1181a5c05b3a599463ccff99f0598dc8e4d66c979843492a89"
+  },
+  {
+   "path": "shared/audio/gen/emma/53b36810.mp3",
+   "bytes": 11372,
+   "sha256": "215bab94fc6423b7c43dc59b512bcd93122e0ae4ec4904ffd749ffe74053f0f7"
+  },
+  {
+   "path": "shared/audio/gen/emma/549e6528.mp3",
+   "bytes": 14636,
+   "sha256": "248f1f066fa65dfa4d6210b28bba0828e8ab7aea20d02e538ebfdd7add47347f"
+  },
+  {
+   "path": "shared/audio/gen/emma/5509fe2e.mp3",
+   "bytes": 6188,
+   "sha256": "26443675803cd3d7392ac6b978842936272514feafbfc20f1d8b7c8b4179d1f1"
+  },
+  {
+   "path": "shared/audio/gen/emma/5519a947.mp3",
+   "bytes": 5804,
+   "sha256": "a6ac1979135b32a8df3e850b5ed6b0cf122f5df4b6a55688e5ce79c5240ee90d"
+  },
+  {
+   "path": "shared/audio/gen/emma/567798c7.mp3",
+   "bytes": 96428,
+   "sha256": "f35a5faea70f5c681b30fd367f9932bd19a94164359ffa2ddd2e256d6e92803b"
+  },
+  {
+   "path": "shared/audio/gen/emma/569eb8d9.mp3",
+   "bytes": 6956,
+   "sha256": "b7aa8c5627570a25d25ff9c57a4c86869b1723d56b95754e60db137341e4293f"
+  },
+  {
+   "path": "shared/audio/gen/emma/588f0313.mp3",
+   "bytes": 15212,
+   "sha256": "abf775fb9f4686113056ab08ccf4529920dff5763daf76c1f588f9377de7e080"
+  },
+  {
+   "path": "shared/audio/gen/emma/58cebc26.mp3",
+   "bytes": 12524,
+   "sha256": "818e59ef9ea9f342e27a874d18ab2b0f983a9edf9950fdfd3c24044fdfe4181f"
+  },
+  {
+   "path": "shared/audio/gen/emma/5902b394.mp3",
+   "bytes": 14444,
+   "sha256": "6aa2cb44091ea0e0492bd177975fa1fe22e135c9a29b10ea92e8950075453c41"
+  },
+  {
+   "path": "shared/audio/gen/emma/592ad4d0.mp3",
+   "bytes": 7916,
+   "sha256": "f43d29e9850d47a6bc0070738b28b6531acec1f7251345b30a0e6cd747ebde4d"
+  },
+  {
+   "path": "shared/audio/gen/emma/5a09b7a1.mp3",
+   "bytes": 7340,
+   "sha256": "2d5aff1a907c41e9dff48bbff573b9262f3e245fc5fce33b9d30140e2a6bffc9"
+  },
+  {
+   "path": "shared/audio/gen/emma/5ac0f8d6.mp3",
+   "bytes": 51308,
+   "sha256": "04f6cac48039493e972752eb0a509757d47b5858730e1fe3b0700abc1efc6b05"
+  },
+  {
+   "path": "shared/audio/gen/emma/5c07854f.mp3",
+   "bytes": 5228,
+   "sha256": "9e58809059dd6a57d85af78648e45356f64330c4ab73662a49dac5aaf9af0728"
+  },
+  {
+   "path": "shared/audio/gen/emma/5c4c9d34.mp3",
+   "bytes": 12140,
+   "sha256": "bef61fcd1becce9a5c6f20cdb7172570d54fe85957bfd41269f4437fa8f8a34e"
+  },
+  {
+   "path": "shared/audio/gen/emma/5d11d86a.mp3",
+   "bytes": 5804,
+   "sha256": "79d298244ab133b340b6d00162c1d0972ce9929a8137e279a98f307a6f3cfc69"
+  },
+  {
+   "path": "shared/audio/gen/emma/5d9edb76.mp3",
+   "bytes": 6764,
+   "sha256": "50fb599d601775be3c42def0968298ec455ccf10f147180e4a4eaf385cf8b193"
+  },
+  {
+   "path": "shared/audio/gen/emma/5e39f9bd.mp3",
+   "bytes": 170732,
+   "sha256": "65d0d9797e60e86d72d56c5d0535d113154c3e5f48e78206356ec5174046e422"
+  },
+  {
+   "path": "shared/audio/gen/emma/5e45a7da.mp3",
+   "bytes": 15980,
+   "sha256": "c20337eafbc982c636603c2d858579621c22576937cf235de2d2353628a7a4d1"
+  },
+  {
+   "path": "shared/audio/gen/emma/5ee08c36.mp3",
+   "bytes": 5612,
+   "sha256": "85a9e7397d808d35766998ffd22286039636fcd0fbaa064aa14d02a8d996add3"
+  },
+  {
+   "path": "shared/audio/gen/emma/5ff099d4.mp3",
+   "bytes": 110060,
+   "sha256": "03970e8e89247d2e6ebf478eb17c8c488be1f31a881531b1d71165e4d9a5ac86"
+  },
+  {
+   "path": "shared/audio/gen/emma/5fff19c8.mp3",
+   "bytes": 6572,
+   "sha256": "e928884eb5cebec99a5eb3ff95648eff9b7488e6954a747e3403357a693e24fb"
+  },
+  {
+   "path": "shared/audio/gen/emma/60d11332.mp3",
+   "bytes": 11372,
+   "sha256": "eb46b8221e80a2e323aa600421745859fa8cee206f7e7651000f24d66f1332c9"
+  },
+  {
+   "path": "shared/audio/gen/emma/61cadaf3.mp3",
+   "bytes": 90476,
+   "sha256": "500f021735a19256ed74bd0e783e0826ad8be6217b5d1574a546908daafc2694"
+  },
+  {
+   "path": "shared/audio/gen/emma/6333e066.mp3",
+   "bytes": 5420,
+   "sha256": "3fdbc3abcad46050c9db9b710e34d3a24dfaaa234d8ac05fa8fae054e4bdeab9"
+  },
+  {
+   "path": "shared/audio/gen/emma/634a640c.mp3",
+   "bytes": 5228,
+   "sha256": "ac5e5806673ffbd938dd9ceeedb233750cd1c6776048d397ad795f8bcc2780b4"
+  },
+  {
+   "path": "shared/audio/gen/emma/6443ea4a.mp3",
+   "bytes": 6764,
+   "sha256": "ba7845adf89016f6405e4c01ba296b92b6d64c9385fac07e748994ae73741f12"
+  },
+  {
+   "path": "shared/audio/gen/emma/6481a58f.mp3",
+   "bytes": 46892,
+   "sha256": "9f65ceabc27812a751afa658ccf8597c18496a82d38ce505f391a0979f662a67"
+  },
+  {
+   "path": "shared/audio/gen/emma/65adeced.mp3",
+   "bytes": 5612,
+   "sha256": "2387cdcdaa80bb0af23d49af06c79d296c009249c8cf9dd3e842795a6feb9126"
+  },
+  {
+   "path": "shared/audio/gen/emma/668caa49.mp3",
+   "bytes": 17900,
+   "sha256": "af3a3d073008baacc9b4930de22d9d47ffb99314cc1eb2f3f457ed828b706a1b"
+  },
+  {
+   "path": "shared/audio/gen/emma/672d0c51.mp3",
+   "bytes": 6572,
+   "sha256": "55ea976eba20f8dec47c9538c35990cbf6ffba3211d8e533b97638a6d78b5b8d"
+  },
+  {
+   "path": "shared/audio/gen/emma/6797d30d.mp3",
+   "bytes": 9260,
+   "sha256": "5ff337e7db8bca115b2a106307566fdbc117ee94edc07db4a347cb189c1b2eb7"
+  },
+  {
+   "path": "shared/audio/gen/emma/6891deb5.mp3",
+   "bytes": 12524,
+   "sha256": "5c4a513f319dbb91e0641888e5e215c41f4d29b33efebbcca1171d2dfc456f82"
+  },
+  {
+   "path": "shared/audio/gen/emma/691a7367.mp3",
+   "bytes": 5996,
+   "sha256": "8f7f16259d77e0ce607e646c04b7022bc85f122ac11b5564eece511f383774c6"
+  },
+  {
+   "path": "shared/audio/gen/emma/69f3febf.mp3",
+   "bytes": 20396,
+   "sha256": "1e79223ccd749ff0a915ff0ed4dfd2fabe33ace6af299227ecd1dbb9bf3be7e8"
+  },
+  {
+   "path": "shared/audio/gen/emma/6a2306c2.mp3",
+   "bytes": 6188,
+   "sha256": "70f9a8b4173509650dd567b8ec1c4bd9da9d40552c5d0ac3b7683294a595ee91"
+  },
+  {
+   "path": "shared/audio/gen/emma/6a2999e3.mp3",
+   "bytes": 5804,
+   "sha256": "226386519c6cbc76750d03bc2daec92b091a03894792fe043c9e7312f1cec787"
+  },
+  {
+   "path": "shared/audio/gen/emma/6a693046.mp3",
+   "bytes": 15404,
+   "sha256": "9d053b73ff299a8a3064e408afb40f46eb9636a5f7696316313deab4c9b227c7"
+  },
+  {
+   "path": "shared/audio/gen/emma/6a89da18.mp3",
+   "bytes": 19628,
+   "sha256": "4a397c4649abc8effd7aba84ec850179614ea5264e1af677835fdd42109fd0c3"
+  },
+  {
+   "path": "shared/audio/gen/emma/6c067fd2.mp3",
+   "bytes": 5420,
+   "sha256": "40e95d7fe871ecdc8921dcbf31ed6b2acd6ca87938e9ddb7c32141ee87e44ccd"
+  },
+  {
+   "path": "shared/audio/gen/emma/6d05617b.mp3",
+   "bytes": 5228,
+   "sha256": "cd56c6fbaecf0663b1aa9c032a8494d37761fe0b788c63c1e80bc009a5bb407a"
+  },
+  {
+   "path": "shared/audio/gen/emma/6d12af05.mp3",
+   "bytes": 6956,
+   "sha256": "c7f328c7387db0db2add8e42b0a5089f3ff58439975d80e88d33b67d120579a2"
+  },
+  {
+   "path": "shared/audio/gen/emma/6d16b749.mp3",
+   "bytes": 9644,
+   "sha256": "8611861f98281fb4df98c89e965c0707998d87ae222a26b4d568dee79f148520"
+  },
+  {
+   "path": "shared/audio/gen/emma/6ea136e4.mp3",
+   "bytes": 15212,
+   "sha256": "caf6de2e33a84b8fa443f02981c4a1defafacea010fdb39c23d7c4bcb6fc4d25"
+  },
+  {
+   "path": "shared/audio/gen/emma/6ec95f00.mp3",
+   "bytes": 8684,
+   "sha256": "ddf352735ea5d98eb35e527a114742b71519e5a2aa9a29c0177ab7496cfb02cb"
+  },
+  {
+   "path": "shared/audio/gen/emma/6f29cd79.mp3",
+   "bytes": 7532,
+   "sha256": "601fa4c9afcc71aa47b87189ba8a627db58e2cc7a8bcc5073d5a1369735c2d7e"
+  },
+  {
+   "path": "shared/audio/gen/emma/6f5aba59.mp3",
+   "bytes": 16748,
+   "sha256": "e0a9d3c90d3caaf60f1ff350bf8fdd6c8925033c2242d22a518dc778294e0d2e"
+  },
+  {
+   "path": "shared/audio/gen/emma/6f75bb15.mp3",
+   "bytes": 125228,
+   "sha256": "3a3ca2e108e269ff3380db56f5673b41e59b8aa29be2a5ad2f8578a1025c4146"
+  },
+  {
+   "path": "shared/audio/gen/emma/6fa6c5cd.mp3",
+   "bytes": 5228,
+   "sha256": "e983d50c954f9bfb43d0f5657d83133d8203a47d9da675b7a1eadb549cfc420e"
+  },
+  {
+   "path": "shared/audio/gen/emma/6fd74132.mp3",
+   "bytes": 6764,
+   "sha256": "c27333a20ce884cc90e15eb25659becfddf753140a8e0ff1b42f6b8aa2500ec3"
+  },
+  {
+   "path": "shared/audio/gen/emma/6fe93422.mp3",
+   "bytes": 56108,
+   "sha256": "039835bec6c2dc7385e8d8deffdf23b83878cf17537afde0ed1eb0fdadf8de40"
+  },
+  {
+   "path": "shared/audio/gen/emma/6fef6476.mp3",
+   "bytes": 137324,
+   "sha256": "40caba5f9d6471782502e43f3db5616242eafdf3ee70e245d73cdb559acfe13f"
+  },
+  {
+   "path": "shared/audio/gen/emma/706824f6.mp3",
+   "bytes": 10220,
+   "sha256": "2bcd460c5243caf8e3d587dd8bf8a7271eacae848de4e0d368ffef6c5c9973f2"
+  },
+  {
+   "path": "shared/audio/gen/emma/709cb229.mp3",
+   "bytes": 17324,
+   "sha256": "fc72e3d9b206dbdb2f3f5d895346fc71a4030feda7e337d9068ada621ba5beca"
+  },
+  {
+   "path": "shared/audio/gen/emma/70bff470.mp3",
+   "bytes": 11756,
+   "sha256": "d16d6b3dfa882800a98869443ab17062d2ef1402420356793198f41ed198c9e3"
+  },
+  {
+   "path": "shared/audio/gen/emma/70c9bba8.mp3",
+   "bytes": 5996,
+   "sha256": "3deb2416b3f2065891513642f78fde4ebce0143dcb140c9127c8d56ae3d41368"
+  },
+  {
+   "path": "shared/audio/gen/emma/70d42612.mp3",
+   "bytes": 7148,
+   "sha256": "b9aa38ecc437a64c91d73e0f91798cc3336681ddd6730493c720fea1c854314d"
+  },
+  {
+   "path": "shared/audio/gen/emma/70ec404f.mp3",
+   "bytes": 6764,
+   "sha256": "5227d990354f1449f6acc72ef4ec7660233722d9f4d5075557fed3acdb6b2e80"
+  },
+  {
+   "path": "shared/audio/gen/emma/7125e3f2.mp3",
+   "bytes": 8108,
+   "sha256": "83480c2cfc75150cbe995df8c912f038db7109a140e6ac7d39367a935d76420f"
+  },
+  {
+   "path": "shared/audio/gen/emma/71bcad8d.mp3",
+   "bytes": 8300,
+   "sha256": "ee393e82ab82f07e390c2490c14b3110526c852019019aeadd423563c8a17856"
+  },
+  {
+   "path": "shared/audio/gen/emma/71c6031e.mp3",
+   "bytes": 13100,
+   "sha256": "a9b7d086a67c29fe7a184ddd8b17c7c028cff17bb70a8b881075c3848ab9712b"
+  },
+  {
+   "path": "shared/audio/gen/emma/71fb4914.mp3",
+   "bytes": 4844,
+   "sha256": "0bb040232987022586f542579b6a8d76830cd4b5a5619779f74b6086e0db9e61"
+  },
+  {
+   "path": "shared/audio/gen/emma/721221a7.mp3",
+   "bytes": 168236,
+   "sha256": "cb40eb429da403bea3300cdef086c3ac26f5749152809f3dc1a94623d7587f27"
+  },
+  {
+   "path": "shared/audio/gen/emma/7287b9b2.mp3",
+   "bytes": 19052,
+   "sha256": "187e4e2cf1329522a450541287ff987ba63d35383d01b1ab85f35c6acb5ab87b"
+  },
+  {
+   "path": "shared/audio/gen/emma/72b90a7a.mp3",
+   "bytes": 12332,
+   "sha256": "81a2e85469bdb4a9ae9df15636501fa78799ead49c3394f859b5dcc50cd807e8"
+  },
+  {
+   "path": "shared/audio/gen/emma/736a1a87.mp3",
+   "bytes": 74156,
+   "sha256": "3559e8328d1d2f99548a3946fc2ec31996bd7bd86a3a6f9494478b14103f4a31"
+  },
+  {
+   "path": "shared/audio/gen/emma/73729762.mp3",
+   "bytes": 5036,
+   "sha256": "6aa1e81b1640cb447aca0fa757c05a6252d9cc372ed297e645fcfaba20964058"
+  },
+  {
+   "path": "shared/audio/gen/emma/73987630.mp3",
+   "bytes": 14636,
+   "sha256": "e7b9d70425f4680a6a922b0b20c1033e40779254281d6b1d3342412ab073142f"
+  },
+  {
+   "path": "shared/audio/gen/emma/73bf0729.mp3",
+   "bytes": 12908,
+   "sha256": "1206fbb70deb997913fa0f3c9a8ab7391e31241b6de080e8e28c811c58ae63ed"
+  },
+  {
+   "path": "shared/audio/gen/emma/73c5b070.mp3",
+   "bytes": 139244,
+   "sha256": "76a0adb87afee09a64cda579935615cecceaeebaa19ef09c0dcdc0bd17d9e72e"
+  },
+  {
+   "path": "shared/audio/gen/emma/73fa4f27.mp3",
+   "bytes": 29804,
+   "sha256": "1871446587c3a0ba206cb9bb27eb14ca2463471dca7e3ad2c51ea0b6e0319ea8"
+  },
+  {
+   "path": "shared/audio/gen/emma/750bfc94.mp3",
+   "bytes": 11564,
+   "sha256": "69b0220b85e0f819912d5bd4db1125f757a9ddd5f0311dd9500ffb2c8fc8fac3"
+  },
+  {
+   "path": "shared/audio/gen/emma/759e1c5c.mp3",
+   "bytes": 6188,
+   "sha256": "61104ac6442f2a75fb0c127a1a5e8cda7a0d0b84b3980bbb91e9c7289ace623d"
+  },
+  {
+   "path": "shared/audio/gen/emma/76065587.mp3",
+   "bytes": 79916,
+   "sha256": "49d394b501f4de69f6b88340b619f555f6516539f9742478f46f02ea9f331b19"
+  },
+  {
+   "path": "shared/audio/gen/emma/76c44d3c.mp3",
+   "bytes": 109100,
+   "sha256": "b2b95ed99d3044acf3aa2a744006152ddbf3da3e273fee5e72368df01e45df32"
+  },
+  {
+   "path": "shared/audio/gen/emma/7706e044.mp3",
+   "bytes": 5612,
+   "sha256": "7d045436fd07632d3d534011e35830f0d0d949cd6b32bd45344e25f9546824c3"
+  },
+  {
+   "path": "shared/audio/gen/emma/77755ea7.mp3",
+   "bytes": 17708,
+   "sha256": "ea6140a535c5bc1ddcaadca0c8d973fb9a077f09434561c343048bd36a7631ff"
+  },
+  {
+   "path": "shared/audio/gen/emma/77a56f6c.mp3",
+   "bytes": 36524,
+   "sha256": "b539def729503a488a47017658896bd20b63fb9646f01fcd75d0e985d926cc35"
+  },
+  {
+   "path": "shared/audio/gen/emma/77f6bb74.mp3",
+   "bytes": 19244,
+   "sha256": "23e235b6234328ee66db87f39bb13af1122f743858af040d961cf231e713f7d5"
+  },
+  {
+   "path": "shared/audio/gen/emma/77ff6486.mp3",
+   "bytes": 7148,
+   "sha256": "a5db809e02dfb8c74f8259629bd2a03c2f336e16aacb3c861a92aa10579b4194"
+  },
+  {
+   "path": "shared/audio/gen/emma/78138761.mp3",
+   "bytes": 14252,
+   "sha256": "a6a40e3080d92706c1612ff51dd20ff1c1e85d6b4a1a4358931a65764abb0b15"
+  },
+  {
+   "path": "shared/audio/gen/emma/785cd889.mp3",
+   "bytes": 120812,
+   "sha256": "b1bbc71222e9c80105486e07f53d6707bbfa898187b306719e98dc887096fc07"
+  },
+  {
+   "path": "shared/audio/gen/emma/78998278.mp3",
+   "bytes": 14060,
+   "sha256": "2d49a3bb1583e6794aa149e9a892e464738bab48b5618f16f5b4f57a6420555f"
+  },
+  {
+   "path": "shared/audio/gen/emma/79684a08.mp3",
+   "bytes": 6764,
+   "sha256": "6eb26450f40b81de6d928001180a6f3813b495dbbaef0b7ba8e2d9594c7d95d0"
+  },
+  {
+   "path": "shared/audio/gen/emma/79711a70.mp3",
+   "bytes": 14828,
+   "sha256": "522d4ebe7e883ca063f337868b1de14b81c3fb1b59dab40da16dba9496fe2d34"
+  },
+  {
+   "path": "shared/audio/gen/emma/7a08f1c0.mp3",
+   "bytes": 137132,
+   "sha256": "8737608084d513c0e0cda0f98d53bdda1155e6e779aed505d36d9deba5257759"
+  },
+  {
+   "path": "shared/audio/gen/emma/7a42865a.mp3",
+   "bytes": 6764,
+   "sha256": "402d536d002770c19c7b9e5a6b175c24ab3e95ab1fe7eb24beead0a96308ac77"
+  },
+  {
+   "path": "shared/audio/gen/emma/7a61237d.mp3",
+   "bytes": 18092,
+   "sha256": "c069474196a1d63b608883c2543506c23834e8b099ea62eb2b729932b7789074"
+  },
+  {
+   "path": "shared/audio/gen/emma/7abf9205.mp3",
+   "bytes": 159980,
+   "sha256": "f83a1f528d022f07419fa15d09124cc2f508215715c95f4c754f28cdb645779d"
+  },
+  {
+   "path": "shared/audio/gen/emma/7ad514f1.mp3",
+   "bytes": 135212,
+   "sha256": "6e179ccce06ca1e33caa5f5c7175f6ced6171eb10114bc2d961743821a1bff18"
+  },
+  {
+   "path": "shared/audio/gen/emma/7b4f0d80.mp3",
+   "bytes": 57452,
+   "sha256": "727aa941fc5006b3e1d3f5994f91567feb0bfcc44f8847af734dbf79c121500e"
+  },
+  {
+   "path": "shared/audio/gen/emma/7b6e9f5b.mp3",
+   "bytes": 22700,
+   "sha256": "9f420bbb6b0dc52783a905efdacc0c07b3fceee40cf08973f94732742efde93f"
+  },
+  {
+   "path": "shared/audio/gen/emma/7c80ba7d.mp3",
+   "bytes": 16556,
+   "sha256": "26ff146508ff6c41d8b2fd889ce7742cd488002b9dc3e9fc5f4732c19d853d53"
+  },
+  {
+   "path": "shared/audio/gen/emma/7d388fed.mp3",
+   "bytes": 100652,
+   "sha256": "60aacb64ee422bfaca107589073e5c876e9f7e1c7f5ded0fd32cd1d562fb1ea9"
+  },
+  {
+   "path": "shared/audio/gen/emma/7d8044f8.mp3",
+   "bytes": 14444,
+   "sha256": "c20301f4773acc711bf89da1bf9b508ce5b7013385828350833d7eef595bfc55"
+  },
+  {
+   "path": "shared/audio/gen/emma/7dab256e.mp3",
+   "bytes": 17516,
+   "sha256": "de6464e92fb71af510c3e785b0195fb37ae6a77d10098237de66d2e28556786d"
+  },
+  {
+   "path": "shared/audio/gen/emma/7e1f8850.mp3",
+   "bytes": 9068,
+   "sha256": "6e25ad7b0687bdbf011b32b448c7538e861153c0bf38498bf5c4d0e862587d37"
+  },
+  {
+   "path": "shared/audio/gen/emma/7f269f10.mp3",
+   "bytes": 9836,
+   "sha256": "4c531d8dde42e0513473a3406d04e46021dc90afe81f8428f834e3fe6137f8c1"
+  },
+  {
+   "path": "shared/audio/gen/emma/7fdc760b.mp3",
+   "bytes": 36716,
+   "sha256": "cbcd4a4e7c137ffdd35979a693b08b897e6042dd49c32652b58f1cc26616ab8a"
+  },
+  {
+   "path": "shared/audio/gen/emma/801b67d2.mp3",
+   "bytes": 17516,
+   "sha256": "bca1d62fce4aae24effb76a9ca2ebad85f9be790c3c1b5b9f33e17d7a80adb6c"
+  },
+  {
+   "path": "shared/audio/gen/emma/805fb43c.mp3",
+   "bytes": 19052,
+   "sha256": "9ba1a17f96537c324bb89d8f0bdd4fcd5a6c84550747b616192f627439c43d13"
+  },
+  {
+   "path": "shared/audio/gen/emma/80769a50.mp3",
+   "bytes": 12332,
+   "sha256": "e216775f5fa9c58999708dc5dbc809e099d04232a97e371345796ee640f560bc"
+  },
+  {
+   "path": "shared/audio/gen/emma/8098d787.mp3",
+   "bytes": 44588,
+   "sha256": "13eee698cbbec090aacf185117f37949df3167e75e206163ebab1f6c10d599e0"
+  },
+  {
+   "path": "shared/audio/gen/emma/80fc1f4b.mp3",
+   "bytes": 21740,
+   "sha256": "e946b63b7ce6109cf93dcfaab99782ee8c6d1733156e6c8b183fcd3d9f437096"
+  },
+  {
+   "path": "shared/audio/gen/emma/81118cd6.mp3",
+   "bytes": 5804,
+   "sha256": "f5b4dbae19130b95c19fcce8a44f895f454a17b99d722d10882c001804e2f467"
+  },
+  {
+   "path": "shared/audio/gen/emma/811325ef.mp3",
+   "bytes": 6764,
+   "sha256": "d49f88153ca4b0588bef704ef76c3e76cc0092de0ee46781f1881d313d66354c"
+  },
+  {
+   "path": "shared/audio/gen/emma/81727f06.mp3",
+   "bytes": 5228,
+   "sha256": "939937190352f23dc120a2f19e789e651f5a55c0a2e870b47a9cea4edec81858"
+  },
+  {
+   "path": "shared/audio/gen/emma/81da2791.mp3",
+   "bytes": 30572,
+   "sha256": "02c0413b23dcaf3ca6f83b20b735d59ac703068e8e92481533c9a8fa18515888"
+  },
+  {
+   "path": "shared/audio/gen/emma/81e0618b.mp3",
+   "bytes": 94124,
+   "sha256": "a2e1812889f3fc6cabe515dfc811f445a695c52c44cc7e1e2ea7cc430ffcefdf"
+  },
+  {
+   "path": "shared/audio/gen/emma/81e558cc.mp3",
+   "bytes": 7148,
+   "sha256": "17039e85606e85ca59c6aeb68766237ca52d957f80dd933da862e5dd4fb6571a"
+  },
+  {
+   "path": "shared/audio/gen/emma/827325dd.mp3",
+   "bytes": 8492,
+   "sha256": "7eaf7c155f2e4082fac8e03054a30bb53c5359e7e6fe85e90a0f5d2d4a199b98"
+  },
+  {
+   "path": "shared/audio/gen/emma/82a3d323.mp3",
+   "bytes": 6764,
+   "sha256": "81ba93643975bf9004102afb8b669ea61f23a04a7b91e4002e1207cd5cb715ff"
+  },
+  {
+   "path": "shared/audio/gen/emma/82fa1af2.mp3",
+   "bytes": 6572,
+   "sha256": "6aeb5984c61506407b34dcadb353ff5db9f5fb89f1e2533ce78b4999a1bdd468"
+  },
+  {
+   "path": "shared/audio/gen/emma/831edcb5.mp3",
+   "bytes": 12716,
+   "sha256": "04e1b8259ae456bc655bd7e025a2a6544ef6f6ff1661ee7f12b0b5185045ffb3"
+  },
+  {
+   "path": "shared/audio/gen/emma/8372822c.mp3",
+   "bytes": 5612,
+   "sha256": "fcbb69d15e4e29b1d61c27e601a6ba95bb0b21791f195fe61968ef2eaa39a562"
+  },
+  {
+   "path": "shared/audio/gen/emma/839c84b3.mp3",
+   "bytes": 6764,
+   "sha256": "7f9f93ab51ebcd0beba7ed44f3df186d47210cb080af1a87ee2112db78d1d5e1"
+  },
+  {
+   "path": "shared/audio/gen/emma/83b4b959.mp3",
+   "bytes": 4844,
+   "sha256": "683cf4a46b9cfc5bb6105600f5e18cbc47269d947777a4235a0db2d0e4277fb8"
+  },
+  {
+   "path": "shared/audio/gen/emma/83c94f6c.mp3",
+   "bytes": 15404,
+   "sha256": "e92caf7b0e91da21929b1f8fdc82264ceb303c22bbea14ff95a893cf006cb94f"
+  },
+  {
+   "path": "shared/audio/gen/emma/8497f101.mp3",
+   "bytes": 8492,
+   "sha256": "eee094b2b8a3157571b7b5fbae29a0b1b55e61cfe65894f534f8ca5d3b2f5738"
+  },
+  {
+   "path": "shared/audio/gen/emma/84cae70f.mp3",
+   "bytes": 17900,
+   "sha256": "86ac54f58caacb5b5f88f45a7a23f719773f515ad3c5cd97ea9e984182f82010"
+  },
+  {
+   "path": "shared/audio/gen/emma/84d2c3ac.mp3",
+   "bytes": 5228,
+   "sha256": "262cf2f67d47e363a11d213d35acca0a5f6605ba247e1dfb0d243b12358fbac4"
+  },
+  {
+   "path": "shared/audio/gen/emma/8600f5bd.mp3",
+   "bytes": 7724,
+   "sha256": "4f10d1c0f080eac88c9db060f2e2d12094ad1442646660bfe12ca9bd3caa165f"
+  },
+  {
+   "path": "shared/audio/gen/emma/86ba8538.mp3",
+   "bytes": 15596,
+   "sha256": "1fa351cb1917154518e6b48f3abee8e31fc78b5244bf3d59ed71c611e8523e83"
+  },
+  {
+   "path": "shared/audio/gen/emma/873759cd.mp3",
+   "bytes": 9260,
+   "sha256": "a0f3bb68ff3b08acfd1ac35989f8ec1730e55d06a94af1c1a2d913544f05d2e3"
+  },
+  {
+   "path": "shared/audio/gen/emma/87554bad.mp3",
+   "bytes": 14444,
+   "sha256": "18328273277746a82e2c0eb61ce9ae94c16efaeadce3b61db72f88ad0beaa7d8"
+  },
+  {
+   "path": "shared/audio/gen/emma/876c8d08.mp3",
+   "bytes": 45740,
+   "sha256": "c59b7ac098157c555d9cc1e5f7aa8971891e07279098b338c5650f8b79a7e830"
+  },
+  {
+   "path": "shared/audio/gen/emma/88027927.mp3",
+   "bytes": 5228,
+   "sha256": "0acbe521fa2116c241191d59427be2ba5cc909158223784adb55c930791c1863"
+  },
+  {
+   "path": "shared/audio/gen/emma/88517dd1.mp3",
+   "bytes": 15212,
+   "sha256": "8ae59e5dab796dc236d044658f6a711c85321e2d185ef42edb00d85f1588a8db"
+  },
+  {
+   "path": "shared/audio/gen/emma/889eb632.mp3",
+   "bytes": 6380,
+   "sha256": "f7c311a6e3a51d28e213dbf46da03b08768b6a83591aec1e5c17512f9c2a8900"
+  },
+  {
+   "path": "shared/audio/gen/emma/88a9e599.mp3",
+   "bytes": 7340,
+   "sha256": "4c264c7aa450b36b0a3f975e30913b83b07cee5f580e7c5d187ca4e12ac3d963"
+  },
+  {
+   "path": "shared/audio/gen/emma/88cf15ca.mp3",
+   "bytes": 5996,
+   "sha256": "e5c1442ec83b2cfc6e2245365de49865ef8fb5dc12c44dabbb753f0af3d04b65"
+  },
+  {
+   "path": "shared/audio/gen/emma/891f078e.mp3",
+   "bytes": 11756,
+   "sha256": "ab446f46f602814c45b0271d7367b622cfba4d3ece899c0bcfe6f8b3c56ba1c4"
+  },
+  {
+   "path": "shared/audio/gen/emma/8925001e.mp3",
+   "bytes": 27116,
+   "sha256": "1e3d60a24b839d28a7204983b013a6f0a7be0bb968b8e9073deb06cd1e2fa9d7"
+  },
+  {
+   "path": "shared/audio/gen/emma/8943ffa7.mp3",
+   "bytes": 26348,
+   "sha256": "eb224686d65b7a651ff57aef5645388d952b549be0104c812deddd83e483a316"
+  },
+  {
+   "path": "shared/audio/gen/emma/8a10d47e.mp3",
+   "bytes": 5996,
+   "sha256": "c0eb56463fc72200cccf68954100a7d30af93e4970843700d6769625aa0296d7"
+  },
+  {
+   "path": "shared/audio/gen/emma/8a72cd5e.mp3",
+   "bytes": 7724,
+   "sha256": "763e3d42d43aa14c40161fcd2d85a3d2e5012d0dbf2e07aa2793328fcfd91631"
+  },
+  {
+   "path": "shared/audio/gen/emma/8ab11ad3.mp3",
+   "bytes": 6380,
+   "sha256": "f14f12b7c29891ce8913b433b42b575f7c7671e5f6a43c814f7a11c093d646ce"
+  },
+  {
+   "path": "shared/audio/gen/emma/8b0d76ba.mp3",
+   "bytes": 6956,
+   "sha256": "dffcddc7f3dec1e60290c472cc97208cca2f43398d6c998d23b8e4ddfe69a28c"
+  },
+  {
+   "path": "shared/audio/gen/emma/8bcdd537.mp3",
+   "bytes": 23852,
+   "sha256": "a96b7845c12a2126d8704759ec3d3154939ebdcc92548785f513dae979b9b291"
+  },
+  {
+   "path": "shared/audio/gen/emma/8bf766c4.mp3",
+   "bytes": 6380,
+   "sha256": "9cf635636594c40f084d4e9735b2056455657bd28d8a0e83df3b8e42af845d24"
+  },
+  {
+   "path": "shared/audio/gen/emma/8c0b86ad.mp3",
+   "bytes": 12716,
+   "sha256": "e4c8336a9a4b02907caaec1c7dbfc65d67fd78e3067f7160e55c78c854fc938b"
+  },
+  {
+   "path": "shared/audio/gen/emma/8c0d64c8.mp3",
+   "bytes": 12524,
+   "sha256": "9eb24afcf4d4436312cce585e372c95d1810db101ce5c036f30d7018bbaafb79"
+  },
+  {
+   "path": "shared/audio/gen/emma/8c113f8e.mp3",
+   "bytes": 5228,
+   "sha256": "5fe3cd6a69ad2c24be2873366b3648673865498fd2f4b24f58260e0afe90569e"
+  },
+  {
+   "path": "shared/audio/gen/emma/8e377a4b.mp3",
+   "bytes": 151916,
+   "sha256": "1b43fe9353af37a84ee792b29a9d11162b914023319db6bfd7b91783561d3aaf"
+  },
+  {
+   "path": "shared/audio/gen/emma/8e3791a4.mp3",
+   "bytes": 12524,
+   "sha256": "eeba5e160a80bd634e3714a660a3a36ff921ee8e82e935b1becc106e5341175b"
+  },
+  {
+   "path": "shared/audio/gen/emma/8e3b0d71.mp3",
+   "bytes": 7340,
+   "sha256": "2e0e826ca0906c8d0e34bc3cc058bcbd55b8e8de0bbd1256e1eb581c03f4855a"
+  },
+  {
+   "path": "shared/audio/gen/emma/8e573453.mp3",
+   "bytes": 14828,
+   "sha256": "3788cf444ef800c4bf8db76a3d6edc12319e5526bbaa3b6e8e73bc7996f0906f"
+  },
+  {
+   "path": "shared/audio/gen/emma/8e8088f5.mp3",
+   "bytes": 173228,
+   "sha256": "ba4d19da487c0d74f195ea69f4e094314925b8542f64b21e870f4319f671ee74"
+  },
+  {
+   "path": "shared/audio/gen/emma/8e8c9403.mp3",
+   "bytes": 7340,
+   "sha256": "7dce42ff4c8e5f237cda039871b62e9007c5084fc41791a064967abd404137a3"
+  },
+  {
+   "path": "shared/audio/gen/emma/8ea771be.mp3",
+   "bytes": 5228,
+   "sha256": "61f7046118b1533386f131dbc0920905e5c378f84e8ec0e5c478e62b8480e80c"
+  },
+  {
+   "path": "shared/audio/gen/emma/8ed057be.mp3",
+   "bytes": 44012,
+   "sha256": "3de4e28dd7a560320de492ce23834fbe3f4fe902825a406cf8d878dc07017cfe"
+  },
+  {
+   "path": "shared/audio/gen/emma/8eef7e9f.mp3",
+   "bytes": 10796,
+   "sha256": "7e64c8335dcb9b4bbdd63d5eee53da7d7a56713400fa379402ae892ecbf70e72"
+  },
+  {
+   "path": "shared/audio/gen/emma/8fb311a3.mp3",
+   "bytes": 20588,
+   "sha256": "cfd0f8981e000f0c61f28dba3f918547256f23660d50f82dad3236b9e29d443e"
+  },
+  {
+   "path": "shared/audio/gen/emma/9085ef63.mp3",
+   "bytes": 12908,
+   "sha256": "c112a49dc083e11c5774fdcaaeaba91408b9c2ed99f25584e42803cc9d900a48"
+  },
+  {
+   "path": "shared/audio/gen/emma/90be41ca.mp3",
+   "bytes": 10604,
+   "sha256": "3a7223dae95afd23bd18f732a11742aa1d361c271f7e48d47bccb541e97b03f4"
+  },
+  {
+   "path": "shared/audio/gen/emma/91a1673f.mp3",
+   "bytes": 7724,
+   "sha256": "0a9cdec0402f68277f519c8e602681c6dc2fb3e0f9a39334c7a4e1ba472cded1"
+  },
+  {
+   "path": "shared/audio/gen/emma/91a53206.mp3",
+   "bytes": 9836,
+   "sha256": "a546c330a0226a51682baa7c9d8bc4c819c2c724ef40c6fb0bf3bc87d6c04300"
+  },
+  {
+   "path": "shared/audio/gen/emma/91b134a0.mp3",
+   "bytes": 5612,
+   "sha256": "b9a95bab198b217aa5494cc5e3e97ddd564240cc2917aadd8af385a16eddbe9f"
+  },
+  {
+   "path": "shared/audio/gen/emma/91b86750.mp3",
+   "bytes": 15788,
+   "sha256": "3a3905bf443a46f96bdfae22a067de42cb6e3813095751d6b2b382788074975e"
+  },
+  {
+   "path": "shared/audio/gen/emma/925ad6ab.mp3",
+   "bytes": 11372,
+   "sha256": "a7f3c2250eb843463af52886f9ca2315eebdac96556908908214575b398e45d6"
+  },
+  {
+   "path": "shared/audio/gen/emma/928d93ac.mp3",
+   "bytes": 15980,
+   "sha256": "cb94b2dd64ab92c54b95ad3820e4af22959c1ce5500f0b2327750243689acae1"
+  },
+  {
+   "path": "shared/audio/gen/emma/92d662e3.mp3",
+   "bytes": 40172,
+   "sha256": "fe1cc309dfc5871d8512bcb948eda705bbe6a3c81c7d062fb284fe8d23ab4a9b"
+  },
+  {
+   "path": "shared/audio/gen/emma/93a52f78.mp3",
+   "bytes": 13484,
+   "sha256": "809b088e22bff8be88ad24d8ee7102e73358cf19196c18af9cc683fddb799cae"
+  },
+  {
+   "path": "shared/audio/gen/emma/93e4938d.mp3",
+   "bytes": 14828,
+   "sha256": "a4a0335159edb8409f60b19f7cc54aefc3de655358eff0d81ab592ba385290a4"
+  },
+  {
+   "path": "shared/audio/gen/emma/9424dd4d.mp3",
+   "bytes": 45356,
+   "sha256": "ea8e76b867376392aaf6395a50946cca29f310b8f432e91aaf7c536efb197941"
+  },
+  {
+   "path": "shared/audio/gen/emma/945ea42c.mp3",
+   "bytes": 86060,
+   "sha256": "2ac2156c59d7a39567de53ee4581674fabe3f19d0140ee8543a919c899affe17"
+  },
+  {
+   "path": "shared/audio/gen/emma/961d48ac.mp3",
+   "bytes": 7340,
+   "sha256": "aa0d3737cbbf7835d95bd85093fe9a7ab24acdb91d525a6f78bd1361eb3c74c6"
+  },
+  {
+   "path": "shared/audio/gen/emma/97cde361.mp3",
+   "bytes": 6764,
+   "sha256": "8dd1f64409c2bf2f949f2c522475cd8067ba3287500ba94ba7ccecc643ee9847"
+  },
+  {
+   "path": "shared/audio/gen/emma/9895c4e6.mp3",
+   "bytes": 9644,
+   "sha256": "ee9aef1fbfc79639b472fd8687e5c63832d5e0714ca1b5844ab97b62a3c1d203"
+  },
+  {
+   "path": "shared/audio/gen/emma/99042c90.mp3",
+   "bytes": 130412,
+   "sha256": "ed8a318abc5e986c64c55d1fa40d999795288a66c29da1ebb7458cf9cc080a9c"
+  },
+  {
+   "path": "shared/audio/gen/emma/99626c3a.mp3",
+   "bytes": 5804,
+   "sha256": "6119a344c109045880928c693e15a782facdc5d61a49d722229f5b93de07b1b9"
+  },
+  {
+   "path": "shared/audio/gen/emma/9a4dca46.mp3",
+   "bytes": 22892,
+   "sha256": "5c22911c05752edde4c388692e4fb04f2bad2a6465e930c34b5a9f129689aca5"
+  },
+  {
+   "path": "shared/audio/gen/emma/9b41b391.mp3",
+   "bytes": 6956,
+   "sha256": "f001cfc4d350ac45a9e34ef2a09cb3f462ef37820c6bdf6eda771ac7e5667515"
+  },
+  {
+   "path": "shared/audio/gen/emma/9d34cae4.mp3",
+   "bytes": 6956,
+   "sha256": "1636546a50e886ad2d062b052a9c644caa71aeb15663c53637a516e805e8a2f3"
+  },
+  {
+   "path": "shared/audio/gen/emma/9f1017f9.mp3",
+   "bytes": 20780,
+   "sha256": "4bb980a1aa3442190e1f1d3494b777960086f4292090bc5e7d8e49135bbd4b79"
+  },
+  {
+   "path": "shared/audio/gen/emma/9f256122.mp3",
+   "bytes": 7148,
+   "sha256": "dc230f5efae65fd72d27a8099479e8b512120dbc92b0087ea84e0608efff2680"
+  },
+  {
+   "path": "shared/audio/gen/emma/9f4ced4c.mp3",
+   "bytes": 32108,
+   "sha256": "8b45fb654720d2824da7c953b9d7293496020eee3c092d815357fb2d3d126dc1"
+  },
+  {
+   "path": "shared/audio/gen/emma/9f54ee95.mp3",
+   "bytes": 6572,
+   "sha256": "dc7bac7e2cfc0190288a2ef28bf430e3ff418d4fa7349b47fac97fe5673d9ebf"
+  },
+  {
+   "path": "shared/audio/gen/emma/9fa4ad83.mp3",
+   "bytes": 8108,
+   "sha256": "da4ccc0ed3f5a547033ed3c40b2526c03057b5b6a2a2a56649eb365383851c49"
+  },
+  {
+   "path": "shared/audio/gen/emma/a04da384.mp3",
+   "bytes": 120812,
+   "sha256": "64215b3414c3f3292e817f4115c45491378006e355e3fb8be20f922911246ec3"
+  },
+  {
+   "path": "shared/audio/gen/emma/a0b0e0f4.mp3",
+   "bytes": 11372,
+   "sha256": "717c4d4adc281f318444e24c44f364109010777be052755ff614ca490bad7734"
+  },
+  {
+   "path": "shared/audio/gen/emma/a0d5a5fa.mp3",
+   "bytes": 10412,
+   "sha256": "a511fa6e07f0ccc17649a59b541dde4aec46c0be43c3b2aa59dec1160034f7ee"
+  },
+  {
+   "path": "shared/audio/gen/emma/a1ce4256.mp3",
+   "bytes": 5996,
+   "sha256": "7a5553d7bcf168922bc53634c82c31baed48d3c627768aaacf0b056476b8c575"
+  },
+  {
+   "path": "shared/audio/gen/emma/a4142ae7.mp3",
+   "bytes": 18476,
+   "sha256": "c905119a9a6f6ad29c8d01987ce84691456ed9212a6278e9a7ddfe8a8f906067"
+  },
+  {
+   "path": "shared/audio/gen/emma/a681d0f8.mp3",
+   "bytes": 11372,
+   "sha256": "c8acff114b21a1f56d6ea9d7556fcc0a0eefbd3a52c3460a964abb6072b58b11"
+  },
+  {
+   "path": "shared/audio/gen/emma/a712aabc.mp3",
+   "bytes": 171308,
+   "sha256": "0cc774fcf897c85db762107570042863e1f3a8c1c5f078296b1d1dee9f1cd1af"
+  },
+  {
+   "path": "shared/audio/gen/emma/a797e7a1.mp3",
+   "bytes": 149036,
+   "sha256": "d78955add69543c254b1ad956cc7aa122a4df763eec806d334623725478b09f6"
+  },
+  {
+   "path": "shared/audio/gen/emma/a7d74765.mp3",
+   "bytes": 8492,
+   "sha256": "46c664ef31826240d097288bce1a39b3d9ef8af6191aeef5ae3fed67eefe669e"
+  },
+  {
+   "path": "shared/audio/gen/emma/a86c7ffc.mp3",
+   "bytes": 50540,
+   "sha256": "49bf249af7a7967225508255c79b46f53979aee927149fb07fefc9c3c635026d"
+  },
+  {
+   "path": "shared/audio/gen/emma/a8df000e.mp3",
+   "bytes": 10220,
+   "sha256": "8b3a1328bbb0d020a4e98da7d756800ae36feb87254db6cc7b272957c83fe9b3"
+  },
+  {
+   "path": "shared/audio/gen/emma/a92be45d.mp3",
+   "bytes": 5228,
+   "sha256": "961d56d818c55502a366c92ed0920b7b4749f33731326fa12f56ebada8137668"
+  },
+  {
+   "path": "shared/audio/gen/emma/aac5cf70.mp3",
+   "bytes": 6764,
+   "sha256": "559f88cd08042d12fb9795584f89eed20834db7acb748e2bb48111130a4e394f"
+  },
+  {
+   "path": "shared/audio/gen/emma/aaf244b8.mp3",
+   "bytes": 10988,
+   "sha256": "8d38fe2c3aae4487424c688842e367cbbe637e59b64a957d9b35a8aa41ca5bd4"
+  },
+  {
+   "path": "shared/audio/gen/emma/ac094865.mp3",
+   "bytes": 6380,
+   "sha256": "91443b2915ecfbd57917679b5488cdec3862b03301394f06af1e3eb1951d01d3"
+  },
+  {
+   "path": "shared/audio/gen/emma/ac4d283f.mp3",
+   "bytes": 8684,
+   "sha256": "ae8104eeb822052476a97b8b4e6180783dc10fe1289635100af787c8aef3e9c6"
+  },
+  {
+   "path": "shared/audio/gen/emma/ac67edb4.mp3",
+   "bytes": 30956,
+   "sha256": "e4d5cf399fedc25035859651739b121e28ba8b4379abcc6bb6f26b2eddceee72"
+  },
+  {
+   "path": "shared/audio/gen/emma/ac68c32f.mp3",
+   "bytes": 150188,
+   "sha256": "ef1896beedf6f3d73834ef940b660336fb000cff680bb2a3366e25692c6e0885"
+  },
+  {
+   "path": "shared/audio/gen/emma/ac99708f.mp3",
+   "bytes": 8492,
+   "sha256": "70960b7ef899e01d458655136637b2efef24319e048996f85c5dc99ff846ba3c"
+  },
+  {
+   "path": "shared/audio/gen/emma/acb30392.mp3",
+   "bytes": 135980,
+   "sha256": "49532568e9cd5d73a0bfaf3bbdec57336f2e032b5b2762fac2d680fae8397cb0"
+  },
+  {
+   "path": "shared/audio/gen/emma/acbd6c7a.mp3",
+   "bytes": 6572,
+   "sha256": "97935959de4072d41e01110a9148403c5f241446f4173343a2dbe1b5feb6404d"
+  },
+  {
+   "path": "shared/audio/gen/emma/acf2ed38.mp3",
+   "bytes": 5996,
+   "sha256": "082435191bbd35c20e76c812d9ee87b53f3c4e4c8542342ebf8daeee36e82479"
+  },
+  {
+   "path": "shared/audio/gen/emma/ad09c2d5.mp3",
+   "bytes": 5804,
+   "sha256": "c084269a92b78f534df455282ca383de2427cffa6179b44eb2874dbf54343f6c"
+  },
+  {
+   "path": "shared/audio/gen/emma/ad23bab5.mp3",
+   "bytes": 5804,
+   "sha256": "cd887070f935272204f7acbb209796c39efa925f27bc0af00c0f7889cdaba8e9"
+  },
+  {
+   "path": "shared/audio/gen/emma/ad3ad7c7.mp3",
+   "bytes": 172460,
+   "sha256": "538052f2e423dfec3cbd1505aa2435e70e6b2121e60995ce2c3b0ceba4d3a966"
+  },
+  {
+   "path": "shared/audio/gen/emma/adf3a68a.mp3",
+   "bytes": 5420,
+   "sha256": "1db2f7466368cecf0a01e1f4956b031310f65e20661f6a9f2c88c7d55da417aa"
+  },
+  {
+   "path": "shared/audio/gen/emma/ae0102b7.mp3",
+   "bytes": 45548,
+   "sha256": "583e96f284ab9d91b8c3148e24c2b399d99853e89d4ae276bfa6c2eab1ef1f4e"
+  },
+  {
+   "path": "shared/audio/gen/emma/ae0b3e02.mp3",
+   "bytes": 5996,
+   "sha256": "03b60d8928ebeff39775cdc5022cd3a79ef1fd03106b868e33f2bd288b544bc6"
+  },
+  {
+   "path": "shared/audio/gen/emma/ae3ae4c0.mp3",
+   "bytes": 44012,
+   "sha256": "f014002ad53d706cafc6f9be42a9e24831b2e3f24279195c8256ad4a123e6c34"
+  },
+  {
+   "path": "shared/audio/gen/emma/af42beca.mp3",
+   "bytes": 15980,
+   "sha256": "21995f01244c061988badeca5eca66f1eccdbb1398dc8eb2e7184c47bdfb5c22"
+  },
+  {
+   "path": "shared/audio/gen/emma/afa7bd61.mp3",
+   "bytes": 6764,
+   "sha256": "23c31d9dcdc1e1a850c58ca27e2c98675090ab4e0b61cf2cbbc63a9ec35a8e6a"
+  },
+  {
+   "path": "shared/audio/gen/emma/b019be89.mp3",
+   "bytes": 6764,
+   "sha256": "d42c5b850bd12806a5f13891a5368e3dc6b51b51f50adb6e860a6ba4ae9fac36"
+  },
+  {
+   "path": "shared/audio/gen/emma/b03012ee.mp3",
+   "bytes": 19052,
+   "sha256": "b9516cafecc4a66fb4ef5056a588ca8f05f238328f946ad700c22097b398275c"
+  },
+  {
+   "path": "shared/audio/gen/emma/b0d61042.mp3",
+   "bytes": 39596,
+   "sha256": "f30d1e07fed5a35c081ceb05808290bdef30571f9d72daa32a2f1a8ef1930240"
+  },
+  {
+   "path": "shared/audio/gen/emma/b1897dd3.mp3",
+   "bytes": 53420,
+   "sha256": "c369d7b70995695cb91d46ecf514e82e6f71b17441daaee897c081616e2a8812"
+  },
+  {
+   "path": "shared/audio/gen/emma/b189d540.mp3",
+   "bytes": 6572,
+   "sha256": "aca22c9f8ba9cf3d9fe91d96618fc08049ca7cd6293922d489efafaf9731fffa"
+  },
+  {
+   "path": "shared/audio/gen/emma/b2abc71f.mp3",
+   "bytes": 10028,
+   "sha256": "e08eeb1a95754b923772660d53c608c1d71e47896507706dd719860a09b05c58"
+  },
+  {
+   "path": "shared/audio/gen/emma/b3890101.mp3",
+   "bytes": 113132,
+   "sha256": "8b58188ddb4abcb17a6ddd343d69ecbfab918cf93b8f41d80e73ad58fee1ac26"
+  },
+  {
+   "path": "shared/audio/gen/emma/b38a2c4d.mp3",
+   "bytes": 12908,
+   "sha256": "d01a569e83a211d3da9cad6e3e7304bd18e90b41c2085a766f4cc72e0db6c194"
+  },
+  {
+   "path": "shared/audio/gen/emma/b47c4137.mp3",
+   "bytes": 7916,
+   "sha256": "1f3b04cdbc41f5bb1d4ee2110ffcbc8a0371c8d34c814cc63db72ccad26ddacc"
+  },
+  {
+   "path": "shared/audio/gen/emma/b4f9473d.mp3",
+   "bytes": 42284,
+   "sha256": "bbe5bbd0bf1ca9b60abb5bbe14a8906bd15f25b84a5e0dade8a5c7501b3a94ab"
+  },
+  {
+   "path": "shared/audio/gen/emma/b53db472.mp3",
+   "bytes": 10028,
+   "sha256": "19414e3645e5a0958ca862877a3f7ed7b6e06e842146263315d284cb80c902f0"
+  },
+  {
+   "path": "shared/audio/gen/emma/b5433b5e.mp3",
+   "bytes": 7148,
+   "sha256": "45495dce54772ce387670e715f6c91327a17b9ae9939c7a8452ed4a8e1891430"
+  },
+  {
+   "path": "shared/audio/gen/emma/b54e8c19.mp3",
+   "bytes": 78956,
+   "sha256": "4cb3d3e9a58fb65f84520166bf4d8bb0247026a30ef1db156e46b9c5f3e56104"
+  },
+  {
+   "path": "shared/audio/gen/emma/b58319ec.mp3",
+   "bytes": 6764,
+   "sha256": "7a65d8301b03bb0eeac2b5d755a6f421f261d9fcb8399ea54c51ea39b02e5f46"
+  },
+  {
+   "path": "shared/audio/gen/emma/b5fd27c5.mp3",
+   "bytes": 5036,
+   "sha256": "ff71d5648355f0306a1571660b8e8de2b54877f9eee19d8da883bdf88e4e84f5"
+  },
+  {
+   "path": "shared/audio/gen/emma/b6a9cbad.mp3",
+   "bytes": 6956,
+   "sha256": "37f90f4f5e1ab8527932e5d456f23bac7a4f7ecbc1fa2c4bbbd7c20149ad8982"
+  },
+  {
+   "path": "shared/audio/gen/emma/b6bf1a2a.mp3",
+   "bytes": 6764,
+   "sha256": "f4b0f7b9529eed8e19e51a71c76a19889e69c773c1934f28d7908102dd41990b"
+  },
+  {
+   "path": "shared/audio/gen/emma/b6ce80cb.mp3",
+   "bytes": 14252,
+   "sha256": "2a96705677685dd725566a21b31b3b081eb12bd1cf02e3b655d27c6e0ff29574"
+  },
+  {
+   "path": "shared/audio/gen/emma/b7172012.mp3",
+   "bytes": 7532,
+   "sha256": "cefb17a66526b396dced8441eca50ba3746d48f76df98afc006908b8497c421a"
+  },
+  {
+   "path": "shared/audio/gen/emma/b88d5744.mp3",
+   "bytes": 13676,
+   "sha256": "f64218cb6ce7d5af9e063b486efcadcd350f2ff64b9d345b962b4cbe5fbef44d"
+  },
+  {
+   "path": "shared/audio/gen/emma/b8d19274.mp3",
+   "bytes": 5996,
+   "sha256": "f00fdac1e8e69d593c834509a0e8674c5d2134cde210d91d7f166d52350c8c07"
+  },
+  {
+   "path": "shared/audio/gen/emma/b8d561af.mp3",
+   "bytes": 13676,
+   "sha256": "899aa9ffbea1da5a40d655d21f26a9b0b855fe840d949f7ae0c686bc14f06130"
+  },
+  {
+   "path": "shared/audio/gen/emma/b9090509.mp3",
+   "bytes": 6188,
+   "sha256": "84310046ca6a2ad332cf95d5b590851811beee440270c960abc02402b67f69a8"
+  },
+  {
+   "path": "shared/audio/gen/emma/b9cb0b2d.mp3",
+   "bytes": 25772,
+   "sha256": "cf5058d9aeb657d542a4ec7fd4e21ad1f0285adadd8f4e7ad99588192e3002d5"
+  },
+  {
+   "path": "shared/audio/gen/emma/ba217646.mp3",
+   "bytes": 9836,
+   "sha256": "60433dc0b6d53eec6ece84a79ddf300586fbe6ff0af7a1fbfd23f4545be4da26"
+  },
+  {
+   "path": "shared/audio/gen/emma/ba47a2a2.mp3",
+   "bytes": 5804,
+   "sha256": "37aad9a00963afa7596f2eded5a6d0a257f425d43fddaa3274f07dbe72d9b13d"
+  },
+  {
+   "path": "shared/audio/gen/emma/ba62e90f.mp3",
+   "bytes": 14060,
+   "sha256": "75141ab97700abf6cd4fe4cb3f2e6afa6bbdda2de8e602b34e26569c5bb12621"
+  },
+  {
+   "path": "shared/audio/gen/emma/bb18e06d.mp3",
+   "bytes": 5420,
+   "sha256": "2f27844866805786cc20b325dd2842744a8f2b6ba01511a408a9832fffd90ae9"
+  },
+  {
+   "path": "shared/audio/gen/emma/bb71c6db.mp3",
+   "bytes": 13676,
+   "sha256": "298a5ef04b7812a51d4942226929f10539bbf073eccc784ae06e81d1e353adf7"
+  },
+  {
+   "path": "shared/audio/gen/emma/bbaf38b4.mp3",
+   "bytes": 7340,
+   "sha256": "8590d299c0d7e0a556a61f291034bad6f217c5202afe0f5e4c5f7ca1313d87d6"
+  },
+  {
+   "path": "shared/audio/gen/emma/bc06871f.mp3",
+   "bytes": 5996,
+   "sha256": "f6a2d065f44093338e74b7c6e7e8b478f785234aa5a9be6de2d677aea0c03f11"
+  },
+  {
+   "path": "shared/audio/gen/emma/bc52608a.mp3",
+   "bytes": 15980,
+   "sha256": "014b728622b0a2d2bcee3954b4fb1376d6f94acf2eba8e85a1d8f57f73162803"
+  },
+  {
+   "path": "shared/audio/gen/emma/bc546343.mp3",
+   "bytes": 9836,
+   "sha256": "262998ae342d9b196eebd036d3a837e385c4b9d29b22809b119ae655baba9353"
+  },
+  {
+   "path": "shared/audio/gen/emma/bccd8c3c.mp3",
+   "bytes": 15404,
+   "sha256": "4f93ef53163b4dfadc0c28e3460db73615eea57e9a686069ebdf3efe2589ab1d"
+  },
+  {
+   "path": "shared/audio/gen/emma/bd1a8971.mp3",
+   "bytes": 54380,
+   "sha256": "fe64f33694476f1abf16707199109280f3ee5da40954bd0efd40135c756e7c25"
+  },
+  {
+   "path": "shared/audio/gen/emma/bd7c9182.mp3",
+   "bytes": 9068,
+   "sha256": "8a32115931a0139db1433a1e9a9d6d51630606860586cda0b77bd9ce80553ead"
+  },
+  {
+   "path": "shared/audio/gen/emma/bd7d1f8f.mp3",
+   "bytes": 8684,
+   "sha256": "ec733586459822892f50e2c8e5faaaff48ffb4b613c32d0254a3b5d7d6ccab00"
+  },
+  {
+   "path": "shared/audio/gen/emma/bef9de9e.mp3",
+   "bytes": 110060,
+   "sha256": "fb28da86c9c33487aa3d581f419f322bb4b5cfad40c6eadd91b544ae4c0e916b"
+  },
+  {
+   "path": "shared/audio/gen/emma/c043c242.mp3",
+   "bytes": 7724,
+   "sha256": "7bef8d5ef34084424a7241a2a2b94ff4b950ab755a53c2b1eaa93d0d0d8a606b"
+  },
+  {
+   "path": "shared/audio/gen/emma/c0e4fd3d.mp3",
+   "bytes": 10412,
+   "sha256": "89f04a2660107c63f548f4ef1316b2f5e38c4bae7777e109414e8920481d9740"
+  },
+  {
+   "path": "shared/audio/gen/emma/c17b55b7.mp3",
+   "bytes": 13484,
+   "sha256": "062e8d636334556d0dc4df59ba937d0f4355f19b3cec2d548ac1c4f9f5eefc3f"
+  },
+  {
+   "path": "shared/audio/gen/emma/c1b28dd8.mp3",
+   "bytes": 5612,
+   "sha256": "ef9fc62489f34c5b26c43790af9074979713e375fc22b119274809af247b2595"
+  },
+  {
+   "path": "shared/audio/gen/emma/c2509f12.mp3",
+   "bytes": 6380,
+   "sha256": "ae58605da066a97cf31c40d171506a698b53d4cb7aa8750218d7f9492fbeeb58"
+  },
+  {
+   "path": "shared/audio/gen/emma/c2738beb.mp3",
+   "bytes": 6380,
+   "sha256": "cb65feb628e3c5d0f7f7a09483f21c1d62a92d28eea8024fedbabc8109a105d5"
+  },
+  {
+   "path": "shared/audio/gen/emma/c3236ec4.mp3",
+   "bytes": 12524,
+   "sha256": "eec06d50517e09b6dce2d9439aac8b3673e0ca5b12c5649a6e54609de91157ba"
+  },
+  {
+   "path": "shared/audio/gen/emma/c3ab7df5.mp3",
+   "bytes": 7148,
+   "sha256": "257de336b3bd85d3253bc447349cc16140466b7aa7dcc4df615bd82aaa0dc448"
+  },
+  {
+   "path": "shared/audio/gen/emma/c3b0ac8d.mp3",
+   "bytes": 11948,
+   "sha256": "a61c5e6da3b6b2ee01b6823761b1ffc74a9869fbfb8fe1d15b67216800eff2af"
+  },
+  {
+   "path": "shared/audio/gen/emma/c3d8291a.mp3",
+   "bytes": 7148,
+   "sha256": "eb29bde8f19808df2dc57c694f488ac268933ff3f30bb9c2c1e7bfeb11af0f84"
+  },
+  {
+   "path": "shared/audio/gen/emma/c3e817e6.mp3",
+   "bytes": 10220,
+   "sha256": "be911b9953d6a1b14289ef3969c6a9dc3ec2067ac3642d9a56fabdd2897e9a9f"
+  },
+  {
+   "path": "shared/audio/gen/emma/c412cab3.mp3",
+   "bytes": 5228,
+   "sha256": "c85a07103e0da817afe4e2a96f112cc2af9ae191a61ec833bfcee42c36305ddb"
+  },
+  {
+   "path": "shared/audio/gen/emma/c45e4320.mp3",
+   "bytes": 7148,
+   "sha256": "d304df8e02006aabc38c3b3fcc7ef6c7593ec8037473d0513b9e6fc1050bd587"
+  },
+  {
+   "path": "shared/audio/gen/emma/c5909be9.mp3",
+   "bytes": 9260,
+   "sha256": "e23997b7c41a2ee46e8903399cdb8b7fbd1ccdce8b5d69c3c96c9e428d18c5e3"
+  },
+  {
+   "path": "shared/audio/gen/emma/c5eb08d2.mp3",
+   "bytes": 5804,
+   "sha256": "88127a6fafa869713fbdc2f63f4497fced214a9753686ba448c4cdff98a7f1d3"
+  },
+  {
+   "path": "shared/audio/gen/emma/c6167dd0.mp3",
+   "bytes": 16172,
+   "sha256": "8745ae5b9e7ab101d753ed428735121ad403d580d61a308618c455084794d13e"
+  },
+  {
+   "path": "shared/audio/gen/emma/c7354173.mp3",
+   "bytes": 8684,
+   "sha256": "54fe6867053f581875d83149c6c205d626c91b3c278a5fd046b9849de22e69b1"
+  },
+  {
+   "path": "shared/audio/gen/emma/c73c23c2.mp3",
+   "bytes": 5612,
+   "sha256": "848906b2cf5a3dec55f9b470a91a3a468b3b5e9759e2b1cc0e92eae810de5952"
+  },
+  {
+   "path": "shared/audio/gen/emma/c83e0d10.mp3",
+   "bytes": 14636,
+   "sha256": "1bd1ae525b304be6941b4276c7a0296f6f54702bc452260b8ca91d290d060efb"
+  },
+  {
+   "path": "shared/audio/gen/emma/c855b275.mp3",
+   "bytes": 23468,
+   "sha256": "520c9b6a44136e6e985d9dd2b85f42670ff9b63cc3a1206fbfd76182d708c5d5"
+  },
+  {
+   "path": "shared/audio/gen/emma/ca0099ff.mp3",
+   "bytes": 103724,
+   "sha256": "06297e3e23a7c5d01b28331851d846545c26f97ac9e8d73268b6bd51674f3fda"
+  },
+  {
+   "path": "shared/audio/gen/emma/ca685997.mp3",
+   "bytes": 183212,
+   "sha256": "1b98cd281251930e6b62135342d6518bd05b1a1b8ac695fc6c90ff3400816881"
+  },
+  {
+   "path": "shared/audio/gen/emma/cabe60f7.mp3",
+   "bytes": 168044,
+   "sha256": "8021219aabd837c5fdb4ff90f000c3917f72fa7b894c3c51770e82baed747cc8"
+  },
+  {
+   "path": "shared/audio/gen/emma/cb3faf0e.mp3",
+   "bytes": 121388,
+   "sha256": "f3121024121f4d7b3b438aab1d867f835528cf41d042cd06e0df3459ce9e0b24"
+  },
+  {
+   "path": "shared/audio/gen/emma/cbb17bb9.mp3",
+   "bytes": 5996,
+   "sha256": "a82bf1ddeb90fd95e32b228957508658d5671280695acb5a7eb9565ab920fa86"
+  },
+  {
+   "path": "shared/audio/gen/emma/cbcd579e.mp3",
+   "bytes": 6188,
+   "sha256": "9a4b7477d32c86c54b462edd7e4c24f8a5e11a38e14b21c3e182531c9aff575b"
+  },
+  {
+   "path": "shared/audio/gen/emma/cc9754c7.mp3",
+   "bytes": 16940,
+   "sha256": "b3f397254a7fce79c9e1c991f5efd5112e9b3275fe33b81adbc9143e9b268140"
+  },
+  {
+   "path": "shared/audio/gen/emma/ccb99e49.mp3",
+   "bytes": 7724,
+   "sha256": "55cc0d8dba5c4a0516c19ab0312d171abd17722bfd44765d81234d53b64c6118"
+  },
+  {
+   "path": "shared/audio/gen/emma/ccf2ce18.mp3",
+   "bytes": 147884,
+   "sha256": "985b29dbde5a73d629f05f1b51161dcfead12931d21c1f7033ed45b628354087"
+  },
+  {
+   "path": "shared/audio/gen/emma/cdcaa5a2.mp3",
+   "bytes": 5228,
+   "sha256": "6573298d2ba27bf15b9b30605791ea142807619d7fd9f7f0da5179586a11474b"
+  },
+  {
+   "path": "shared/audio/gen/emma/cdf579ca.mp3",
+   "bytes": 5420,
+   "sha256": "c91468450c2a55b26fcff1cb24643edd55335068b57ab840c5b5ac7ef06a01cf"
+  },
+  {
+   "path": "shared/audio/gen/emma/ce2e7582.mp3",
+   "bytes": 12140,
+   "sha256": "45e99fd199e22119fe2160cf2c970d91fb7a0bc307c751325b8090bb04d89d9e"
+  },
+  {
+   "path": "shared/audio/gen/emma/ce5fa7e1.mp3",
+   "bytes": 48620,
+   "sha256": "f3180110523fb25171af280056c56688d4d5ee543063ac520adcb20510a4b648"
+  },
+  {
+   "path": "shared/audio/gen/emma/ce81e275.mp3",
+   "bytes": 13100,
+   "sha256": "c6bf19b780a02c168fbba915dd628cef1b3085732e0029dea23806d7dfbc666e"
+  },
+  {
+   "path": "shared/audio/gen/emma/cfca5437.mp3",
+   "bytes": 37676,
+   "sha256": "4af797c1ffe926871221c1218a7c0c6c572f9ea2d23dfa6e2cec84a0e7db6252"
+  },
+  {
+   "path": "shared/audio/gen/emma/cffdf1b5.mp3",
+   "bytes": 10988,
+   "sha256": "09c82ce8c2cb39005ee1cdfab5e498db9d275224f9f6dbf79282b43742cada10"
+  },
+  {
+   "path": "shared/audio/gen/emma/d168a96b.mp3",
+   "bytes": 16748,
+   "sha256": "e7eb42da1656273f58952d9b913a3ea61c27c72dfa1c5de8453a7b02afbe6a54"
+  },
+  {
+   "path": "shared/audio/gen/emma/d1ae1eb9.mp3",
+   "bytes": 5420,
+   "sha256": "1b16da2b6b4039aaffc408dd05b5d43a8d4a30c095c2f475a1ebabaf492b373f"
+  },
+  {
+   "path": "shared/audio/gen/emma/d21245c8.mp3",
+   "bytes": 5612,
+   "sha256": "e5aee4fed0b6b0f3e4726928c3e05b5c7d9956e276e5cd9dce145ae4d8d811a6"
+  },
+  {
+   "path": "shared/audio/gen/emma/d2b4a236.mp3",
+   "bytes": 8108,
+   "sha256": "a787b13a4c78ad58ee290dd3cec08f75e57f8188eeb58fe99239c4fb5ef2202b"
+  },
+  {
+   "path": "shared/audio/gen/emma/d36e8cf4.mp3",
+   "bytes": 40748,
+   "sha256": "de61a39af95e8cd113b4ae6e3c0e2a050911aab4367929c1cc97cc73dbb05180"
+  },
+  {
+   "path": "shared/audio/gen/emma/d385cc19.mp3",
+   "bytes": 6764,
+   "sha256": "09d5b02d2f2f168b5eee7647d20a49bcd24cd15da18b1862b1a49f394a3f6289"
+  },
+  {
+   "path": "shared/audio/gen/emma/d3a13389.mp3",
+   "bytes": 5420,
+   "sha256": "0f65273f883d15846b2dc0313b0b7c3f42dc336fb537838a8ecfe47d73a61441"
+  },
+  {
+   "path": "shared/audio/gen/emma/d3d93ad3.mp3",
+   "bytes": 6764,
+   "sha256": "9d6c8c66c3a9bc208f9fc06c182d49634ba2df6975736b35a028b17e736821bc"
+  },
+  {
+   "path": "shared/audio/gen/emma/d440c708.mp3",
+   "bytes": 11372,
+   "sha256": "0ec24c296b46398f0cf125f19f160c850a4baae462e1fb7aea5e99d4a0f9c01d"
+  },
+  {
+   "path": "shared/audio/gen/emma/d4504d4c.mp3",
+   "bytes": 92780,
+   "sha256": "9213def55f58a4e46d5b03386811df4c6c602c376a249ca050353e4d49794bad"
+  },
+  {
+   "path": "shared/audio/gen/emma/d45d279a.mp3",
+   "bytes": 5612,
+   "sha256": "f607c28b8c8f3145202cbfc86022d680e6d9f6471cba83f3306b6ad75014b5c9"
+  },
+  {
+   "path": "shared/audio/gen/emma/d4622dbe.mp3",
+   "bytes": 161132,
+   "sha256": "c505b29eea41f43815b811ba46079a1ad0fd1a470d50a7d2d8f7609dd00e2806"
+  },
+  {
+   "path": "shared/audio/gen/emma/d4b7a9b6.mp3",
+   "bytes": 6188,
+   "sha256": "d421ca4329f2d02cf53d42a56884d618b47087c06307c0d438c64ca7c760b9b0"
+  },
+  {
+   "path": "shared/audio/gen/emma/d56171cf.mp3",
+   "bytes": 17900,
+   "sha256": "40abc229401862d9a2a1caba2e7020df44e8002fe551dbab4b8d03de49b8aab1"
+  },
+  {
+   "path": "shared/audio/gen/emma/d5697bc7.mp3",
+   "bytes": 9452,
+   "sha256": "cf15683692d69565a76ea93acb22a749d78a637328b3ca8b60269849ce49078a"
+  },
+  {
+   "path": "shared/audio/gen/emma/d5b06826.mp3",
+   "bytes": 151724,
+   "sha256": "14a114e91e63593fb1f46d369d53725ac7bbde218cee9926964e5e32d9043427"
+  },
+  {
+   "path": "shared/audio/gen/emma/d5eae06b.mp3",
+   "bytes": 5228,
+   "sha256": "7d01140c0b11f69cc4a36a6dc70431696fcde39ccfd33d2fa75a74a096405de7"
+  },
+  {
+   "path": "shared/audio/gen/emma/d6065481.mp3",
+   "bytes": 5612,
+   "sha256": "60f2ad257546d4f32cf5b8a613acc788701904268954e405a800e13151bee587"
+  },
+  {
+   "path": "shared/audio/gen/emma/d635a923.mp3",
+   "bytes": 6956,
+   "sha256": "83293d53ebc72d8ebba24a0de5145ff71e943f8451e269d5d8704b156073b99b"
+  },
+  {
+   "path": "shared/audio/gen/emma/d6755b10.mp3",
+   "bytes": 102188,
+   "sha256": "b8c22a14472faee01dfcd2e839b14533ed275c4cdfe2b0adb59682e6c858e22a"
+  },
+  {
+   "path": "shared/audio/gen/emma/d7778ae2.mp3",
+   "bytes": 178988,
+   "sha256": "6ff5a790dc0a264868dccee87db3212a2c7dda12acbcbb31226bd134255016f8"
+  },
+  {
+   "path": "shared/audio/gen/emma/d780f83a.mp3",
+   "bytes": 7148,
+   "sha256": "7fdae533b0c7fcad522fc8885ba6505538689e13919ef79ce4f648a9f0f47289"
+  },
+  {
+   "path": "shared/audio/gen/emma/d7a1302f.mp3",
+   "bytes": 15020,
+   "sha256": "4068736fe54570e665f4d75001b999277e9033ff8a6bf83a8d0e44307becd243"
+  },
+  {
+   "path": "shared/audio/gen/emma/d839c335.mp3",
+   "bytes": 12716,
+   "sha256": "fb3b52363a82cd2e3969682c5bed84bf5914ef5b2af9c3130b594e1396cda914"
+  },
+  {
+   "path": "shared/audio/gen/emma/d84aa1f6.mp3",
+   "bytes": 11372,
+   "sha256": "1cf9ccbfe6525fac1aa660bb4a4b43177a0de9869bc2ca3fcffbd91e5e7574b2"
+  },
+  {
+   "path": "shared/audio/gen/emma/d879e891.mp3",
+   "bytes": 10412,
+   "sha256": "12df21bb618d19997eb4861d6f83274817e40edae22c877d072e6f7618868254"
+  },
+  {
+   "path": "shared/audio/gen/emma/d8d65e18.mp3",
+   "bytes": 66668,
+   "sha256": "954a211e3a89be91878c8c0486286a33056518db1824af5b21b4e86574a870ff"
+  },
+  {
+   "path": "shared/audio/gen/emma/d8f6ed3c.mp3",
+   "bytes": 7532,
+   "sha256": "68fefa8be230f0bfa092a8e982b474750213bb9fb1aa21dbe966effb7ebefe5d"
+  },
+  {
+   "path": "shared/audio/gen/emma/d96703a4.mp3",
+   "bytes": 109292,
+   "sha256": "fcd193ee755e66a0bf05052cf515338991c2a2d2bc5434f7da480d0cf51efd62"
+  },
+  {
+   "path": "shared/audio/gen/emma/d9726735.mp3",
+   "bytes": 15020,
+   "sha256": "a8e8bf395af3ab07d775b99612c04f770a27ee9cc187bbfe78440b6dbb3fb05a"
+  },
+  {
+   "path": "shared/audio/gen/emma/d9d21915.mp3",
+   "bytes": 57452,
+   "sha256": "9dbcf26ee8e190b2926aec8dac44813e5960817e76337e97278fbd2c00237953"
+  },
+  {
+   "path": "shared/audio/gen/emma/db628267.mp3",
+   "bytes": 5612,
+   "sha256": "b9c58f5fa368aedb5d6cd4e7a777d468642b42f0f4b9e94966c097f501141b38"
+  },
+  {
+   "path": "shared/audio/gen/emma/dc75afe8.mp3",
+   "bytes": 140972,
+   "sha256": "45d4ba72e2f20fd96d278e944cdff51d555efeb24d49c7cb5143945676f63213"
+  },
+  {
+   "path": "shared/audio/gen/emma/dc786e26.mp3",
+   "bytes": 13292,
+   "sha256": "a8552d5359bfb4199140722d4b315e67fd46e5429e0d72104fd1c51df62e7711"
+  },
+  {
+   "path": "shared/audio/gen/emma/dc95f258.mp3",
+   "bytes": 48812,
+   "sha256": "b4e306569332238869b94cac1a88cb3f3852ccf104aea6936735e27c443f874c"
+  },
+  {
+   "path": "shared/audio/gen/emma/dcecec96.mp3",
+   "bytes": 6764,
+   "sha256": "62d914aff4c907efcb12ae8736bbd289d7882b08b8d5060f0d035afc9522c7c7"
+  },
+  {
+   "path": "shared/audio/gen/emma/ddbd542f.mp3",
+   "bytes": 7148,
+   "sha256": "572b330abad951e640410039bda764f005c0fe32a6eb94d8feac194d4cb1f413"
+  },
+  {
+   "path": "shared/audio/gen/emma/dee3491d.mp3",
+   "bytes": 6188,
+   "sha256": "b32abc7ef84ce1ef66c4cc57a80cdf0bde1e68164f7e31135b7ecac4184277a7"
+  },
+  {
+   "path": "shared/audio/gen/emma/df1509d1.mp3",
+   "bytes": 35756,
+   "sha256": "90bc182205e0efb01c7e0d263b68303fb484266069f2e86c0d073fba4a63a6d6"
+  },
+  {
+   "path": "shared/audio/gen/emma/e1c22833.mp3",
+   "bytes": 8684,
+   "sha256": "88967922c041f8fd4497b8b7380dab351d7527eb581cbf07f5b149be2aca1b5b"
+  },
+  {
+   "path": "shared/audio/gen/emma/e212bcd8.mp3",
+   "bytes": 17324,
+   "sha256": "8e14f75961c9cb540ebe81e7903b24b2ff9bafe7274983c9f6d6dc67a9c7a35d"
+  },
+  {
+   "path": "shared/audio/gen/emma/e220df6f.mp3",
+   "bytes": 5612,
+   "sha256": "fd673e1956c57d937eb80e2378468c73dca9beec0cfdad7b6f7300b88a8f2953"
+  },
+  {
+   "path": "shared/audio/gen/emma/e27a1091.mp3",
+   "bytes": 13868,
+   "sha256": "d3387fe06450a8012bc0426448af9914743b124f2336453eacd9ef6b4833df85"
+  },
+  {
+   "path": "shared/audio/gen/emma/e2d4cf80.mp3",
+   "bytes": 5996,
+   "sha256": "4b8325efddce46944ef2251b07e0dede76b7e8393fac11b60b2e36a71796ad37"
+  },
+  {
+   "path": "shared/audio/gen/emma/e2dfc017.mp3",
+   "bytes": 8684,
+   "sha256": "a4868f78fdb6d5e88f16b24241ab2fffccb4675a9afb6f58ecc5e20e4fd3ae29"
+  },
+  {
+   "path": "shared/audio/gen/emma/e2e0525b.mp3",
+   "bytes": 12908,
+   "sha256": "4d3cf2bf03c3aec836c9545693bc4c7005ad76e230b8c688438ac13c7b416beb"
+  },
+  {
+   "path": "shared/audio/gen/emma/e31b0e4f.mp3",
+   "bytes": 8300,
+   "sha256": "2b81b3adb217e01117023a3dd655d79512e4aaa788dfac413243966ee743f13d"
+  },
+  {
+   "path": "shared/audio/gen/emma/e3369017.mp3",
+   "bytes": 6380,
+   "sha256": "151f29380b5cdb30af951749196b63ff3c2abd128ad1f176c12efa0533f3ed11"
+  },
+  {
+   "path": "shared/audio/gen/emma/e3765a35.mp3",
+   "bytes": 7148,
+   "sha256": "5bfd65494c4c2e6d31d8a6a95a364ee0c2774c618893b986c7d3eef9225963de"
+  },
+  {
+   "path": "shared/audio/gen/emma/e3cc932f.mp3",
+   "bytes": 6764,
+   "sha256": "10b2867bf4825d3c887966eb6f582b5905023a117c2eb6e5d6a667ebdd10d5b3"
+  },
+  {
+   "path": "shared/audio/gen/emma/e3eccc66.mp3",
+   "bytes": 5612,
+   "sha256": "5aac820ae5f01e5a6ee1fe2ada218f8d305d8582c727e8b2225037e83c5e78ac"
+  },
+  {
+   "path": "shared/audio/gen/emma/e4162bb7.mp3",
+   "bytes": 5420,
+   "sha256": "74da456bba6aec3628d8f9578d311e0e90873e2189ccabd2ba2b748f4a32d9d2"
+  },
+  {
+   "path": "shared/audio/gen/emma/e433f6d9.mp3",
+   "bytes": 6764,
+   "sha256": "d31aca8906776fda8145c2a77484f601ff8a3b91cb75b7badb65fb6975061838"
+  },
+  {
+   "path": "shared/audio/gen/emma/e4692d06.mp3",
+   "bytes": 7340,
+   "sha256": "3625ad7dbe2634a92cdb87678e501efba118daeb518263c8dae9c4e8cdf33b6b"
+  },
+  {
+   "path": "shared/audio/gen/emma/e515b4cf.mp3",
+   "bytes": 7916,
+   "sha256": "83836167b82faff905316bc3342c64634717263a88f891c899b4fac91e619f88"
+  },
+  {
+   "path": "shared/audio/gen/emma/e52f3258.mp3",
+   "bytes": 97388,
+   "sha256": "427646880c95c4f1bb0fee4c771c9a818e02043a573335e0132f5bedd4c860e3"
+  },
+  {
+   "path": "shared/audio/gen/emma/e5f15c9e.mp3",
+   "bytes": 15212,
+   "sha256": "f3acceb3110013f0de7a0ed73d81611b8677ad53de8319779d47e482caf1b20c"
+  },
+  {
+   "path": "shared/audio/gen/emma/e6414a3c.mp3",
+   "bytes": 5420,
+   "sha256": "03d6405d61da5dc69283f935a1121c8b7bef98c17c2373b8a002c96ea987342d"
+  },
+  {
+   "path": "shared/audio/gen/emma/e6430711.mp3",
+   "bytes": 5612,
+   "sha256": "72dc3bb9bc08979b5496b3a11681169aadbab088efaff91b4cba71cdab2d078a"
+  },
+  {
+   "path": "shared/audio/gen/emma/e67454af.mp3",
+   "bytes": 6764,
+   "sha256": "1cc8950ad6a97d0efa6c7122659ff343cfc3cdc7b11d6f83b0992299d7552eab"
+  },
+  {
+   "path": "shared/audio/gen/emma/e69d6c87.mp3",
+   "bytes": 15596,
+   "sha256": "7ed93cb231f9844e77773de3448ccf4b9b04304d49484516a047f51f73076730"
+  },
+  {
+   "path": "shared/audio/gen/emma/e6e22b91.mp3",
+   "bytes": 5420,
+   "sha256": "2ff6c48e84f11df51d648c7f0707b4f1bc0f193bbfe90531ce1ab1da3ee9350d"
+  },
+  {
+   "path": "shared/audio/gen/emma/e6fa423d.mp3",
+   "bytes": 6572,
+   "sha256": "0c6e1eddf9cc1a00238e1f0afccaa5b4670c6fce94df81e88b8a2169b21e0274"
+  },
+  {
+   "path": "shared/audio/gen/emma/e7c75dab.mp3",
+   "bytes": 65132,
+   "sha256": "a69b835c924f34e7846c9d2fb509d5501413fed5ab36f0bdeebed000239ac1be"
+  },
+  {
+   "path": "shared/audio/gen/emma/e7d85a78.mp3",
+   "bytes": 12140,
+   "sha256": "9fd7552d7aa388083bae056b1e78c5ad516a48ea3dcbf346c58794e6c8e0d880"
+  },
+  {
+   "path": "shared/audio/gen/emma/e814865f.mp3",
+   "bytes": 34412,
+   "sha256": "789d877514fc7692fbe7ac10878916236b841128e2efd4694f06b930faf3534d"
+  },
+  {
+   "path": "shared/audio/gen/emma/e86aea64.mp3",
+   "bytes": 128108,
+   "sha256": "f6446ccc5e506fee01db297eb10bbd4ea752a753b7370316b9e8a378a206d6f5"
+  },
+  {
+   "path": "shared/audio/gen/emma/e959b371.mp3",
+   "bytes": 6380,
+   "sha256": "f269fa0d2766e106f3da7a0593da61e561cb393327a6045ec1c45f9a8085f062"
+  },
+  {
+   "path": "shared/audio/gen/emma/ea3aa623.mp3",
+   "bytes": 12908,
+   "sha256": "ec5fe14557e5d835db91c6081033fa42f332d37e833f891d887a8fde903750d5"
+  },
+  {
+   "path": "shared/audio/gen/emma/eb5a889c.mp3",
+   "bytes": 120428,
+   "sha256": "e0a07808af9680efe86860de670b193e527c61a4d0921b354fbd29b78e91e78a"
+  },
+  {
+   "path": "shared/audio/gen/emma/eb8fb12c.mp3",
+   "bytes": 6764,
+   "sha256": "652b0ad499644a5d511a51b3389cd30442376f54327ecb2395432154c2227cf1"
+  },
+  {
+   "path": "shared/audio/gen/emma/ebac5987.mp3",
+   "bytes": 10220,
+   "sha256": "007365b0aa172227084c4015a49471d9880c78bbee5b579b7c480386b34875c4"
+  },
+  {
+   "path": "shared/audio/gen/emma/ec6642d3.mp3",
+   "bytes": 148460,
+   "sha256": "9b4a659e483a675998569e3c3e313eea5d59950cbc7d6e5e66599bfcbf923467"
+  },
+  {
+   "path": "shared/audio/gen/emma/ec977f8e.mp3",
+   "bytes": 7724,
+   "sha256": "db0929301201d80fbc9668d220736ae711d9b4cf833e0af5223283ccd7763e30"
+  },
+  {
+   "path": "shared/audio/gen/emma/ecafb773.mp3",
+   "bytes": 34412,
+   "sha256": "9b9613e8e729530bee5f34dc3969dca88929bfcf3603b33e03ed92c255223237"
+  },
+  {
+   "path": "shared/audio/gen/emma/ed3cf0cd.mp3",
+   "bytes": 7532,
+   "sha256": "1f6d6d6a0418019875c874040f869743733dead6fd982df4d70005124d160689"
+  },
+  {
+   "path": "shared/audio/gen/emma/ed41ff44.mp3",
+   "bytes": 6380,
+   "sha256": "ea239885c735f4ad2cab1dfbfe08d875d9011ab2a82979213874daf0e36dcac0"
+  },
+  {
+   "path": "shared/audio/gen/emma/ed692c7a.mp3",
+   "bytes": 6572,
+   "sha256": "519632586c92eabf4e4a6ff6e6d31a7899c54ce4105cbd927027db535a3f8bd2"
+  },
+  {
+   "path": "shared/audio/gen/emma/ee88333d.mp3",
+   "bytes": 10604,
+   "sha256": "08235b326d04626980e17c321c50cdeca4dd65924fca6e6fbb9d64fa0b7cfc2c"
+  },
+  {
+   "path": "shared/audio/gen/emma/eec2c5b8.mp3",
+   "bytes": 5420,
+   "sha256": "c8e8dc342327ca3f9bf8d6d10c6be863ac636d080b129fcd77f8605e4262b915"
+  },
+  {
+   "path": "shared/audio/gen/emma/eef6ff6c.mp3",
+   "bytes": 15788,
+   "sha256": "f6c22f819d0de62fb7b5a93414db6e5f0c3bbfdd34ab1e834fe55a7190848e06"
+  },
+  {
+   "path": "shared/audio/gen/emma/ef5e0de0.mp3",
+   "bytes": 11180,
+   "sha256": "17394fdc1ef54c7e89874640313c2a15cbda9e48bab3fe4ef9a684899216a913"
+  },
+  {
+   "path": "shared/audio/gen/emma/f012693e.mp3",
+   "bytes": 112748,
+   "sha256": "d213effcf75db1e7ec3e32443d48405dd9fa72bfb56f0b226472544732142e19"
+  },
+  {
+   "path": "shared/audio/gen/emma/f04f25ea.mp3",
+   "bytes": 19436,
+   "sha256": "10e1f5763056fc11622f1c087cb102af72b08f14acacb52e5d45308300c55bed"
+  },
+  {
+   "path": "shared/audio/gen/emma/f0c5f63d.mp3",
+   "bytes": 7148,
+   "sha256": "808a769eb619c359c43f7f122fac704f41a5e0dd43f0063c0c5c902e981593de"
+  },
+  {
+   "path": "shared/audio/gen/emma/f0cdcbd4.mp3",
+   "bytes": 6380,
+   "sha256": "e37d7bf37c1b598fbe82c23cf17320b5bdc3d086a950e7207dbb529823e23416"
+  },
+  {
+   "path": "shared/audio/gen/emma/f0d50b8e.mp3",
+   "bytes": 121772,
+   "sha256": "b7f232eb780ad91983416cce4e9f322f082746d653d45611e528f7fe0a121a77"
+  },
+  {
+   "path": "shared/audio/gen/emma/f19e1060.mp3",
+   "bytes": 160364,
+   "sha256": "3c8f9f6e682b5925f4b2309751c9ed53d6fd659c8ccd2642acc3d08ec5005de3"
+  },
+  {
+   "path": "shared/audio/gen/emma/f1bad8be.mp3",
+   "bytes": 8108,
+   "sha256": "dd9eb19ff62f1be0196dec90bf8b6c25df4ba41af0564509052c5d0272f4edf3"
+  },
+  {
+   "path": "shared/audio/gen/emma/f243d908.mp3",
+   "bytes": 161708,
+   "sha256": "0b6563fc9b008ef80ade3d9d02675d647530656c4e588ba3c4e1f5d6286aec5c"
+  },
+  {
+   "path": "shared/audio/gen/emma/f29521e7.mp3",
+   "bytes": 117932,
+   "sha256": "a8cf74f86f9e2a56a2f8114fab0081566e9d2c1e8deaba01c41fdb329b64c1e4"
+  },
+  {
+   "path": "shared/audio/gen/emma/f2b77f8e.mp3",
+   "bytes": 6572,
+   "sha256": "3bef14cd2f08c233c9c25d125f591694942f329662cc3d5518bf22d6d4190e0d"
+  },
+  {
+   "path": "shared/audio/gen/emma/f30e564a.mp3",
+   "bytes": 7916,
+   "sha256": "7539c3aa6d7c15503f1565c2e9457cc18e84e722f24fb2b382afe6cc4e015a04"
+  },
+  {
+   "path": "shared/audio/gen/emma/f368cb27.mp3",
+   "bytes": 25772,
+   "sha256": "e63717aba3c57a50fccaa953c656242147c366972c83ea16ee3fbe0ff4b4c65b"
+  },
+  {
+   "path": "shared/audio/gen/emma/f41a63d2.mp3",
+   "bytes": 167852,
+   "sha256": "5105a1c6c6efd35b2a10a213c9ab7e159838f08e8005195c7d7d674d1390f447"
+  },
+  {
+   "path": "shared/audio/gen/emma/f421cae8.mp3",
+   "bytes": 6380,
+   "sha256": "8010f940b7b32fa3fbf497c928854e3985a5f8acdc8125a63b1a4e3a68c9d92b"
+  },
+  {
+   "path": "shared/audio/gen/emma/f42738a7.mp3",
+   "bytes": 15020,
+   "sha256": "c5526ea0f712363181a3ba6cf0edafa3081fc773c7d556052e985c9a70f656e2"
+  },
+  {
+   "path": "shared/audio/gen/emma/f50e8f18.mp3",
+   "bytes": 15980,
+   "sha256": "e9d377df46ffb875868f433c9a3afcffa3a54968df93bb9375349cac3536603f"
+  },
+  {
+   "path": "shared/audio/gen/emma/f510c134.mp3",
+   "bytes": 5612,
+   "sha256": "9077f5aaf867dab2dcfc022257ae269d044766a7489aebcb028b4686510a3255"
+  },
+  {
+   "path": "shared/audio/gen/emma/f53b9eeb.mp3",
+   "bytes": 10796,
+   "sha256": "0119b6b1eb29fdda73cefe09eba4e0f73beef3211e2ed36e17bad28f3d508032"
+  },
+  {
+   "path": "shared/audio/gen/emma/f5a55baa.mp3",
+   "bytes": 6764,
+   "sha256": "e2d66c89f7ca3aad9534eed928f3677f7e501b1c783bbf54733793cb884ab2e5"
+  },
+  {
+   "path": "shared/audio/gen/emma/f6edbc95.mp3",
+   "bytes": 6956,
+   "sha256": "64deee488fe6cd12a286205c301aee9cece0b2babe8dda89771484a2b896cd33"
+  },
+  {
+   "path": "shared/audio/gen/emma/f7422e23.mp3",
+   "bytes": 13292,
+   "sha256": "8772e742f8d877da2c9911627a6e084ff4c2ab926cb78fb0ae425c86773457fd"
+  },
+  {
+   "path": "shared/audio/gen/emma/f77bd1d2.mp3",
+   "bytes": 5036,
+   "sha256": "b197d6e038efde801e74b099eaf272987ca033e93880182812efac3d6b495783"
+  },
+  {
+   "path": "shared/audio/gen/emma/f9c8661c.mp3",
+   "bytes": 5804,
+   "sha256": "82e519d6b53e4e6fa3627b768d1ffb5923147fa376a38620eec34248bed02a17"
+  },
+  {
+   "path": "shared/audio/gen/emma/fac20dfd.mp3",
+   "bytes": 15980,
+   "sha256": "572fee628558df1c8aabc8d97cbed20b0b155960ac2fb2efa54543a6e42ac92d"
+  },
+  {
+   "path": "shared/audio/gen/emma/fc354e6a.mp3",
+   "bytes": 6956,
+   "sha256": "9498809441aff838781ac43c78b50991a0a88119fcfbee07d445613ac23ef1cc"
+  },
+  {
+   "path": "shared/audio/gen/emma/fe6fcd25.mp3",
+   "bytes": 5996,
+   "sha256": "8b269c0f00ff84ec82760e1c9ab3afc403aa5ba3af33f810d742bf7318674b74"
+  },
+  {
+   "path": "shared/audio/gen/emma/feb1a7fe.mp3",
+   "bytes": 7916,
+   "sha256": "5033502d576ee9f075afd887315c7f642e51a7efa7000c69218cf245e1d7f432"
+  },
+  {
+   "path": "shared/audio/gen/emma/fed3a6ee.mp3",
+   "bytes": 5996,
+   "sha256": "bd0fdaa1653fdff1287449c7398e4f5841537578d653998eea54a3bc3181f436"
+  },
+  {
+   "path": "shared/audio/gen/emma/fee1133c.mp3",
+   "bytes": 9452,
+   "sha256": "bcce0b4fc0622b7778151512fab1142caf1f7f668a683037b1f014fa42ea0499"
+  },
+  {
+   "path": "shared/audio/gen/emma/ff62ef0b.mp3",
+   "bytes": 5612,
+   "sha256": "5a8b8cca2555f1c93254df928103d995ee84edd83e6efaa3d164eeb83ebe746c"
+  },
+  {
+   "path": "shared/audio/gen/emma/ffa5e421.mp3",
+   "bytes": 14444,
+   "sha256": "fb42def6f441e81bc9a2560b9abf866dfbf34d31d24f071d416db90e4443c97d"
+  },
+  {
+   "path": "shared/audio/letters/A.mp3",
+   "bytes": 3692,
+   "sha256": "e178c067e7efc70b959f14fbf64307f3407f10597d7619d7160cdd0a604599dc"
+  },
+  {
+   "path": "shared/audio/letters/B.mp3",
+   "bytes": 4652,
+   "sha256": "6f647bc473e829e021e1e53aef24d09aec07b0018d6f0b047ac7e46af6bf4405"
+  },
+  {
+   "path": "shared/audio/letters/C.mp3",
+   "bytes": 4652,
+   "sha256": "af43b87400d182b58d6914fd3dad1c3f4cafc7050343069a645acc9c32e4c219"
+  },
+  {
+   "path": "shared/audio/letters/D.mp3",
+   "bytes": 5036,
+   "sha256": "a2deed057267564d770d6d21ff91f1d7dab4bd304d7122ca2451fb206b970e09"
+  },
+  {
+   "path": "shared/audio/letters/E.mp3",
+   "bytes": 4268,
+   "sha256": "89179c44375adbbfa63a35a0db8186542aa32e7f31a8db108bfe6bd095d78549"
+  },
+  {
+   "path": "shared/audio/letters/F.mp3",
+   "bytes": 5036,
+   "sha256": "0ed812179647b55fd14352bdebe8b59a8337b07bdb8cfa792e5d31889b14aa12"
+  },
+  {
+   "path": "shared/audio/letters/G.mp3",
+   "bytes": 4652,
+   "sha256": "2612f764b9b4e027046ff198f15f77700786afc70d14c7c4b02fdaa6f65ccaed"
+  },
+  {
+   "path": "shared/audio/letters/H.mp3",
+   "bytes": 4844,
+   "sha256": "3b74d25f051226d8e307485d293f2b9412b14c816a27efd4264dab2b48cd1322"
+  },
+  {
+   "path": "shared/audio/letters/I.mp3",
+   "bytes": 3692,
+   "sha256": "ac331a7b5c9f15d7c233420938bede2070611c57285ad070e33f9898a62bddc5"
+  },
+  {
+   "path": "shared/audio/letters/J.mp3",
+   "bytes": 4652,
+   "sha256": "998e652de65b0124b0eab2464311d8fd594498a6815b85576db1b1c90e5dc27f"
+  },
+  {
+   "path": "shared/audio/letters/K.mp3",
+   "bytes": 4652,
+   "sha256": "1d5fdbd86239f2d1415197ebcced20d00dd80c38e3aa839961959db83f26cbdf"
+  },
+  {
+   "path": "shared/audio/letters/L.mp3",
+   "bytes": 4652,
+   "sha256": "a57c2d5d182926cdcef90e152b497c45900957ab30114a7074b6658a1cb2ad1e"
+  },
+  {
+   "path": "shared/audio/letters/M.mp3",
+   "bytes": 5036,
+   "sha256": "e03dcac1de16e52d0659c3f9385892be7348276519971cdccbf3b6d7648a9db8"
+  },
+  {
+   "path": "shared/audio/letters/N.mp3",
+   "bytes": 5036,
+   "sha256": "a99d1904cf567ae68584c41584f8a341317e796c43b021de42e66e8d0edcae9d"
+  },
+  {
+   "path": "shared/audio/letters/O.mp3",
+   "bytes": 3500,
+   "sha256": "47c97952888d88166963baf0e6902411563da36870dbfa938fe9ec69a2de0c10"
+  },
+  {
+   "path": "shared/audio/letters/P.mp3",
+   "bytes": 4844,
+   "sha256": "20b989dba1d254ad04b7ca8cf817bc8b0f32da262c3ee66056f620e21143bff6"
+  },
+  {
+   "path": "shared/audio/letters/Q.mp3",
+   "bytes": 4844,
+   "sha256": "e5bae292b0b11a6a03acdd2ab67f249c74dd5e28269397dffaa7e60f20edc675"
+  },
+  {
+   "path": "shared/audio/letters/R.mp3",
+   "bytes": 4268,
+   "sha256": "f23d4557550a5c82bc6683c771d29914fb0775b851e66fe7dd1b45e94f2e2e69"
+  },
+  {
+   "path": "shared/audio/letters/S.mp3",
+   "bytes": 5228,
+   "sha256": "2b072cbad5fab589315f7d4792182427b9c07c50cf4c6d55a2deb0d62d28ae6e"
+  },
+  {
+   "path": "shared/audio/letters/T.mp3",
+   "bytes": 4652,
+   "sha256": "65b88551838e0f2c307ec4d21f1dedc3782657f9aa51e9ca8f92ee85f2074b14"
+  },
+  {
+   "path": "shared/audio/letters/U.mp3",
+   "bytes": 5036,
+   "sha256": "4388b87989748b170fc3607c902a2e724f00c515c5b6cc96c3ae9f1b61474aa0"
+  },
+  {
+   "path": "shared/audio/letters/V.mp3",
+   "bytes": 4844,
+   "sha256": "5090f9a292192ae13507a46f5050446b3ecc1aa68c77c81a12e51a5f986ec60f"
+  },
+  {
+   "path": "shared/audio/letters/W.mp3",
+   "bytes": 6764,
+   "sha256": "97f1d690940042b9e08fa464c089e0e427911e8b4edb94284870608f76b3c621"
+  },
+  {
+   "path": "shared/audio/letters/X.mp3",
+   "bytes": 4844,
+   "sha256": "1afc099b87d045e25c0a71e41dd0740c2a3e0769990be0ac49e96a800a95635d"
+  },
+  {
+   "path": "shared/audio/letters/Y.mp3",
+   "bytes": 5036,
+   "sha256": "27dd4ec6f5544642642dfe89a641d0fffc00f2e336962f0d9bb8fcce634dc8ef"
+  },
+  {
+   "path": "shared/audio/letters/Z.mp3",
+   "bytes": 5228,
+   "sha256": "8f4015b54692000f3d706f4f9c65d4f612dcd2ee4fac5c152dc5c5ebe112d227"
+  },
+  {
+   "path": "shared/css/angolon.css",
+   "bytes": 44474,
+   "sha256": "43a0e4c97f03e45f080787aea0105db1b1c5477fd09874f28f23dbcef756db21"
+  },
+  {
+   "path": "shared/css/assessment.css",
+   "bytes": 7074,
+   "sha256": "6535604361d5b9a82f1efcdc55d1073c4657bbe1240f5c6d21ed9319879cb047"
+  },
+  {
+   "path": "shared/css/identity.css",
+   "bytes": 22325,
+   "sha256": "ab7b2a6d795a08cefa91bcdbd9b7d10816d55766f5dabf57d136654042f44b03"
+  },
+  {
+   "path": "shared/fonts/nunito-latin-400.woff2",
+   "bytes": 16316,
+   "sha256": "a5906e15ceb68f73d3b2c2076b4057c3f6ed401186d56283b45ce12944ca0735"
+  },
+  {
+   "path": "shared/fonts/nunito-latin-600.woff2",
+   "bytes": 16556,
+   "sha256": "45f437de32ff5973eb5616b43c1308bf9fe897442f3d78a603c4cd0a06d66573"
+  },
+  {
+   "path": "shared/fonts/nunito-latin-800.woff2",
+   "bytes": 16520,
+   "sha256": "2363d3ed037283ebb961e8c4b4917e40a8bc8853cf9965cf1ea7b4daa1df630a"
+  },
+  {
+   "path": "shared/fonts/nunito-latin-900.woff2",
+   "bytes": 16676,
+   "sha256": "9ca32f5d8334579387361096944286df451272a557bb09bd906254a623aba99e"
+  },
+  {
+   "path": "shared/fonts/nunito-latin-ext-400.woff2",
+   "bytes": 15888,
+   "sha256": "67250a41de218bef49c04ea88c3d73c5756ad750a182209a560e1a521323a680"
+  },
+  {
+   "path": "shared/fonts/nunito-latin-ext-600.woff2",
+   "bytes": 16088,
+   "sha256": "a7ba5f4fa4cb615374731c961569110f48550c36e628fc3bbe40a3f3f26a06a6"
+  },
+  {
+   "path": "shared/fonts/nunito-latin-ext-800.woff2",
+   "bytes": 16284,
+   "sha256": "39f54b55b83547df294894bdf68d75c11e2ac626bc0c88b73ba8993422de2fe7"
+  },
+  {
+   "path": "shared/fonts/nunito-latin-ext-900.woff2",
+   "bytes": 16268,
+   "sha256": "f7e97aafcd3aa2d08b9410f147e9bde44fe8c11f6f6bd4e71199f5d89067bff6"
+  },
+  {
+   "path": "shared/img/mini-mascot-s.png",
+   "bytes": 121722,
+   "sha256": "76cfb41739f872270b4390b7d8c98386a3977598500ecff4ac17fa6e4ae2923d"
+  },
+  {
+   "path": "shared/img/portal.webp",
+   "bytes": 242022,
+   "sha256": "a64e360448e367bd2fce34bf4f0bcacec39f828a7c19f35c61a4b9adbcf8ed30"
+  },
+  {
+   "path": "shared/img/titan.webp",
+   "bytes": 153864,
+   "sha256": "76878f3df4246910353102b4278a15ed7158979f55c80b29510aa785e141f49a"
+  },
+  {
+   "path": "shared/js/angolon.js",
+   "bytes": 15683,
+   "sha256": "db209778b57fd2a8d48663f0bbc98074dff8af2e7e9caf0a65cd13f492d516a6"
+  },
+  {
+   "path": "shared/js/audio-registry.js",
+   "bytes": 45906,
+   "sha256": "13ea9c808436cd0548b096ed2dabf6fe2d63b4db833ecd3b5e18ee615ea821fc"
+  },
+  {
+   "path": "shared/media/angolon-logo-v3-sm.webp",
+   "bytes": 20656,
+   "sha256": "da48e29d75c508248c4e87fa079de211b7a3cd1f734baa1a1ce59e9ab08574eb"
+  },
+  {
+   "path": "shared/media/the-seven-poster.jpg",
+   "bytes": 83583,
+   "sha256": "d2f241fa127021d3c68872aa93a1e6a7cef83edb91301975a50dbae334d4f89b"
+  },
+  {
+   "path": "test/assessment/common.js",
+   "bytes": 2904,
+   "sha256": "f33a8b19686aba6216e11676e32b9161d675cf9ad700842f57aa675d5d0ab623"
+  },
+  {
+   "path": "test/assessment/diagnostic/items.js",
+   "bytes": 13922,
+   "sha256": "01e40f760682cee8a07f01bc4f5b70a11f839fdd9c1b176de69fbe1b4446906a"
+  },
+  {
+   "path": "test/assessment/teacher/data.js",
+   "bytes": 59178,
+   "sha256": "2b62b79189fc6b9bdc642a461e5c1c1daf98878832402c1e410e9544954463c3"
+  },
+  {
+   "path": "test/assessment/teacher/index.html",
+   "bytes": 1335,
+   "sha256": "a1327dffad448335b1b87ff9d1fc4eac153eb196a67e3938f9005d6e3c13702d"
+  },
+  {
+   "path": "test/assessment/teacher/scenes-teacher.enc.js",
+   "bytes": 35860,
+   "sha256": "6650f212a36089895871a52bf40014cc321fe95cc19f62499f3a23a7ee93c8e5"
+  },
+  {
+   "path": "test/assessment/teacher/scenes.js",
+   "bytes": 4955,
+   "sha256": "ddda167052c1f4990364363bd211830827dbae3785371188c1caaf3dacbd1bc3"
+  },
+  {
+   "path": "test/assessment/teacher/scenes/beach.jpg",
+   "bytes": 499187,
+   "sha256": "91b03bb4ae14e8806d93c823c409f5da09a0d6a3aaacb57d5ff2390226e43f07"
+  },
+  {
+   "path": "test/assessment/teacher/scenes/bedroom.jpg",
+   "bytes": 459652,
+   "sha256": "ea02017930ce00b93e16a1638e5614ab72b33065196be5773c0f2d92a2bda337"
+  },
+  {
+   "path": "test/assessment/teacher/scenes/classroom.jpg",
+   "bytes": 478182,
+   "sha256": "cb84f9cb7b337b4ac75771a9cab7b2be40d7ce0340591cc90140e97694f133fc"
+  },
+  {
+   "path": "test/assessment/teacher/scenes/farm.jpg",
+   "bytes": 565635,
+   "sha256": "53e2f6e3a67ccf278cb51584c39df6b3a42fb57b0e23d503966e75149972b0c9"
+  },
+  {
+   "path": "test/assessment/teacher/scenes/kitchen.jpg",
+   "bytes": 491094,
+   "sha256": "3246fca303082cc9e0bfd4518ff0e2d69f8ebd654148f0fcb7270f5dd2438c5f"
+  },
+  {
+   "path": "test/assessment/teacher/scenes/living.jpg",
+   "bytes": 555209,
+   "sha256": "649a9bf1bc3d6eaa4d936904282e658e2f97301cf7c80add4d4318b569bbf1cf"
+  },
+  {
+   "path": "test/assessment/teacher/scenes/park.jpg",
+   "bytes": 503397,
+   "sha256": "1b742373cd2d8d871da7f785c64a48e759454728f34155bd686804f281637d7e"
+  },
+  {
+   "path": "test/assessment/teacher/scenes/party.jpg",
+   "bytes": 513143,
+   "sha256": "db4e512886caf1b85353e416b8e9fcdf422d685c43f7b8427a036f7123e6ae45"
+  },
+  {
+   "path": "test/assessment/teacher/scenes/restaurant.jpg",
+   "bytes": 567435,
+   "sha256": "187080b802e82472f55272afc95fc0ec6ea674a5c22baea96eeea286b51317da"
+  },
+  {
+   "path": "test/assessment/teacher/scenes/street.jpg",
+   "bytes": 540280,
+   "sha256": "11b7b4ee687967ebe3e054eee84d97d2dff3d17c2bf44f46f0ff74ab0a7a0a02"
+  },
+  {
+   "path": "test/assessment/teacher/scenes/supermarket.jpg",
+   "bytes": 472914,
+   "sha256": "17c0544df4ecb7c5371d987039fb167caf3116733f72a5799364487355fae38a"
+  },
+  {
+   "path": "test/assessment/teacher/scenes/zoo.jpg",
+   "bytes": 638895,
+   "sha256": "bd062528d30d0c7e0345a638eeccddd70cc70dd5a7b5800d33e69e3a78a0f6bb"
+  },
+  {
+   "path": "test/assessment/teacher/student.html",
+   "bytes": 1819,
+   "sha256": "65031550a94f80b0de6db74069e1422d5e5d6413917c6fb8859f2c42b222f85b"
+  },
+  {
+   "path": "test/assessment/teacher/teacher.css",
+   "bytes": 11053,
+   "sha256": "ae83492f9882c7cf5e4db467aae3145c085c26ef9f16e60730d9036cafd0ed6c"
+  },
+  {
+   "path": "test/assessment/teacher/teacher.js",
+   "bytes": 150775,
+   "sha256": "33fd89277eaab97cdc2e3fddfbed1df053892a747dd71740f97097e13eb0983b"
+  }
+ ]
+}

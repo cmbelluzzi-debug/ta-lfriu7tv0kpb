@@ -1,0 +1,58 @@
+/* Angolon English Assessment: shared styles (cream, sage, teal, gold; matches identity.css). Own file, versioned separately. */
+.as-wrap{max-width:860px;margin:0 auto;padding:8px 16px 40px}
+.as-hero{background:linear-gradient(135deg,#FBF4E2,#F4E8CF 60%,#EBD9B0);border:1px solid #D9B46C;border-radius:20px;padding:22px;margin:6px 0 16px;box-shadow:0 8px 22px rgba(90,58,30,.1)}
+.as-hero h1{margin:.1em 0 .25em;font-family:"Iowan Old Style",Palatino,Georgia,serif;color:#0B3F4C}
+.as-eyebrow{display:block;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#8A5F1F}
+.as-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0}
+.as-card{display:flex;flex-direction:column;gap:8px;background:#FBF4E2;border:1px solid #DFC48A;border-top:4px solid #0E5A6A;border-radius:16px;padding:18px;box-shadow:0 3px 10px rgba(90,58,30,.08);color:#5A3A1E}
+.as-card h2,.as-card h3{margin:0;font-family:"Iowan Old Style",Palatino,Georgia,serif;color:#0B3F4C}
+.as-card .btn{margin-top:auto;align-self:flex-start}
+.as-tag{display:inline-block;background:#DDE8D6;color:#2E4A33;border:1px solid #8FA58A;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;align-self:flex-start}
+.as-tag.gold{background:#F4E5C3;color:#5A3A1E;border-color:#D9B46C}
+.as-btn,button.as-btn,a.as-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;border:1px solid #A9772A;background:linear-gradient(#E3B35A,#C28F3B);color:#2F1D09;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+.as-btn.alt,button.as-btn.alt,a.as-btn.alt{background:#FBF4E2;border-color:#D9B46C;color:#0B3F4C}
+.as-btn:disabled{opacity:.5;cursor:not-allowed}
+.as-btn:focus-visible,.as-choice:focus-visible{outline:3px solid #0E5A6A;outline-offset:2px}
+.as-note{background:#FBF4E2;border:1px dashed #D9B46C;border-radius:12px;padding:10px 14px;font-size:.92rem;margin:12px 0}
+.as-bar{height:10px;background:#E8DDBF;border-radius:999px;overflow:hidden;margin:8px 0 16px}.as-bar>i{display:block;height:100%;background:linear-gradient(90deg,#0E5A6A,#C28F3B)}
+.as-panel{background:#FBF4E2;border:1px solid #D9B46C;border-top:4px solid #0E5A6A;border-radius:18px;padding:18px;margin:12px 0}
+.as-panel h2{margin:.1em 0 .5em;font-family:"Iowan Old Style",Palatino,Georgia,serif;color:#0B3F4C}
+.as-panel label{display:block;margin:14px 0 4px;font-weight:600}
+.as-panel input[type=text],.as-panel input:not([type]),.as-panel textarea,.as-panel input[type=email]{width:100%;box-sizing:border-box;padding:12px;border:1px solid #D9B46C;border-radius:10px;background:#fff;font:inherit}
+.as-panel textarea{min-height:110px}
+.as-pass{background:#fff;border-left:4px solid #8FA58A;padding:10px 14px;border-radius:8px;margin:10px 0}
+.as-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.as-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
+.as-choice{font-size:3rem;min-height:110px;border-radius:16px;border:2px solid #D9B46C;background:#fff;cursor:pointer;display:grid;place-items:center;padding:6px}
+.as-choice[aria-pressed=true]{border-color:#0E5A6A;box-shadow:0 0 0 4px rgba(14,90,106,.25);background:#EAF3F2}
+.as-dot{display:block;width:64px;height:64px;border-radius:50%}
+.as-status{min-height:1.4em;color:#0B3F4C;font-weight:600}
+.as-grp{margin:14px 0;padding:12px 14px;background:#fff;border:1px solid #E3CFA0;border-radius:14px}.as-grp h3{margin:0 0 4px;color:#0B3F4C;font-family:"Iowan Old Style",Palatino,Georgia,serif}
+.as-pill{display:inline-block;background:#F4E5C3;border:1px solid #D9B46C;border-radius:999px;padding:1px 10px;margin:2px;font-size:.85rem}
+.as-pill.ok{background:#DDE8D6;border-color:#8FA58A}
+.as-flag{color:#8A5F1F;font-size:.85rem}
+@media(max-width:640px){.as-grid{grid-template-columns:1fr}.as-hero{padding:16px}.as-choice{font-size:2.6rem;min-height:96px}}
+
+/* v2: mobile-first diagnostic navigation (step label, numbered questions, sticky Back/Continue, review summary) */
+.as-step{margin:10px 2px 0;font-weight:700;color:#8A5F1F;font-size:.9rem}
+.as-q{margin:0 0 6px}.as-q label{margin-top:16px}.as-qn{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:999px;background:#0E5A6A;color:#FBF4E2;font-size:.8rem;font-weight:800;margin-right:4px}
+.as-wc{display:block;text-align:right;color:#6B5A3E;margin-top:2px}.as-panel textarea{resize:vertical;overflow:auto}
+.as-panel input,.as-panel textarea{font-size:16px}
+.as-sticky{position:sticky;bottom:0;z-index:20;margin:12px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(244,232,207,0),#F4E8CF 24%);align-items:center}
+.as-sticky .as-btn{flex:1 1 130px}.as-left{order:-1;flex:0 0 auto;color:#6B5A3E;font-size:.85rem;min-width:4.2em}
+.as-sum{list-style:none;margin:10px 0;padding:0}.as-sum li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #EFE3C2}
+.as-ok{color:#2E6B3A;font-weight:800}.as-link{min-height:44px;padding:6px 12px;border:1px solid #D9B46C;border-radius:10px;background:#FBF4E2;color:#0B3F4C;font:inherit;font-weight:700;cursor:pointer}
+.as-saved{text-align:center;color:#6B5A3E;font-size:.8rem;min-height:1.2em;margin:4px 0 0}
+@media(max-width:640px){.as-hero{padding:14px;margin-bottom:8px}.as-hero h1{font-size:1.45rem}.as-hero p{font-size:.9rem;margin:.3em 0 0}.as-panel{padding:14px}.as-wrap{padding:6px 12px 24px}.as-sticky{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}}
+@media print{.as-sticky,.as-saved{display:none}}
+.as-has-nav #titan-fab{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+.as-routes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.as-route{display:flex!important;align-items:center;gap:10px;min-height:52px;margin:0!important;padding:10px 14px;border:2px solid #D9B46C;border-radius:14px;background:#fff;font-weight:800;cursor:pointer}
+.as-route:has(input:checked){border-color:#0E5A6A;background:#EAF3F2;box-shadow:0 0 0 3px rgba(14,90,106,.2)}.as-route input{width:22px;height:22px;accent-color:#0E5A6A}
+.as-btn:disabled{opacity:.45}
+
+/* results page (IELTS-inspired report: level card, skill tiles with bars) */
+.rs-level{text-align:center;padding:10px 0 4px}.rs-lv{display:block;font:800 4rem/1 "Iowan Old Style",Palatino,Georgia,serif;color:#0E5A6A;margin:4px 0}
+.rs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 14px}
+.rs-tile{background:#fff;border:1px solid #E3CFA0;border-top:4px solid #0E5A6A;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}.rs-tile small{color:#6B5A3E}.rs-big{font:800 1.9rem/1.1 "Iowan Old Style",Palatino,Georgia,serif;color:#0B3F4C}
+.rs-tile progress,.rs-line progress{width:100%;height:10px;accent-color:#0E5A6A}.rs-fb{white-space:pre-wrap;background:#fff;border-left:4px solid #8FA58A;padding:10px 14px;border-radius:8px}.rs-line{margin:6px 0}
+@media print{.noprint,.as-nav{display:none!important}.as-panel{break-inside:avoid}}
