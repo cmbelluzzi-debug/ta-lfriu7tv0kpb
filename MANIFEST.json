@@ -1,10 +1,10 @@
 {
  "release": "angolon-teacher-assessment-v13-final",
- "source_commit": "88eee9d60ca923e47da16975735f32816d749fd0",
- "staged_at": "2026-12-03T16:45:33.422331Z",
+ "source_commit": "3e6db482a5175355b6ab8dbb4bce445239932b91",
+ "staged_at": "2026-12-03T20:59:26.418500Z",
  "entry": "test/assessment/teacher/",
  "files": 960,
- "total_bytes": 40563601,
+ "total_bytes": 40585696,
  "not_included": "rest of the site, private scoring keys (none exist in this tool), credentials, logs, fixtures, student data",
  "unresolved_references": [],
  "manifest": [
@@ -4800,13 +4800,13 @@
   },
   {
    "path": "test/assessment/teacher/teacher.css",
-   "bytes": 11053,
-   "sha256": "ae83492f9882c7cf5e4db467aae3145c085c26ef9f16e60730d9036cafd0ed6c"
+   "bytes": 18749,
+   "sha256": "427e7739124ef28b2997a354e586cf54da34c68b6b2a1c331ff1b5d362f6de02"
   },
   {
    "path": "test/assessment/teacher/teacher.js",
-   "bytes": 150775,
-   "sha256": "33fd89277eaab97cdc2e3fddfbed1df053892a747dd71740f97097e13eb0983b"
+   "bytes": 165174,
+   "sha256": "5750eeeb4d0e94ca2be909017fe500b66bf9afb9a7ddaff8b9cae91716ec37d7"
   }
  ]
 }

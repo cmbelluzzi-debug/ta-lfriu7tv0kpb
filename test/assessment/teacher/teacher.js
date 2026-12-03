@@ -34,7 +34,7 @@
   const blank = () => ({students:{}, sessions:{}, current:null});
   let DB; try { DB = JSON.parse(localStorage.getItem(KEY) || 'null') || blank(); } catch(e){ DB = blank(); }
   let S = null;
-  const ui = {view:'home', cat:'warmup', mi:0, idx:0, scene:'living', sel:null, auto:true, hideT:false, labels:false, gsrc:'level', gcat:'', msg:'', folder:null, folderMsg:'', mode:(function(){ try { return localStorage.getItem('angolon.teacher.mode') === 'teacher' ? 'teacher' : 'shared'; } catch(e){ return 'shared'; } })(), smeth:'recog', sceneMode:'questions', allowAmb:false, peek:false, noteOpen:false, noteVerbatim:false, how:false, legend:false, help:false, unlocked:false, unlockMsg:''};
+  const ui = {view:'home', cat:'warmup', mi:0, idx:0, scene:'living', sel:null, auto:true, hideT:false, labels:false, gsrc:'level', gcat:'', msg:'', folder:null, folderMsg:'', mode:(function(){ try { return localStorage.getItem('angolon.teacher.mode') === 'teacher' ? 'teacher' : 'shared'; } catch(e){ return 'shared'; } })(), smeth:'recog', sceneMode:'questions', allowAmb:false, peek:false, noteOpen:false, noteVerbatim:false, how:false, legend:false, help:false, reveal:false, sheet:null, qShow:{}, unlocked:false, unlockMsg:''};
   function persist(){ try { if (S) { S.updatedAt = now(); DB.sessions[S.id] = S; DB.current = S.id; } localStorage.setItem(KEY, JSON.stringify(DB)); return true; } catch(e){ ui.msg = 'Could not save in this browser: ' + e.message; return false; } }
   function closeSeg(t){ const g = S.segments[S.segments.length - 1]; if (g && !g.end) g.end = t; }
   function openSeg(){ S.segments.push({start:now(), end:null}); }
@@ -43,7 +43,7 @@
   function newSession(st){
     const t = now();
     S = {id:uid(), schema:SCHEMA, studentId:st.id, studentLabel:st.label, age:st.age, level:st.level, status:'active', createdAt:t, startedAt:t, endedAt:null, wisprRef:'', rec:{}, obs:[], custom:[], skills:{}, segments:[{start:t, end:null}], summary:'', review:{}, log:[], filed:{}, secLog:[], pos:{}, rung:{}, planMin:st.planMin || null, curSec:'warmup', mode:st.mode || 'shared', schemaRevision:2};
-    S.secLog.push({k:'warmup', start:t, end:null}); ui.idle = false; lastAct = t; lastTick = t; ui.cat = 'warmup'; ui.idx = 0; ui.mi = 0; ui.sel = null; ui.labels = false; ui.peek = false;
+    S.secLog.push({k:'warmup', start:t, end:null}); ui.idle = false; lastAct = t; lastTick = t; ui.cat = 'warmup'; ui.idx = 0; ui.mi = 0; ui.sel = null; ui.labels = false; ui.peek = false; ui.reveal = false;
     persist();
   }
   /* Older saved sessions (3 Dec) lack the newer fields: add them without changing or dropping any existing evidence. */
@@ -53,7 +53,7 @@
     const t0 = S.updatedAt || now();
     if (S.status === 'active') { const g = S.segments[S.segments.length - 1]; if (g && !g.end) g.end = t0; const q = S.secLog[S.secLog.length - 1]; if (q && !q.end) q.end = t0; }
     S.status = 'active'; S.endedAt = null; ui.idle = false; lastAct = now(); lastTick = now(); openSeg(); log('resumed');
-    ui.cat = S.curSec || 'warmup'; const p = S.pos[ui.cat]; ui.idx = p ? p.idx : 0; ui.mi = p ? p.mi : 0; ui.sel = p ? p.sel : null; if (ui.cat === '_grammar' && p) { ui.gsrc = p.gsrc || 'level'; ui.gcat = p.gcat || ''; } ui.labels = false; ui.peek = false;
+    ui.cat = S.curSec || 'warmup'; const p = S.pos[ui.cat]; ui.idx = p ? p.idx : 0; ui.mi = p ? p.mi : 0; ui.sel = p ? p.sel : null; if (ui.cat === '_grammar' && p) { ui.gsrc = p.gsrc || 'level'; ui.gcat = p.gcat || ''; } ui.labels = false; ui.peek = false; ui.reveal = false;
     S.secLog.push({k:ui.cat, start:now(), end:null}); persist();
   }
   const log = (e, d) => { S.log.push({t:now(), e, d:d || ''}); };
@@ -80,8 +80,8 @@
     const at = attemptsOf(r).slice(), nLive = at.filter(x => !x.voided).length;
     const comm = (extra && extra.comm) || null;
     const acc = (extra && extra.acc) || null;
-    at.push({t:now(), m, kind:kindFor(r, m, nLive), comm, acc, sec:ui.cat, n:at.length + 1});
-    setRec(key, {attempts:at, m, comm:comm || r.comm || null, accuracy:acc || r.accuracy || null}, meta);
+    const att = {t:now(), m, kind:kindFor(r, m, nLive), comm, acc, sec:ui.cat, n:at.length + 1}; if (extra && extra.chosen != null) { att.chosen = extra.chosen; att.auto = true; } at.push(att);
+    const patch = {attempts:at, m, comm:comm || r.comm || null, accuracy:acc || r.accuracy || null}; if (extra && extra.chosen != null) { if (!r.ans) patch.ans = extra.chosen; else if (nLive) patch.afterAns = extra.chosen; } setRec(key, patch, meta);
   }
   function undoMark(key){
     const r = S.rec[key]; if (!r) return; const at = attemptsOf(r).map(x => Object.assign({}, x));
@@ -140,7 +140,7 @@
   function setArea(a){
     savePos(); ui.cat = a; const p = (S.pos || {})[a]; ui.idx = p ? p.idx : 0; ui.mi = p ? p.mi : 0; ui.sel = p ? p.sel : null;
     if (a === '_grammar' && p) { ui.gsrc = p.gsrc || ui.gsrc; ui.gcat = p.gcat || ''; }
-    ui.labels = false; ui.peek = false; ui.msg = ''; ui.noteOpen = false; if (S.status === 'active') enterSec(a); persist(); render();
+    ui.labels = false; ui.peek = false; ui.reveal = false; ui.msg = ''; ui.noteOpen = false; if (S.status === 'active') enterSec(a); persist(); render();
   }
   const convFill = q => q.replace(/\{sw\}/g, S.age === '18+' ? 'work' : S.age === '15-17' ? 'school or work' : 'school');
   function convList(a){ const r = rungOf(a); if (a === 'warmup') return T.WARM.map((v, i) => ({q:convFill(v[r - 1]), i, rung:r})); const sec = a.slice(5); return (T.CONV[sec] ? T.CONV[sec][r - 1] : []).map((q, i) => ({q:convFill(q), i, rung:r})); }
@@ -153,7 +153,7 @@
   }
   /* Easier / Harder: present a simpler or more demanding item within the current area. The teacher stays in control; nothing is global. */
   function shift(d){
-    const a = ui.cat; ui.labels = false; ui.peek = false;
+    const a = ui.cat; ui.labels = false; ui.peek = false; ui.reveal = false;
     if (a.startsWith('skill:')) { const sk = T.SKILLS.find(x => x.k === a.slice(6)); const n = Math.max(0, Math.min(sk.prompts.length - 1, ui.idx + d)); if (n === ui.idx) ui.msg = d < 0 ? tr('This is the first prompt.','Ez az első feladat.') : tr('This is the last prompt.','Ez az utolsó feladat.'); else { ui.idx = n; ui.msg = ''; } savePos(); persist(); render(); return; }
     if (isVocab(a)) {
       const c = cat(a);
@@ -192,7 +192,7 @@ const SW = {red:'#e0302b', blue:'#2a62d6', yellow:'#f6cf1d', green:'#2b9a48', or
 
   /* ---------- UI atoms ---------- */
   const btn = (txt, fn, cls, attrs) => h('button', Object.assign({type:'button', class:'ta-btn ' + (cls || ''), onclick:fn}, attrs || {}), txt);
-  const render = () => { const root = document.getElementById('as-root'); if (!root) return; setTimeout(pushStudent, 0); const y = window.scrollY; root.innerHTML = ''; root.classList.toggle('ta-hide', !!ui.hideT && ui.view === 'run'); root.append(...[ui.view === 'home' ? home() : S ? (ui.view === 'report' ? report() : run()) : home(), ui.help ? helpPanel() : null].flat().filter(Boolean)); window.scrollTo(0, y); };
+  const render = () => { const root = document.getElementById('as-root'); if (!root) return; setTimeout(pushStudent, 0); const vk = ui.view + '|' + ui.cat + '|' + ui.sheet; const y = (vk.split('|').slice(0, 2).join('|') === (render.last || '').split('|').slice(0, 2).join('|')) ? window.scrollY : 0; render.last = vk; root.innerHTML = ''; root.classList.toggle('ta-hide', !!ui.hideT && ui.view === 'run'); root.append(...[ui.view === 'home' ? home() : S ? (ui.view === 'report' ? report() : run()) : home(), ui.help ? helpPanel() : null, ui.view === 'run' && ui.sheet === 'menu' ? menuSheet() : null, ui.view === 'run' && ui.sheet === 'topics' ? topicsSheet() : null].flat().filter(Boolean)); document.body.classList.toggle('ta-noscroll', !!(ui.sheet && ui.view === 'run')); window.scrollTo(0, y); };
   const go = v => { ui.view = v; render(); };
 
 
@@ -281,9 +281,90 @@ const SW = {red:'#e0302b', blue:'#2a62d6', yellow:'#f6cf1d', green:'#2b9a48', or
   function addCustom(q){ q = String(q || '').trim(); if (!q) return; S.custom.push({id:'c' + (S.custom.length + 1), q, ans:'', t:now()}); persist(); setArea('custom'); ui.idx = S.custom.length - 1; savePos(); render(); }
 
   /* Four quick marks (V13 mockups): answered correctly, communicated with mistakes, needed help, could not answer. Neutral symbols. Each writes the separate evidence dimensions (assistance mark, communication, accuracy); richer marks stay under "More". */
+  /* ===== Mobile-first interface (shared screen and teacher mode share these pieces) ===== */
+  const PREFS = () => (DB.prefs = DB.prefs || {voice:true});
+  const hasVoice = lng => { try { const v = speechSynthesis.getVoices(); return v.length === 0 ? lng.slice(0, 2) === 'en' : v.some(x => x.lang && x.lang.toLowerCase().indexOf(lng.slice(0, 2)) === 0); } catch(e){ return false; } };
+  const sayable = t => String(t || '').replace(/_{2,}/g, ' blank ').replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
+  const T_ = (en, hu) => tr(en, hu);
+  /* What the question is, how to say it, and whether the written text is shown. Recognition shows its word (reading + listening); production never shows or speaks the answer. */
+  function qInfo(it){
+    const o = {label:'', text:'', speak:'', lang:'en-GB', listen:false, hide:false, skipStim:false};
+    if (it.kind === 'vocab') { const k = it.m.k, w = it.w;
+      if (k === 'recog') Object.assign(o, {label:T_('Which one is…?','Melyik ez…?'), text:w.en, speak:w.en, listen:true});
+      else if (k === 'lname') Object.assign(o, {label:T_('Which letter do you hear?','Melyik betűt hallod?'), text:w.en, speak:w.en, listen:true, hide:true});
+      else if (k === 'psound') Object.assign(o, {label:T_('Which picture matches the sound?','Melyik kép illik a hanghoz?'), text:w.hu, speak:((w.hu.match(/as in (\w+)/) || [])[1]) || w.en, listen:true, hide:true});
+      else if (k === 'name') Object.assign(o, {label:T_('Say what you see.','Mondd meg, mit látsz.'), text:T_('What is this?','Mi ez?'), speak:'What is this?'});
+      else if (k === 'lread') Object.assign(o, {label:T_('Say the name of the letter.','Mondd meg a betű nevét.'), text:T_('What letter is this?','Melyik betű ez?'), speak:'What letter is this?'});
+      else if (k === 'lcase') Object.assign(o, {label:T_('Find or write the other kind.','Keresd vagy írd le a párját.'), text:T_('Show the other kind: big or small.','Mutasd a másik alakot: nagy vagy kicsi.')});
+      else if (k === 'lsound') Object.assign(o, {label:T_('Say the sound.','Mondd a hangot.'), text:T_('What sound does it make?','Milyen hangot ad?'), speak:'What sound does it make?'});
+      else if (k === 'pread') Object.assign(o, {label:T_('Read it aloud.','Olvasd fel hangosan.')});
+      else if (k === 'pspell') Object.assign(o, {label:T_('Spell the word you hear.','Betűzd a hallott szót.'), text:T_('Spell the word.','Betűzd a szót.'), speak:w.en.replace('spelling: ', ''), listen:true, hide:true});
+      else if (k === 'e2h') Object.assign(o, {label:T_('Say it in Hungarian.','Mondd magyarul.'), text:w.en, speak:w.en, skipStim:true});
+      else if (k === 'h2e') Object.assign(o, {label:T_('Say it in English.','Mondd angolul.'), text:w.hu, speak:w.hu, lang:'hu-HU', skipStim:true});
+      else if (k === 'act') Object.assign(o, {label:T_('Do what you hear.','Tedd, amit hallasz.'), text:w.en, speak:w.en, listen:true, skipStim:true});
+      else if (k === 'ans') Object.assign(o, {label:T_('Answer in English.','Válaszolj angolul.'), text:w.en, speak:w.en, skipStim:true});
+    } else if (it.kind === 'conv') { if (it.guide) Object.assign(o, {label:T_('Choose where to go next.','Válaszd ki, merre tovább.')}); else Object.assign(o, {label:T_('Answer in English.','Válaszolj angolul.'), text:noParen(it.say), speak:noParen(it.say), skipStim:true}); }
+    else if (it.kind === 'scene') { if (it.sel) Object.assign(o, it.sel && ui.smeth === 'recog' ? {label:T_('Show me: point to it.','Mutasd meg: mutass rá.'), text:T_('Say the word, then tap what the student points to.','Mondd ki a szót, majd koppints arra, amire a tanuló mutat.')} : {label:T_('Name it: say what it is.','Nevezd meg: mondd, mi az.'), text:T_('Ask “What is this?” without saying the word.','Kérdezd: „What is this?” a szó kimondása nélkül.')}); else Object.assign(o, {label:T_('Talk about the picture.','Beszélgessetek a képről.'), text:it.say, speak:it.say}); }
+    else if (it.kind === 'grammar') Object.assign(o, {label:T_('Read it and answer.','Olvasd el és válaszolj.'), text:it.it ? it.it.prompt : '…', speak:it.it ? sayable(it.it.prompt) : '', skipStim:true});
+    else if (it.kind === 'skill') { const k = it.area.slice(6); if (k === 'read') Object.assign(o, {label:T_('Read this aloud.','Olvasd fel hangosan.'), text:it.stim.textContent.replace(/\s+/g, ' ').trim() === '📖' ? it.say : it.stim.querySelector('.ta-bigq').textContent, skipStim:true}); else if (k === 'listen') Object.assign(o, {label:T_('Listen, then answer.','Hallgasd meg, majd válaszolj.'), text:it.say, speak:sayable(it.say), listen:true, hide:true, skipStim:true}); else if (k === 'speak') Object.assign(o, {label:T_('Speak in English.','Beszélj angolul.'), text:noParen(it.say), speak:noParen(it.say), skipStim:true}); else Object.assign(o, {label:T_('Write your answer.','Írd le a válaszodat.'), text:noParen(it.say), speak:noParen(it.say), skipStim:true}); }
+    else if (it.kind === 'custom') Object.assign(o, {label:T_('Answer in English.','Válaszolj angolul.'), text:it.say, speak:it.say, skipStim:true});
+    o.clip = it.clip || null; o.hidden = it.key && ui.qShow[it.key] !== undefined ? !ui.qShow[it.key] : o.hide; o.canHide = !!o.text && o.listen;
+    o.canSpeak = !!(o.clip || (o.speak && PREFS().voice !== false && window.speechSynthesis && hasVoice(o.lang)));
+    return o;
+  }
+  /* Speaker: a recorded clip when one exists, otherwise the browser voice (setting in the menu). Needs a tap, as iPhone Safari requires. */
+  function speakIt(it){
+    const o = qInfo(it); if (o.clip) { C.play(o.clip, h('span')); return; }
+    if (!o.speak || !window.speechSynthesis) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(o.speak); u.lang = o.lang; u.rate = 0.9; const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().indexOf(o.lang.slice(0, 2).toLowerCase()) === 0 && (o.lang.length < 4 || x.lang.toLowerCase() === o.lang.toLowerCase())) || speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().indexOf(o.lang.slice(0, 2).toLowerCase()) === 0); if (v) u.voice = v; speechSynthesis.speak(u); } catch(e){}
+  }
+  const toggleQ = it => { if (!it.key) return; const o = qInfo(it); ui.qShow[it.key] = o.hidden; render(); };
+  const ORDER = () => { const out = []; NAVGROUPS().forEach(g => g[1].forEach(x => { if (x[0] === 'custom' && !S.custom.length) return; if (x[0] === '_review' || x[0] === '_notes') return; if (out.indexOf(x[0]) < 0) out.push(x[0]); })); return out; };
+  function nextSection(){ const o = ORDER(), i = o.indexOf(curCode()); if (i < 0 || i >= o.length - 1) { ui.msg = tr('That was the last topic. Choose another from Topics.','Ez volt az utolsó téma. Válassz másikat a Témák közül.'); render(); return; } goTo(o[i + 1]); }
+  const closeSheet = () => { ui.sheet = null; render(); };
+  const act = fn => () => { ui.sheet = null; fn(); };
+  const openMenu = () => { ui.sheet = 'menu'; render(); }, openTopics = () => { ui.sheet = 'topics'; render(); };
+  const dockBtn = (label, fn, attrs, cls) => h('button', Object.assign({type:'button', class:'ta-dk ' + (cls || ''), onclick:fn}, attrs || {}), label);
+
+  /* ---- compact toolbar: menu, current topic, note, clock ---- */
+  function toolbar(it){
+    const c = clocks();
+    return h('header', {class:'ta-tb'}, h('button', {type:'button', class:'ta-ib', id:'ta-menu-btn', 'aria-label':tr('Menu','Menü'), title:tr('Menu: timers, notes, save, finish, language, help','Menü: időzítők, jegyzetek, mentés, befejezés, nyelv, súgó'), onclick:openMenu}, '☰'),
+      h('button', {type:'button', class:'ta-tbchip', id:'ta-topics-btn', title:tr('Choose any topic','Válassz bármelyik témát'), onclick:openTopics}, h('span', {class:'t'}, secName(ui.cat)), h('span', {class:'c'}, (it && it.n > 1 ? (it.i + 1) + '/' + it.n + ' ' : '') + '▾')),
+      h('button', {type:'button', class:'ta-ib', id:'ta-note-btn', title:tr('Quick note about this item [n]','Gyors jegyzet erről az elemről [n]'), 'aria-label':tr('Note','Jegyzet'), onclick:() => { ui.noteOpen = true; render(); setTimeout(() => { const i = document.getElementById('ta-qn'); if (i) i.focus(); }, 30); }}, '✎'),
+      h('button', {type:'button', class:'ta-clk', id:'ta-clk', title:tr('Timers','Időzítők'), onclick:openMenu}, h('b', {id:'t-el'}, c.el), c.plan ? h('small', {}, tr('left ','hátra '), h('span', {id:'t-rem'}, c.rem)) : null));
+  }
+  /* ---- menu sheet: everything secondary lives here ---- */
+  function menuSheet(){
+    const it = ui.view === 'run' ? cur() : null, c = clocks(), pl = [[10, '10'], [15, '15'], [30, '30'], [45, '45'], [60, '60'], [null, '∞']];
+    const mb = (txt, fn, attrs, cls) => h('button', Object.assign({type:'button', class:'ta-mb ' + (cls || ''), onclick:fn}, attrs || {}), txt);
+    const grp = (title, ...kids) => h('section', {class:'ta-mg'}, h('h4', {}, title), ...kids.flat().filter(Boolean));
+    const manual = it && it.key && !it.objective;
+    return h('div', {class:'ta-sheet', id:'ta-sheet', role:'dialog', 'aria-label':'Menu'}, h('div', {class:'ta-sbd', onclick:closeSheet}), h('div', {class:'ta-spanel'}, h('div', {class:'ta-shead'}, h('b', {}, tr('Menu','Menü')), h('button', {type:'button', class:'ta-ib', id:'ta-sheet-close', 'aria-label':tr('Close','Bezár'), onclick:closeSheet}, '✕')),
+      grp(tr('Timers','Időzítők'), h('div', {class:'ta-seg'}, ...pl.map(x => h('button', {type:'button', class:'ta-sm' + ((S.planMin || null) === x[0] ? ' on' : ''), 'data-plan':String(x[0]), title:x[0] ? tr('Planned duration: ' + x[0] + ' minutes (a guide only)','Tervezett időtartam: ' + x[0] + ' perc (csak útmutató)') : tr('No planned limit','Nincs tervezett limit'), 'aria-label':x[0] ? tr('Plan ' + x[0] + ' minutes','Terv: ' + x[0] + ' perc') : tr('No planned limit','Nincs tervezett limit'), onclick:() => setPlan(x[0])}, x[1] + (x[0] ? 'm' : '')))), h('p', {class:'ta-note'}, tr('Elapsed ','Eltelt ') + c.el + (c.plan ? ' · ' + tr('plan ','terv ') + c.plan : '') + ' · ' + tr('this topic ','ez a téma ') + '', h('b', {id:'t-sec'}, c.sec), ' (', h('span', {id:'t-secname'}, secName(ui.cat)), ')')),
+      it ? grp(tr('This exercise','Ez a feladat'), h('div', {class:'ta-mgrid'}, mb('↶ ' + tr('Undo last mark','Utolsó visszavonása'), act(doUndo), {id:'ta-undo'}), mb('⚑ ' + tr('Flag for review','Megjelölés'), act(doFlag), {id:'ta-flag'}), mb('? ' + tr('Picture unclear','Kép nem egyértelmű'), act(doUnclear), {id:'ta-unclear'}), mb('👁 ' + tr('Show word to student','Szó mutatása'), act(() => { ui.labels = !ui.labels; render(); }), {id:'ta-reveal'}), mb('💡 ' + tr('Suggest next','Javaslat'), act(suggest), {id:'ta-suggest'}), mb('ⓘ ' + tr('How to run this','Hogyan vezesd'), act(() => { ui.how = !ui.how; render(); }), {id:'ta-how-btn'}), manual ? mb('⋯ ' + tr('More marks','További jelölések'), () => { ui.moreMarks = !ui.moreMarks; render(); }, {id:'ta-moremarks-btn'}) : null), ui.moreMarks && manual ? h('div', {class:'ta-more'}, h('div', {class:'ta-smarks', role:'group', 'aria-label':'marks'}, ...['ind', 'rep', 'ass', 'part', 'inc'].map(k => h('button', {type:'button', class:'ta-sm', 'data-mark':k, 'aria-label':'mark ' + MK[k].key, title:L(MK[k]) + ' [' + MK[k].key + ']', onclick:act(() => doMark(k))}, T.SYMS[k] + ' ' + L(MK[k])))), it.speaking ? h('div', {class:'ta-smarks', role:'group', 'aria-label':'communication'}, ...T.COMMS.map(cm => h('button', {type:'button', class:'ta-sm', 'data-comm':cm.k, 'aria-label':'communication ' + cm.key, title:L(cm) + ' [' + cm.key + ']', onclick:act(() => doComm(cm.k))}, cm.sym + ' ' + L(cm)))) : null) : null) : null,
+      grp(tr('Notes and review','Jegyzetek és áttekintés'), h('div', {class:'ta-mgrid'}, mb('✎ ' + tr('Add a note','Jegyzet'), act(() => { ui.noteOpen = true; render(); setTimeout(() => { const i = document.getElementById('ta-qn'); if (i) i.focus(); }, 30); }), {id:'ta-note-btn2'}), mb('☰ ' + tr('Review answers','Válaszok áttekintése'), act(() => setArea('_review')), {id:'ta-review-btn'}), mb('📝 ' + tr('Notes page','Jegyzetek oldala'), act(() => setArea('_notes')), {id:'ta-notebtn'}))),
+      grp(tr('Save and finish','Mentés és befejezés'), h('div', {class:'ta-mgrid'}, mb('💾 ' + tr('Save to file','Mentés fájlba'), act(() => fileAll('save')), {id:'ta-save'}), mb('⏸ ' + tr('Pause','Szünet'), act(() => { pause(); ui.view = 'home'; render(); }), {id:'ta-pause'}), mb('■ ' + tr('Finish assessment','Befejezés'), act(() => { finish(); render(); }), {id:'ta-finish'}, 'pri'))),
+      grp(tr('Screens and language','Képernyők és nyelv'), h('div', {class:'ta-mgrid'}, mb('🖥 ' + tr('Student window','Tanulói ablak'), act(openStudent), {id:'ta-student-screen'}), mb('⇄ ' + (ui.mode === 'shared' ? tr('Teacher mode','Tanári mód') : tr('Shared-screen mode','Közös képernyős mód')), act(() => setMode(ui.mode === 'shared' ? 'teacher' : 'shared')), {id:'ta-mode'}), mb((PREFS().voice !== false ? '🔊 ' : '🔇 ') + tr('Computer voice: ','Gépi hang: ') + (PREFS().voice !== false ? tr('on','be') : tr('off','ki')), () => { PREFS().voice = PREFS().voice === false; persist(); render(); }, {id:'ta-voice-toggle', title:tr('When a question has no recording, the speaker button uses the device voice','Ha egy kérdéshez nincs felvétel, a hangszóró gomb az eszköz hangját használja')}), h('span', {class:'ta-lang'}, ...[['en', 'EN'], ['hu', 'HU']].map(x => h('button', {type:'button', class:'ta-sm' + (lang() === x[0] ? ' on' : ''), 'data-setlang':x[0], title:x[0] === 'en' ? 'English' : 'Magyar', onclick:() => { ui.sheet = null; }}, x[1]))))),
+      grp(tr('Help and teacher guidance','Súgó és tanári útmutató'), h('div', {class:'ta-mgrid'}, mb('❓ ' + tr('Help','Súgó'), act(() => { ui.help = true; render(); }), {id:'ta-help-btn'}), mb('🔑 ' + tr('Advanced teacher guidance','Haladó tanári útmutató'), () => { ui.guid = !ui.guid; render(); }, {id:'ta-guid-btn'})), ui.guid ? guidanceCard() : null)));
+  }
+  /* ---- topics sheet: every topic, pictures with thumbnails ---- */
+  function topicsSheet(){
+    const jump = h('select', {id:'ta-jump', 'aria-label':tr('Jump to topic','Ugrás témára'), onchange:e => { if (e.target.value) { ui.sheet = null; goTo(e.target.value); } }}, h('option', {value:''}, tr('Jump to topic…','Ugrás témára…')), ...NAVGROUPS().map(g => h('optgroup', {label:g[0]}, ...g[1].map(x => h('option', {value:x[0], selected:curCode() === x[0] ? true : null}, x[1])))));
+    const go = code => () => { ui.sheet = null; goTo(code); };
+    return h('div', {class:'ta-sheet', id:'ta-sheet', role:'dialog', 'aria-label':'Topics'}, h('div', {class:'ta-sbd', onclick:closeSheet}), h('div', {class:'ta-spanel'}, h('div', {class:'ta-shead'}, h('b', {}, tr('Topics','Témák')), h('button', {type:'button', class:'ta-ib', id:'ta-sheet-close', 'aria-label':tr('Close','Bezár'), onclick:closeSheet}, '✕')), jump,
+      ...NAVGROUPS().map(g => h('section', {class:'ta-mg'}, h('h4', {}, g[0]), g[0] === tr('Pictures','Képek') ? h('div', {class:'ta-thumbs ta-thumbs-w', id:'ta-thumbs'}, ...T.SCENES.map((x, i) => h('button', {type:'button', class:'ta-thumb' + (curCode() === 'scene:' + x.k ? ' on' : ''), 'data-scene':x.k, 'data-cat':'scene:' + x.k, title:(i + 1) + '. ' + L(x), 'aria-label':L(x), onclick:go('scene:' + x.k)}, h('img', {src:x.img, alt:'', loading:'lazy'}), h('span', {}, i + 1)))) : h('div', {class:'ta-chips'}, ...g[1].map(x => h('button', {type:'button', class:'ta-jbtn' + (x[0] === curCode() ? ' on' : ''), 'data-cat':x[0], onclick:go(x[0])}, x[1])))))));
+  }
+  /* ---- compact picture bar ---- */
+  function sceneBar2(sc){
+    const n = T.SCENES.length, ix = T.SCENES.indexOf(sc), prev = T.SCENES[(ix + n - 1) % n], next = T.SCENES[(ix + 1) % n], go = x => () => setArea('scene:' + x.k);
+    return h('div', {class:'ta-scenebar2', id:'ta-scenebar'}, h('small', {id:'ta-scenetitle', class:'ta-vh'}, L(sc) + ' — ' + tr('Picture ','Kép ') + (ix + 1) + tr(' of ',' / ') + n),
+      h('div', {class:'ta-prow'}, h('button', {type:'button', class:'ta-ib', id:'ta-prevpic', 'aria-label':tr('Previous picture','Előző kép'), title:tr('Previous picture: ','Előző kép: ') + L(prev), onclick:go(prev)}, '‹'), h('select', {id:'ta-picsel', 'aria-label':tr('Choose a picture','Válassz képet'), onchange:e => setArea('scene:' + e.target.value)}, ...T.SCENES.map((x, i) => h('option', {value:x.k, selected:x === sc ? true : null}, L(x) + ' — ' + (i + 1) + tr(' of ',' / ') + n))), h('button', {type:'button', class:'ta-ib', id:'ta-nextpic', 'aria-label':tr('Next picture','Következő kép'), title:tr('Next picture: ','Következő kép: ') + L(next), onclick:go(next)}, '›')));
+  }
+  /* ---------- Shared-screen mode: the exercise first, controls under the thumb ---------- */
   const QUICK = {correct:{m:'ind', comm:'acc', acc:'accurate', sym:'✓', key:'a'}, mistakes:{m:'ind', comm:'err', acc:'errors', sym:'~', key:'s'}, help:{m:'ass', comm:'help', acc:null, sym:'＋', key:'d'}, cant:{m:'inc', comm:'none', acc:null, sym:'○', key:'f'}};
   function quickMark(kind){
-    const it = cur(); if (!it || !it.key) { if (it) { ui.msg = tr('Choose an object first.','Előbb válassz egy tárgyat.'); render(); } return; }
+    const it = cur(); if (it && it.objective) { ui.msg = tr('Tap an answer: it is recorded automatically.','Koppints egy válaszra: automatikusan rögzítődik.'); render(); return; }
+    if (!it || !it.key) { if (it) { ui.msg = tr('Choose an object first.','Előbb válassz egy tárgyat.'); render(); } return; }
     const q = QUICK[kind], m = (!it.speaking && kind === 'mistakes') ? 'part' : q.m;
     applyMark(it.key, m, it.meta, {comm:it.speaking ? q.comm : null, acc:q.acc});
     if (ui.auto && kind !== 'help') advance(it); else render();
@@ -291,51 +372,48 @@ const SW = {red:'#e0302b', blue:'#2a62d6', yellow:'#f6cf1d', green:'#2b9a48', or
   const QSHORT = {correct:['Correct','Helyes'], mistakes:['With mistakes','Hibákkal'], help:['Needed help','Segítséggel'], cant:['Not yet','Még nem']};
   const QMEAN = {correct:['Answered correctly','Helyesen válaszolt'], mistakes:['Got the idea across, with mistakes','Az üzenet átment, hibákkal'], help:['Needed help','Segítség kellett'], cant:['Could not answer yet','Még nem tudott válaszolni']};
   const setPlan = min => { S.planMin = min; persist(); render(); };
-  const QJUMP = [['warmup', 'Warm-up', 'Bemelegítés'], ['conv:intro', 'Personal information', 'Személyes adatok'], ['conv:home', 'Family & hobbies', 'Család és hobbik'], ['conv:routine', 'Daily routine', 'Napirend'], ['numbers', 'Numbers', 'Számok'], ['colors', 'Colors', 'Színek'], ['classroom', 'Simple objects', 'Egyszerű tárgyak'], ['animals', 'Animals', 'Állatok'], ['scene:living', 'Picture description', 'Képleírás'], ['conv:past', 'Past experiences', 'Múltbeli élmények'], ['_grammar:level', 'Grammar & mistakes', 'Nyelvtan és hibák'], ['conv:opinions', 'Advanced conversation', 'Haladó beszélgetés']];
-  /* ---------- Shared-screen mode (default): what the student sees is one clean item ---------- */
   function sharedRun(){
-    const a = ui.cat, it = cur(), r = it && it.key ? S.rec[it.key] : null, curMark = r ? r.m : 'nt', c = clocks();
-    const sm = (txt, fn, attrs, cls) => h('button', Object.assign({type:'button', class:'ta-sm ' + (cls || ''), onclick:fn}, attrs || {}), txt);
-    const recorded = Object.values(S.rec).filter(x => liveOf(x).length).length;
-    const bar = h('div', {class:'ta-sbar'}, h('span', {class:'ta-brand'}, 'ANGOLON — ', tr('Ongoing Assessment','Folyamatban lévő felmérés')), h('span', {class:'sp'}), langSw(),
-      sm('⇄ ' + tr('Teacher mode','Tanári mód'), () => setMode('teacher'), {id:'ta-mode', title:tr('Switch to the detailed teacher screen (nothing is lost)','Váltás a részletes tanári képernyőre (semmi sem vész el)')}), sm('🖥 ' + tr('Student window','Tanulói ablak'), openStudent, {id:'ta-student-screen', title:tr('Open a second window that shows only the student view (for online lessons)','Második ablak, amely csak a tanulói nézetet mutatja (online órákhoz)')}),
-      sm('💾 ' + tr('Save','Mentés'), () => fileAll('save'), {id:'ta-save', title:tr('Save this assessment to a file','Az értékelés mentése fájlba')}), sm('❓ ' + tr('Help','Súgó'), () => { ui.help = true; render(); }, {id:'ta-help-btn', title:tr('How to run an assessment','Hogyan vezess értékelést')}), sm('■ ' + tr('Finish','Befejezés'), () => { finish(); render(); }, {id:'ta-finish', title:tr('Finish and see the report','Befejezés és jelentés')}, 'pri'));
-    const plans = [[10, '10m'], [15, '15m'], [30, '30m'], [45, '45m'], [60, '60m'], [null, '∞']];
-    const idleBanner = ui.idle ? h('p', {class:'ta-idle', id:'ta-idle', role:'status'}, tr('⏸ Timing paused: nothing was touched for ' + Math.round(IDLE_MS / 60000) + ' minutes (time after the first 3 is not counted). Touch anything to continue.','⏸ Az időmérés szünetel: ' + Math.round(IDLE_MS / 60000) + ' perce nem nyúltak semmihez (az első 3 perc utáni idő nem számít). Érints meg bármit a folytatáshoz.')) : null;
-    const timeRow = h('div', {class:'ta-trow'}, h('div', {class:'ta-tplan'}, h('small', {}, tr('Planned duration','Tervezett időtartam')), h('div', {class:'ta-seg', role:'group', 'aria-label':'planned duration'}, ...plans.map(x => sm(x[1], () => setPlan(x[0]), {'data-plan':String(x[0]), title:x[0] ? tr('Planned duration: ' + x[0] + ' minutes (a guide only)','Tervezett időtartam: ' + x[0] + ' perc (csak útmutató)') : tr('No planned limit','Nincs tervezett limit'), 'aria-label':x[0] ? tr('Plan ' + x[0] + ' minutes','Terv: ' + x[0] + ' perc') : tr('No planned limit','Nincs tervezett limit')}, (S.planMin || null) === x[0] ? 'on' : '')))),
-      h('div', {class:'ta-tbox'}, h('small', {}, tr('Elapsed time','Eltelt idő')), h('b', {id:'t-el', class:'ta-tbig'}, c.el), c.plan ? h('small', {}, tr('left ','hátra '), h('b', {id:'t-rem'}, c.rem)) : null), h('div', {class:'ta-tbox'}, h('small', {}, tr('Section time','Szakasz ideje') + ' · ', h('span', {id:'t-secname'}, secName(a))), h('b', {id:'t-sec', class:'ta-tbig'}, c.sec)));
-    let stage;
-    if (a === '_review') stage = [h('p', {class:'ta-note'}, tr('This list is visible on a shared screen.','Ez a lista látszik a közös képernyőn.')), reviewView(), sm(tr('Back','Vissza'), () => setArea('warmup'), {id:'ta-back'})];
-    else if (a === '_notes') stage = [h('p', {class:'ta-note'}, tr('Everything typed here is visible on a shared screen.','Minden, amit ide írsz, látszik a közös képernyőn.')), notesView(), sm(tr('Back','Vissza'), () => setArea('warmup'), {id:'ta-back'})];
-    else if (a === '_flow') stage = [flowView()];
-    else stage = [it ? it.stim : null];
-    const secLine = a.startsWith('scene:') && it ? L(it.sc) + ' — ' + tr('Picture ','Kép ') + it.pix + tr(' of ',' / ') + T.SCENES.length : (it && it.n > 1 ? secName(a) + ' (' + (it.i + 1) + ' / ' + it.n + ')' : secName(a));
-    const quick = it && it.key !== undefined ? h('div', {class:'ta-smarks ta-quick', role:'group', 'aria-label':'quick marks'}, ...Object.keys(QUICK).map(k => sm([h('span', {class:'qs'}, QUICK[k].sym), h('span', {class:'ql'}, QSHORT[k][lang() === 'en' ? 0 : 1])], () => quickMark(k), {'data-quick':k, 'aria-label':QMEAN[k][0], title:QMEAN[k][lang() === 'en' ? 0 : 1] + ' [' + QUICK[k].key + ']'}, 'ta-qm ta-qm-' + k + ((curMark === QUICK[k].m && r && (r.comm === QUICK[k].comm || !it.speaking)) ? ' sel' : '')))) : null;
-    const isScene = a.startsWith('scene:');
-    const nav = it ? h('div', {class:'ta-snav ta-snav3'}, sm('‹ ' + (isScene ? tr('Previous question','Előző kérdés') : tr('Back','Vissza')), () => move(-1), {id:'ta-prev', title:isScene ? tr('Previous question about this picture','Előző kérdés ehhez a képhez') : tr('Previous item','Előző elem')}), h('span', {class:'sp'}), sm(tr('Skip','Kihagy'), () => doMark('nt'), {id:'ta-skip', title:tr('Skip: the item stays untested [x]','Kihagyás: az elem nem tesztelt marad [x]')}), sm((isScene ? tr('Next question','Következő kérdés') : tr('Next','Következő')) + ' ›', () => move(1), {id:'ta-next', title:isScene ? tr('Next question about this picture','Következő kérdés ehhez a képhez') : tr('Next item','Következő elem')}, 'pri')) : null;
-    const tools = it ? h('div', {class:'ta-snav'}, ...shiftBtns(true), sm('✎ ' + tr('Note','Jegyzet'), () => { ui.noteOpen = true; render(); setTimeout(() => { const i = document.getElementById('ta-qn'); if (i) i.focus(); }, 30); }, {id:'ta-note-btn', title:tr('Write a quick note about this item [n]','Gyors jegyzet erről az elemről [n]')}), sm(tr('Prompt','Kérdés'), doPeek, {id:'ta-peek', title:tr('Show the word or question for 6 seconds [p]','A szó vagy kérdés mutatása 6 másodpercre [p]')}), sm('💡 ' + tr('Suggest next','Javaslat'), suggest, {id:'ta-suggest', title:tr('Jump to the next untested item','Ugrás a következő nem tesztelt elemre')}), it.clip ? sm('🔊 ' + tr('Play recording','Felvétel'), () => C.play(it.clip, h('span')), {id:'ta-audio', title:tr('Play the recorded word','A felvett szó lejátszása')}) : null) : null;
-    const more = [];
-    if (it) {
-      more.push(h('div', {class:'ta-smarks', role:'group', 'aria-label':'marks'}, ...['ind', 'rep', 'ass', 'part', 'inc'].map(k => sm(T.SYMS[k], () => doMark(k), {'data-mark':k, 'aria-label':'mark ' + MK[k].key, title:'[' + MK[k].key + ']'}, 'ta-mk' + (curMark === k ? ' sel' : '')))));
-      if (it.speaking && it.key) more.push(h('div', {class:'ta-smarks', role:'group', 'aria-label':'communication'}, ...T.COMMS.map(cm => sm(cm.sym, () => doComm(cm.k), {'data-comm':cm.k, 'aria-label':'communication ' + cm.key, title:'[' + cm.key + ']'}, 'ta-mk' + (r && r.comm === cm.k ? ' sel' : '')))));
-      const ex = [];
-      if (it.kind === 'vocab' && it.allowed.length > 1) ex.push(h('span', {class:'ta-smeth'}, ...it.ms.filter(x => it.allowed.indexOf(x) >= 0).map(x => sm(L(x).split(':')[0].replace('“Show me …”', '').slice(0, 26), () => { ui.mi = it.ms.indexOf(x); ui.labels = false; savePos(); render(); }, {'data-method':x.k}, x === it.m ? 'on' : ''))));
-      if (a === '_grammar') ex.push(h('span', {class:'ta-smeth'}, sm(tr('Grammar','Nyelvtan'), () => { ui.gsrc = 'level'; ui.idx = 0; savePos(); render(); }, {id:'ta-g-level'}, ui.gsrc === 'level' ? 'on' : ''), sm(tr('Library','Könyvtár'), () => { ui.gsrc = 'library'; ui.idx = 0; savePos(); render(); }, {id:'ta-g-lib'}, ui.gsrc === 'library' ? 'on' : '')));
-      if (ex.length) more.push(h('div', {class:'ta-snav'}, ...ex));
-      more.push(h('div', {class:'ta-snav'}, a.startsWith('scene:') ? null : sm('＋ ' + tr('My question','Saját kérdés'), () => { ui.addQ = !ui.addQ; render(); setTimeout(() => { const i = document.getElementById('ta-addq-in'); if (i) i.focus(); }, 30); }, {id:'ta-addq-btn'}), sm(tr('Reveal','Felfed'), () => { ui.labels = !ui.labels; render(); }, {id:'ta-reveal', title:tr('Show the word for this item only (teaching)','A szó mutatása csak ennél az elemnél (tanítás)')}, ui.labels ? 'on' : ''), sm('↶ ' + tr('Undo','Vissza'), doUndo, {id:'ta-undo', title:'[u]'}), sm('⚑', doFlag, {id:'ta-flag', 'aria-label':'flag', title:'[!]'}), sm('?', doUnclear, {id:'ta-unclear', 'aria-label':'picture unclear', title:tr('Picture or prompt unclear','Kép vagy feladat nem egyértelmű')})));
-      if (ui.addQ && !a.startsWith('scene:')) more.push(h('div', {class:'ta-snav'}, h('input', {type:'text', id:'ta-addq-in', placeholder:tr('My own question…','Saját kérdés…'), onkeydown:e => { if (e.key === 'Enter') { ui.addQ = false; addCustom(e.target.value); } else if (e.key === 'Escape') { ui.addQ = false; render(); } }})));
-    }
-    const jump = h('select', {id:'ta-jump', 'aria-label':tr('Jump to section','Ugrás szakaszra'), onchange:e => { if (e.target.value) goTo(e.target.value); }}, h('option', {value:''}, tr('All sections…','Minden szakasz…')), ...NAVGROUPS().map(g => h('optgroup', {label:g[0]}, ...g[1].map(x => h('option', {value:x[0], selected:curCode() === x[0] ? true : null}, x[1])))));
-    more.push(h('div', {class:'ta-snav'}, jump));
-    const grid = h('div', {class:'ta-jgrid', role:'group', 'aria-label':tr('Jump to section','Ugrás szakaszra')}, ...QJUMP.map(x => { const on = x[0] === curCode() || (x[0] === 'scene:living' && a.startsWith('scene:')); return h('button', {type:'button', class:'ta-jbtn' + (on ? ' on' : ''), 'data-cat':x[0], onclick:() => goTo(x[0])}, tr(x[1], x[2])); }));
-    const foot = h('div', {class:'ta-sfoot'}, h('span', {class:'ta-note', id:'ta-recorded'}, tr('Responses recorded: ','Rögzített válaszok: ') + recorded), h('span', {class:'sp'}), sm('☰ ' + tr('Review','Áttekintés'), () => setArea('_review'), {id:'ta-review-btn'}), sm('✎ ' + tr('Note','Jegyzet'), () => { ui.noteOpen = true; render(); setTimeout(() => { const i = document.getElementById('ta-qn'); if (i) i.focus(); }, 30); }, {id:'ta-note-btn2'}), sm('⏸ ' + tr('Pause','Szünet'), () => { pause(); ui.view = 'home'; render(); }, {id:'ta-pause'}));
+    const a = ui.cat, it = cur(), isScene = a.startsWith('scene:'), r = it && it.key ? S.rec[it.key] : null, curMark = r ? r.m : 'nt';
+    const IDLEMSG = ui.idle ? h('p', {class:'ta-idle', id:'ta-idle', role:'status'}, tr('⏸ Timing paused: nothing was touched for ' + Math.round(IDLE_MS / 60000) + ' minutes (time after the first 3 is not counted). Touch anything to continue.','⏸ Az időmérés szünetel: ' + Math.round(IDLE_MS / 60000) + ' perce nem nyúltak semmihez (az első 3 perc utáni idő nem számít). Érints meg bármit a folytatáshoz.')) : null;
+    const back = h('button', {type:'button', class:'ta-dk', id:'ta-back', onclick:() => setArea('warmup')}, '‹ ' + tr('Back to the assessment','Vissza a felméréshez'));
+    let main = [], dockMarks = null;
+    if (a === '_review' || a === '_notes' || a === '_flow') main = [h('p', {class:'ta-note'}, tr('This screen is visible on a shared screen.','Ez a képernyő látszik a közös képernyőn.')), a === '_review' ? reviewView() : a === '_notes' ? notesView() : flowView(), back];
+    else if (it) {
+      const q = qInfo(it), o = q, hidden = o.hidden && o.canHide;
+      const qtext = hidden ? tr('🎧 Listen to your teacher','🎧 Hallgasd a tanárt') : (o.text || o.label);
+      const mini = (id, label, title, fn, glyph) => h('button', {type:'button', class:'ta-ib ta-mini', id, 'aria-label':label, title, onclick:fn}, glyph);
+      const icons = [o.canHide ? mini('ta-qtoggle', hidden ? tr('Show the written question','Írott kérdés mutatása') : tr('Hide the written question','Írott kérdés elrejtése'), hidden ? tr('Show the written question','Írott kérdés mutatása') : tr('Hide the written question (listening only)','Írott kérdés elrejtése (csak hallás)'), () => toggleQ(it), hidden ? '👁' : '🙈') : null,
+        isScene ? mini('ta-sown-btn', tr('My own question','Saját kérdés'), tr('Type a question you asked, so it is recorded with this picture','Írd be a feltett kérdést, hogy a képhez rögzítődjön'), () => { ui.addQ = !ui.addQ; render(); setTimeout(() => { const i = document.getElementById('ta-sown-in'); if (i) i.focus(); }, 30); }, '＋') : null,
+        isScene ? null : mini('ta-addq-btn', tr('My own question','Saját kérdés'), tr('Ask your own question: type it and it becomes a question you can mark','Saját kérdés: írd be, és jelölhető kérdéssé válik'), () => { ui.addQ = !ui.addQ; render(); setTimeout(() => { const i = document.getElementById('ta-addq-in'); if (i) i.focus(); }, 30); }, '＋'),
+        mini('ta-info-btn', tr('What to do','Teendő'), tr('What to do in this exercise','Mi a teendő ebben a feladatban'), () => { ui.how = !ui.how; render(); }, 'ⓘ')];
+      const qrow = h('div', {class:'ta-qrow'}, h('div', {class:'ta-qtext'}, h('div', {class:'ta-qhead'}, h('small', {id:'ta-task'}, o.label), h('span', {class:'ta-qicons'}, ...icons)), h('div', {class:'ta-bigq ta-q' + (qtext.length > 34 ? ' ta-q-sm' : ''), id:isScene ? 'ta-sq' : (it.kind === 'grammar' ? 'ta-gprompt' : 'ta-bigq')}, qtext)),
+        o.canSpeak ? h('button', {type:'button', class:'ta-spk', id:'ta-spk', 'aria-label':tr('Play the question aloud','A kérdés felolvasása'), title:o.clip ? tr('Play the recording','Felvétel lejátszása') : tr('Read aloud with the device voice','Felolvasás az eszköz hangjával'), onclick:() => speakIt(it)}, '🔊') : null);
+      const ownIn = ui.addQ && !isScene ? h('div', {class:'ta-snav'}, h('input', {type:'text', id:'ta-addq-in', placeholder:tr('My own question… (Enter to add)','Saját kérdés… (Enter a hozzáadáshoz)'), onkeydown:e => { if (e.key === 'Enter') { ui.addQ = false; addCustom(e.target.value); } else if (e.key === 'Escape') { ui.addQ = false; render(); } }})) : null;
+      const stageKids = (o.skipStim ? [] : [it.stim]).filter(Boolean);
+      const stage = stageKids.length ? h('div', {class:'ta-sstage'}, ...stageKids) : null;
+      let ctl;
+      if (it.objective) { const picked = r && liveOf(r).length; ctl = h('div', {class:'ta-obj', id:'ta-obj'}, h('span', {class:'ta-note'}, picked ? tr('✓ Recorded. Continue when you are ready.','✓ Rögzítve. Folytasd, ha készen állsz.') : tr('Tap an answer: it is recorded automatically.','Koppints egy válaszra: automatikusan rögzítődik.')), picked ? h('button', {type:'button', class:'ta-sm', id:'ta-showans', onclick:() => { ui.reveal = !ui.reveal; render(); }}, ui.reveal ? tr('Hide answer','Válasz elrejtése') : tr('Show answer','Válasz mutatása')) : null); }
+      else if (it.key !== undefined && it.key !== null) ctl = h('div', {class:'ta-marks4', role:'group', 'aria-label':'marks'}, ...Object.keys(QUICK).map(k => h('button', {type:'button', class:'ta-qm ta-qm-' + k + ((curMark === QUICK[k].m && r && (r.comm === QUICK[k].comm || !it.speaking)) ? ' sel' : ''), 'data-quick':k, 'aria-label':QMEAN[k][0], title:QMEAN[k][lang() === 'en' ? 0 : 1] + ' [' + QUICK[k].key + ']', onclick:() => quickMark(k)}, h('span', {class:'qs'}, QUICK[k].sym), h('span', {class:'ql'}, QSHORT[k][lang() === 'en' ? 0 : 1]))), h('button', {type:'button', class:'ta-ib ta-q-legend', id:'ta-legend-btn', 'aria-label':tr('What do the marks mean?','Mit jelentenek a jelölések?'), title:tr('What do the marks mean?','Mit jelentenek a jelölések?'), onclick:() => { ui.legend = !ui.legend; render(); }}, '?'));
+      const howBox = ui.how && it.how ? h('div', {class:'ta-howbox', id:'ta-how'}, h('p', {}, it.how)) : null;
+      const legendBox = ui.legend ? h('div', {class:'ta-howbox', id:'ta-legendbox'}, h('ul', {}, h('li', {}, '✓ ' + tr('Correct: answered correctly (a)','Helyes: helyesen válaszolt (a)')), h('li', {}, '~ ' + tr('With mistakes: the idea got across (s)','Hibákkal: az üzenet átment (s)')), h('li', {}, '＋ ' + tr('Needed help: repeat, hint or translation (d)','Segítséggel: ismétlés, tipp vagy fordítás (d)')), h('li', {}, '○ ' + tr('Not yet: could not answer yet (f)','Még nem: még nem tudott válaszolni (f)'))), h('small', {}, tr('Skip leaves the item untested, never wrong.','A Kihagy az elemet nem tesztelt állapotban hagyja, sosem hiba.'))) : null;
+      const sceneExtra = isScene ? sceneQ2(it) : null;
+      dockMarks = it.objective ? null : ctl;
+      main = [isScene ? sceneBar2(it.sc) : null, h('div', {class:'ta-meta'}, isScene ? h('span', {id:'ta-scenetitle2'}, '') : null, h('span', {id:'ta-rungname', class:'ta-rungname'}, rungLabel(ui.cat, rungOf(ui.cat))), isScene ? h('span', {id:'ta-sceneqn'}, it.sel ? tr('Tapped object','Megérintett tárgy') : tr('Question ','Kérdés ') + (it.i + 1) + tr(' of ',' / ') + it.n + (it.sceneItem && it.sceneItem.kind === 'own' ? ' · ' + tr('your own','saját') : it.sceneItem && it.sceneItem.kind === 'general' ? ' · ' + tr('whole picture','az egész kép') : '')) : null), isScene ? stage : null, qrow, ownIn, isScene ? sceneExtra : stage, it.objective ? ctl : null, legendBox, howBox, ui.msg ? h('p', {class:'ta-note ta-msg', role:'status'}, ui.msg) : null];
+    } else main = [h('p', {class:'ta-note'}, tr('Choose a topic.','Válassz témát.'))];
+    const hasItem = !!it && a !== '_review' && a !== '_notes' && a !== '_flow';
+    const dock = hasItem ? h('nav', {class:'ta-dock', id:'ta-dock'}, dockMarks, h('div', {class:'ta-drow'}, dockBtn('‹ ' + (isScene ? tr('Question','Kérdés') : tr('Back','Vissza')), () => move(-1), {id:'ta-prev', title:isScene ? tr('Previous question about this picture','Előző kérdés ehhez a képhez') : tr('Previous item','Előző elem')}), dockBtn(tr('Skip','Kihagy'), () => doMark('nt'), {id:'ta-skip', title:tr('Skip: the item stays untested [x]','Kihagyás: az elem nem tesztelt marad [x]')}), dockBtn((isScene ? tr('Question','Kérdés') : tr('Next','Tovább')) + ' ›', () => move(1), {id:'ta-next', title:isScene ? tr('Next question about this picture','Következő kérdés ehhez a képhez') : tr('Next item','Következő elem')}, 'pri')),
+      h('div', {class:'ta-drow ta-drow2'}, dockBtn('◂ ' + tr('Easier','Könnyebb'), () => shift(-1), {id:'ta-easier', title:rungTarget(-1)}), dockBtn(tr('Harder','Nehezebb') + ' ▸', () => shift(1), {id:'ta-harder', title:rungTarget(1)}), dockBtn(tr('Next topic','Köv. téma') + ' ⏭', nextSection, {id:'ta-nextsec', title:tr('Skip the rest of this topic','A téma hátralévő részének átugrása')}), dockBtn('☰ ' + tr('Topics','Témák'), openTopics, {id:'ta-topics-btn2'}))) : null;
     const noteBar = ui.noteOpen ? h('div', {class:'ta-qnote', role:'dialog', 'aria-label':'quick note'}, h('input', {type:'text', id:'ta-qn', placeholder:tr('note (exact words if needed)','megjegyzés (szó szerint, ha kell)'), autocomplete:'off', onkeydown:e => { if (e.key === 'Enter') { addNote(e.target.value, ui.noteVerbatim ? 'verbatim' : 'note'); ui.noteOpen = false; ui.noteVerbatim = false; render(); } else if (e.key === 'Escape') { ui.noteOpen = false; render(); } }}), h('label', {class:'ta-qv'}, h('input', {type:'checkbox', id:'ta-qn-v', onchange:e => { ui.noteVerbatim = e.target.checked; }}), ' ', tr('exact words','szó szerint')), h('small', {}, tr('Visible while open. Saved notes are hidden.','Nyitva látszik. A mentett jegyzetek rejtettek.'))) : null;
-    const secNav = h('details', {class:'ta-snavgrp', id:'ta-more', open:(ui.moreOpen || ui.addQ) ? true : null, ontoggle:e => { ui.moreOpen = e.target.open; }}, h('summary', {}, tr('More: other marks, communication, tools, all sections','Továbbiak: más jelölések, közlés, eszközök, minden szakasz')), ...more, ...NAVGROUPS().map(g => h('div', {}, h('small', {class:'ta-note'}, g[0]), h('div', {class:'ta-chips'}, ...g[1].map(x => h('button', {type:'button', class:'ta-chip' + (x[0] === curCode() ? ' on' : ''), style:x[0] === curCode() ? 'background:#0B3F4C;color:#fff' : '', 'data-cat2':x[0], onclick:() => goTo(x[0])}, x[1]))))));
-    const taskEl = it && it.task ? h('p', {class:'ta-task', id:'ta-task'}, it.task) : null;
-    const howBox = ui.how && it && it.how ? h('div', {class:'ta-howbox', id:'ta-how'}, h('b', {}, tr('How to run this exercise','Hogyan vezesd ezt a feladatot')), h('p', {}, it.how), h('small', {}, tr('This note is visible on a shared screen; it never contains the answer.','Ez a megjegyzés látszik a közös képernyőn; a választ sosem tartalmazza.'))) : null;
-    const legendBox = ui.legend ? h('div', {class:'ta-howbox', id:'ta-legendbox'}, h('b', {}, tr('What the four marks mean','Mit jelent a négy jelölés')), h('ul', {}, h('li', {}, '✓ [a] ' + tr('answered correctly','helyesen válaszolt')), h('li', {}, '~ [s] ' + tr('got the idea across, with mistakes in the language','az üzenet átment, nyelvi hibákkal')), h('li', {}, '＋ [d] ' + tr('needed help (repeat, hint, translation)','segítség kellett (ismétlés, tipp, fordítás)')), h('li', {}, '○ [f] ' + tr('could not answer yet','még nem tudott válaszolni'))), h('small', {}, tr('Each mark is saved with the time and as a separate attempt. “Skip” leaves the item untested. More marks and communication options are under “More”.','Minden jelölés időponttal, külön próbálkozásként mentődik. A „Kihagy” az elemet nem tesztelt állapotban hagyja. További jelölések a „Továbbiak” alatt.'))) : null;
-    return [bar, idleBanner, timeRow, a.startsWith('scene:') && it ? sceneBar(it.sc) : null, h('div', {class:'ta-qcard'}, h('div', {class:'ta-qlabel'}, secLine), taskEl, h('div', {class:'ta-sstage'}, ...stage.flat().filter(Boolean)), a.startsWith('scene:') && it ? sceneQBlock(it, sm) : null, quick, it && it.key !== undefined ? h('div', {class:'ta-snav'}, sm('ⓘ ' + tr('What do the marks mean?','Mit jelentenek a jelölések?'), () => { ui.legend = !ui.legend; render(); }, {id:'ta-legend-btn'}), it.how ? sm('ⓘ ' + tr('How to run this','Hogyan vezesd ezt'), () => { ui.how = !ui.how; render(); }, {id:'ta-how-btn'}) : null) : null, legendBox, howBox), ui.peek && it ? h('p', {class:'ta-peek', id:'ta-peek-text'}, it.say) : null, ui.msg ? h('p', {class:'ta-rungname', role:'status'}, ui.msg) : null, nav, tools, h('h4', {class:'ta-jh'}, tr('Jump to section','Ugrás szakaszra')), grid, foot, noteBar, secNav];
+    return [h('div', {class:'ta-app'}, toolbar(it), IDLEMSG, h('main', {class:'ta-main'}, ...main.flat().filter(Boolean)), dock), noteBar];
   }
+  /* Under the picture: own-question box (the question text itself is in the question row). */
+  function sceneQ2(it){
+    const sc = it.sc, onObj = !!it.sel;
+    if (!onObj && !ui.addQ) return null;
+    return h('div', {class:'ta-sceneq2', id:'ta-sceneq'}, onObj ? h('div', {class:'ta-snav'}, h('button', {type:'button', class:'ta-sm', id:'ta-sc-q', onclick:() => { ui.sceneMode = 'questions'; ui.sel = null; savePos(); render(); }}, tr('‹ Back to the picture questions','‹ Vissza a képkérdésekhez')), h('button', {type:'button', class:'ta-sm' + (ui.smeth === 'recog' ? ' on' : ''), id:'ta-sm-recog', onclick:() => { ui.smeth = 'recog'; render(); }}, tr('Show me','Mutasd')), h('button', {type:'button', class:'ta-sm' + (ui.smeth === 'name' ? ' on' : ''), id:'ta-sm-name', onclick:() => { ui.smeth = 'name'; render(); }}, tr('Name it','Nevezd meg'))) : null,
+      ui.addQ ? h('div', {class:'ta-snav'}, h('input', {type:'text', id:'ta-sown-in', placeholder:tr('Type your question and press Enter','Írd be a kérdést és nyomj Entert'), onkeydown:e => { if (e.key === 'Enter') { ui.addQ = false; addSceneOwn(sc.k, e.target.value); } else if (e.key === 'Escape') { ui.addQ = false; render(); } }})) : null);
+  }
+
 
   /* ---------- Detailed teacher mode (the 3 Dec interface, same engine) ---------- */
   function convView(){
@@ -353,10 +431,7 @@ const SW = {red:'#e0302b', blue:'#2a62d6', yellow:'#f6cf1d', green:'#2b9a48', or
   function teacherRun(){
     const navBtn = (k, label, extra) => h('button', {type:'button', class:'ta-btn' + (ui.cat === k ? ' on' : ''), 'data-cat':k, onclick:() => setArea(k)}, label, extra || '');
     const catProg = c => { const ms = methodsFor(c); let n = 0; c.w.forEach(w => ms.forEach(m => { if (markOf(vkey(c, w, m)) !== 'nt') n++; })); return n ? ' · ' + n : ''; };
-    const bar = h('div', {class:'ta-bar'}, h('b', {}, S.studentLabel), clockLine(false), h('span', {class:'sp'}), langSw(),
-      ...shiftBtns(false), btn('💡 ' + tr('Suggest next','Javaslat'), suggest, '', {id:'ta-suggest'}), btn('🖥 ' + tr('Student screen','Tanulói képernyő'), openStudent, '', {id:'ta-student-screen'}), btn('✎ ' + tr('Note','Megjegyzés'), () => setArea('_notes'), '', {id:'ta-notebtn'}),
-      btn(ui.hideT ? tr('Show teacher panel','Tanári panel mutatása') : tr('Hide teacher panel','Tanári panel elrejtése'), () => { ui.hideT = !ui.hideT; render(); }, ui.hideT ? 'on' : '', {id:'ta-hide'}), btn('⇄ ' + tr('Shared-screen mode','Közös képernyős mód'), () => setMode('shared'), '', {id:'ta-mode'}), btn('❓ ' + tr('Help','Súgó'), () => { ui.help = true; render(); }, '', {id:'ta-help-btn'}),
-      btn('💾 ' + tr('Save to file','Mentés fájlba'), () => fileAll('save'), '', {id:'ta-save'}), btn('⏸ ' + tr('Save and pause','Mentés és szünet'), () => { pause(); ui.view = 'home'; render(); }, '', {id:'ta-pause'}), btn('■ ' + tr('Finish and report','Befejezés és jelentés'), () => { finish(); render(); }, 'pri', {id:'ta-finish'}));
+    const bar = h('div', {class:'ta-tbwrap'}, toolbar(cur()), h('div', {class:'ta-shiftrow'}, ...shiftBtns(false), btn(ui.hideT ? tr('Show teacher panel','Tanári panel mutatása') : tr('Hide teacher panel','Tanári panel elrejtése'), () => { ui.hideT = !ui.hideT; render(); }, ui.hideT ? 'on' : '', {id:'ta-hide'}), btn('⇄ ' + tr('Shared-screen mode','Közös képernyős mód'), () => setMode('shared'), '', {id:'ta-mode-bar'})));
     const nav = h('div', {class:'ta-nav', role:'navigation'}, h('h4', {}, tr('Conversation (flow)','Beszélgetés (flow)')), navBtn('warmup', '☀️ ' + tr('Warm-up','Bemelegítés')), ...T.FLOW.map(f => navBtn('conv:' + f.k, '💬 ' + L(f).split(',')[0].slice(0, 30))), navBtn('_flow', '🌊 ' + tr('Section timings and lists','Szakaszok és listák')),
       h('h4', {}, tr('Vocabulary','Szókincs')), ...T.CATS.map(c => navBtn(c.k, c.icon + ' ' + L(c).split(' (')[0].split(':')[0].split(', ')[0], catProg(c))),
       h('h4', {}, tr('Pictures','Képek')), ...T.SCENES.map(s => navBtn('scene:' + s.k, '🖼️ ' + L(s))),
@@ -416,7 +491,7 @@ const SW = {red:'#e0302b', blue:'#2a62d6', yellow:'#f6cf1d', green:'#2b9a48', or
         h('label', {}, tr('Result after help','Eredmény segítség után'), afterSel), h('label', {}, tr('Try again later without help','Később újra, segítség nélkül'), retrySel)),
       h('p', {class:'ta-note'}, tr('A correct answer after help is learning during the assessment. It does not turn the mark above into independent mastery.','A segítség utáni helyes válasz tanulás a felmérés közben. Nem teszi önálló tudássá a fenti jelölést.')));
   }
-  function next(){ const it = cur(); if (it && ui.idx < (it.n || 1) - 1) { ui.idx++; ui.labels = false; ui.peek = false; savePos(); } ui.sel = null; }
+  function next(){ const it = cur(); if (it && ui.idx < (it.n || 1) - 1) { ui.idx++; ui.labels = false; ui.peek = false; ui.reveal = false; savePos(); } ui.sel = null; }
   function suggest(){
     // Next untested item at the current level in the current vocabulary category, else the next category with untested items
     const order2 = T.CATS.map(c => c.k), start = Math.max(0, order2.indexOf(ui.cat));
@@ -436,13 +511,15 @@ const SW = {red:'#e0302b', blue:'#2a62d6', yellow:'#f6cf1d', green:'#2b9a48', or
     let m = ms[Math.min(ui.mi, ms.length - 1)]; if (allowed.indexOf(m) < 0) m = allowed[0] || m;
     const stim = h('div', {class:'ta-stim', id:'ta-stim'});
     const isRecog = m.k === 'recog' || m.k === 'lname' || m.k === 'psound';
-    if (isRecog) { const ids = order([ui.idx].concat(distract(c, ui.idx, 3)), c.k + w.en); stim.append(h('div', {class:'ta-choices'}, ...ids.map(i => h('div', c.phonics ? {style:'font-size:clamp(34px,8vw,64px)'} : {}, c.phonics ? c.w[i].pic : picOf(c, c.w[i]))))); }
+    const vkeyNow = vkey(c, w, m); let choices = null;
+    if (isRecog) { const ids = order([ui.idx].concat(distract(c, ui.idx, 3)), c.k + w.en); const rr = S.rec[vkeyNow], last = rr ? liveOf(rr).slice(-1)[0] : null; choices = ids.map(i => ({ci:i, en:c.w[i].en}));
+      stim.append(h('div', {class:'ta-choices' + (ids.length === 4 ? ' ta-c4' : '')}, ...ids.map(i => h('div', Object.assign({class:'ta-choice' + (last && last.chosen === c.w[i].en ? ' picked' : '') + (ui.reveal && last && i === ui.idx ? ' is-target' : ''), 'data-ci':String(i), role:'button', tabindex:'0', 'aria-label':'answer choice', onclick:() => { if (ui.mode === 'shared') chooseAnswer(i); }}, c.phonics ? {style:'font-size:clamp(34px,8vw,64px)'} : {}), c.phonics ? c.w[i].pic : picOf(c, c.w[i]))))); }
     else if (['name', 'lread', 'lsound', 'pread', 'lcase'].indexOf(m.k) >= 0) stim.append(h('div', {class:'ta-pic'}, c.letters ? w.en : (c.phonics ? w.en.replace('spelling: ', '') : picOf(c, w))));
     else if (m.k === 'ans') stim.append(h('p', {class:'ta-bigq'}, w.en));
     else stim.append(h('p', {class:'ta-bigq ta-neutral'}, m.k === 'act' ? '🙋' : '🗣️'));
     if (ui.labels && !c.letters && m.k !== 'ans') stim.append(h('p', {class:'ta-bigq'}, h('b', {}, w.en)));
     const clip = (m.ab === 'rec' || m.k === 'e2h' || m.k === 'psound') ? C.clip(w.en, 'en') : null; // never offer audio that would speak the answer
-    return {kind:'vocab', area:c.k, c, w, ms, allowed, m, amb, key:vkey(c, w, m), stim, say:m.say(w), clip, n:c.w.length, i:ui.idx, speaking:false, meta:{cat:c.k, word:w.en, method:m.k, ab:m.ab, ambiguousPicture:amb && PICM.indexOf(m.k) >= 0}};
+    return {kind:'vocab', area:c.k, c, w, ms, allowed, m, amb, key:vkeyNow, stim, say:m.say(w), clip, choices, target:ui.idx, objective:!!choices, n:c.w.length, i:ui.idx, speaking:false, meta:{cat:c.k, word:w.en, method:m.k, ab:m.ab, ambiguousPicture:amb && PICM.indexOf(m.k) >= 0}};
   }
   function vocabView(c){
     const md = vocabModel(c), m = md.m, w = md.w, n = md.n, key = md.key;
@@ -549,11 +626,16 @@ const SW = {red:'#e0302b', blue:'#2a62d6', yellow:'#f6cf1d', green:'#2b9a48', or
     if (it.kind === 'scene' && ui.sceneMode === 'objects' && it.sel) { ui.sceneMode = 'questions'; ui.sel = null; ui.labels = false; savePos(); render(); return; }
     const ni = ui.idx + d;
     if (ni < 0 || ni >= (it.n || 1)) { ui.msg = ni < 0 ? tr('This is the first item here.','Ez az első elem itt.') : tr('That was the last item here. Choose another section, or step Harder.','Ez volt az utolsó elem itt. Válassz másik szakaszt, vagy lépj Nehezebbre.'); render(); return; }
-    ui.idx = ni; ui.msg = ''; ui.labels = false; ui.peek = false; savePos(); persist(); render();
+    ui.idx = ni; ui.msg = ''; ui.labels = false; ui.peek = false; ui.reveal = false; savePos(); persist(); render();
+  }
+  /* Objective exercises: tapping an answer records it automatically (first tap = the initial attempt). Nothing tells the student whether it was right; the teacher decides when to continue and may reveal the answer. */
+  function chooseAnswer(i){
+    const it = cur(); if (!it || !it.choices || !it.key) return; const ch = it.choices.find(x => x.ci === i); if (!ch) return;
+    applyMark(it.key, i === it.target ? 'ind' : 'inc', Object.assign({}, it.meta, {autoScored:true}), {chosen:ch.en}); ui.reveal = false; render();
   }
   /* Marking acts on the item shown, in either interface mode. */
   function doMark(m){
-    const it = cur(); if (!it || !it.key) { if (it) { ui.msg = tr('Choose an object first.','Előbb válassz egy tárgyat.'); render(); } return; }
+    const it = cur(); if (it && it.objective && m !== 'nt') { ui.msg = tr('Tap an answer: it is recorded automatically.','Koppints egy válaszra: automatikusan rögzítődik.'); render(); return; } if (!it || !it.key) { if (it) { ui.msg = tr('Choose an object first.','Előbb válassz egy tárgyat.'); render(); } return; }
     if (m === 'nt') { applyMark(it.key, 'nt'); advance(it); return; }
     applyMark(it.key, m, it.meta); if (ui.auto && (m === 'ind' || m === 'inc')) advance(it); else render();
   }
@@ -671,7 +753,7 @@ const SW = {red:'#e0302b', blue:'#2a62d6', yellow:'#f6cf1d', green:'#2b9a48', or
     const p = k.split(':');
     if (p[0] === 'v') { const c = cat(p[1]); ui.cat = c.k; ui.idx = Math.max(0, c.w.findIndex(w => w.en === p[2])); ui.mi = Math.max(0, methodsFor(c).findIndex(m => m.k === p[3])); }
     else if (p[0] === 's') { ui.cat = 'scene:' + p[1]; ui.sel = p[2]; } else if (p[0] === 'sq' || p[0] === 'sd' || p[0] === 'sx') { ui.cat = 'scene:' + p[1]; ui.sceneMode = 'questions'; ui.sel = null; } else if (p[0] === 'k') { ui.cat = 'skill:' + p[1]; } else if (p[0] === 'c') { ui.cat = '_notes'; } else if (p[0] === 'f') { ui.cat = (p[1] === 'warmup' || p.length > 2) ? (p[1] === 'warmup' ? 'warmup' : 'conv:' + p[1]) : '_flow'; if (p.length > 2) { S.rung[p[1] === 'warmup' ? 'warmup' : 'conv:' + p[1]] = +p[2]; ui.idx = +p[3]; } } else { ui.cat = '_grammar'; ui.gsrc = p[0] === 'm' ? 'library' : 'level'; ui.idx = 0; }
-    ui.labels = false; ui.peek = false; savePos(); if (S.status === 'active') enterSec(ui.cat); persist(); render();
+    ui.labels = false; ui.peek = false; ui.reveal = false; savePos(); if (S.status === 'active') enterSec(ui.cat); persist(); render();
   }
   function label(k){ const p = k.split(':'), r = S.rec[k]; if (p[0] === 'v') return p[1] + ' · ' + p[2] + ' (' + p[3] + ')'; if (p[0] === 's') return 'scene ' + p[1] + ' · ' + p[2] + ' (' + p[3] + ')'; if (p[0] === 'sd') return 'scene ' + p[1] + ' · whole picture'; if (p[0] === 'sx') return 'scene ' + p[1] + ' · own question: ' + ((r.meta && r.meta.q) || ''); if (p[0] === 'sq') return 'scene ' + p[1] + ' · L' + p[2] + ' · ' + ((r.meta && r.meta.q) || ''); if (p[0] === 'k') return p[1] + ' · ' + ((r.meta && r.meta.prompt) || ''); if (p[0] === 'f') return 'conversation · ' + p[1] + (r && r.meta && r.meta.q ? ' · ' + r.meta.q : ''); if (p[0] === 'c') return 'custom · ' + ((r.meta && r.meta.q) || ''); return (r.meta && r.meta.prompt) || k; }
 
